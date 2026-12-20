@@ -92,9 +92,7 @@ public class NetHunterFragment extends Fragment {
                 sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
 
                 boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
-                boolean snowfall = iswatch
-                        ? sharedpreferences.getBoolean("snowfall_enabled", false)
-                        : sharedpreferences.getBoolean("snowfall_enabled", true);
+                boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
 
                 if (iswatch) searchItem.setVisible(false);
 
@@ -139,6 +137,14 @@ public class NetHunterFragment extends Fragment {
 
         RecyclerView recyclerView = view.findViewById(R.id.f_nethunter_recyclerview);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        // watch: rows scale/fade around the screen centre like the section menu;
+        // top/bottom room lets the first and last block reach the centre
+        if (com.offsec.nethunter.utils.WatchUi.isWatch(requireContext())) {
+            float dp = getResources().getDisplayMetrics().density;
+            recyclerView.setPadding(0, (int) (12 * dp), 0,
+                    getResources().getDisplayMetrics().heightPixels / 2 - (int) (40 * dp));
+            com.offsec.nethunter.utils.WatchUi.scaleFromCentre(recyclerView, true);
+        }
         List<NethunterModel> initList = NethunterData.getInstance().getNethunterModels(requireContext()).getValue();
         if (initList == null) initList = new ArrayList<>();
         nethunterRecyclerViewAdapter = new NethunterRecyclerViewAdapter(getContext(), initList);
@@ -229,10 +235,17 @@ public class NetHunterFragment extends Fragment {
     }
 
     private boolean isStoragePermissionGranted() {
+        Context ctx = getContext();
+        boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
+        if (iswatch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            return androidx.core.content.ContextCompat.checkSelfPermission(
+                    ctx, android.Manifest.permission.READ_MEDIA_IMAGES
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                    || Environment.isExternalStorageManager();
+        }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
             return Environment.isExternalStorageManager();
         } else {
-            Context ctx = getContext();
             if (ctx == null) return false;
             return androidx.core.content.ContextCompat.checkSelfPermission(
                     ctx, android.Manifest.permission.WRITE_EXTERNAL_STORAGE
@@ -267,8 +280,7 @@ public class NetHunterFragment extends Fragment {
 
     private void trigger_snowfall() {
         sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
-        boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
-        boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", !iswatch);
+        boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
         if (snowfall) {
             sharedpreferences.edit().putBoolean("snowfall_enabled", false).apply();
             snowfallButton.setIcon(R.drawable.snowflake_trigger_bw);
