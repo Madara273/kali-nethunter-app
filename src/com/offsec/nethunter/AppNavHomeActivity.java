@@ -201,23 +201,27 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                // Watch: back / swipe-to-dismiss first closes the menu sheet.
-                if (watchUi && mDrawerLayout != null && mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    mDrawerLayout.closeDrawers();
-                    return;
-                }
-                if (mDrawerLayout != null && mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
+                if (mDrawerLayout != null && mDrawerLayout.isDrawerVisible(GravityCompat.START)) {
                     mDrawerLayout.closeDrawer(GravityCompat.START);
                     return;
                 }
                 if (!isBackPressEnabled || navigationPending) return;
                 FragmentManager fm = getSupportFragmentManager();
                 if (fm.isStateSaved()) return;
-                if (fm.getBackStackEntryCount() > 0) {
-                    navigationPending = true;
-                    fm.popBackStack();
-                } else {
+                int entryCount = fm.getBackStackEntryCount();
+                if (entryCount > 0) {
+                    String destination = fm.getBackStackEntryAt(entryCount - 1).getName();
+                    // Back returns from pages inside the current drawer section first.
+                    if (destination == null || !destination.startsWith(DRAWER_BACK_STACK_PREFIX)) {
+                        navigationPending = true;
+                        fm.popBackStack();
+                        return;
+                    }
+                }
+                if (mDrawerLayout == null) {
                     finish();
+                } else if (mDrawerLayout.getDrawerLockMode(GravityCompat.START) == DrawerLayout.LOCK_MODE_UNLOCKED) {
+                    mDrawerLayout.openDrawer(GravityCompat.START);
                 }
             }
         });
