@@ -24,7 +24,6 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,6 +32,7 @@ import com.google.common.io.Files;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.io.IOException;
@@ -137,7 +137,7 @@ public class WifipumpkinFragment extends Fragment {
         } else {
             setupTemplatesSpinnerEmpty(rootView);
         }
-        Spinner TemplatesSpinner = rootView.findViewById(R.id.templates);
+        ExpandableChoiceView TemplatesSpinner = rootView.findViewById(R.id.templates);
 
         // Select Template
         ImageView previewTemplate = rootView.findViewById(R.id.preview_template);
@@ -391,7 +391,7 @@ public class WifipumpkinFragment extends Fragment {
                 return;
             }
 
-            Spinner spinner = root.findViewById(R.id.templates);
+            ExpandableChoiceView spinner = root.findViewById(R.id.templates);
             if (spinner == null) {
                 //Log.e(TAG, "refresh_wp3_templates: Spinner R.id.templates not found");
                 return;
@@ -427,7 +427,7 @@ public class WifipumpkinFragment extends Fragment {
             //Log.e(TAG, "setupTemplatesSpinnerEmpty: root view is null");
             return;
         }
-        Spinner spinner = root.findViewById(R.id.templates);
+        ExpandableChoiceView spinner = root.findViewById(R.id.templates);
         if (spinner == null) {
             //Log.e(TAG, "setupTemplatesSpinnerEmpty: Spinner R.id.templates not found");
             return;

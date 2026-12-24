@@ -20,6 +20,7 @@ import android.widget.EditText;
 import com.offsec.nethunter.widget.ExpandableChoiceView;
 import android.widget.TextView;
 
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -382,11 +383,9 @@ public class KaliServicesFragment extends Fragment {
                 com.google.android.material.checkbox.MaterialCheckBox checkbox =
                         new com.google.android.material.checkbox.MaterialCheckBox(dialog.getContext());
                 checkbox.setText(kaliServicesModelList.get(i).getServiceName());
-                checkbox.setTextColor(androidx.core.content.ContextCompat.getColor(
-                        dialog.getContext(), R.color.home_nh_text));
+                checkbox.setTextColor(MaterialColors.getColor(checkbox, R.attr.nhText));
                 checkbox.setButtonTintList(android.content.res.ColorStateList.valueOf(
-                        androidx.core.content.ContextCompat.getColor(
-                                dialog.getContext(), R.color.home_nh_accent)));
+                        MaterialColors.getColor(checkbox, R.attr.nhAccent)));
                 checkbox.setTag(i);
                 container.addView(checkbox);
             }

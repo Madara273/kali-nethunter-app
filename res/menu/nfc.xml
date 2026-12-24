@@ -9,7 +9,7 @@
 
     <item
         android:id="@+id/action_nfc_info"
-        android:title="Module Info Info"
+        android:title="@string/nfc_module_info"
         android:showAsAction="never"/>
 
 </menu>

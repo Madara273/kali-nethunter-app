@@ -25,6 +25,7 @@ import com.offsec.nethunter.SQL.NethunterSQL;
 import com.offsec.nethunter.models.NethunterModel;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -39,12 +40,12 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import static com.offsec.nethunter.R.id.f_nethunter_action_search;
-import static com.offsec.nethunter.R.id.f_nethunter_action_snowfall;
 
 public class NetHunterFragment extends Fragment {
     private static final String ARG_SECTION_NUMBER = "section_number";
@@ -52,7 +53,6 @@ public class NetHunterFragment extends Fragment {
     private static final AtomicBoolean NH_FILES_COPY_SCHEDULED = new AtomicBoolean(false);
     private final android.os.Handler nhHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private Button refreshButton;
-    private MenuItem snowfallButton;
     private Button addButton;
     private Button deleteButton;
     private Button moveButton;
@@ -89,16 +89,9 @@ public class NetHunterFragment extends Fragment {
                 inflater.inflate(R.menu.nethunter, menu);
                 MenuItem searchItem = menu.findItem(R.id.f_nethunter_action_search);
                 MenuItem moreItem = menu.findItem(R.id.f_nethunter_action_more);
-                sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
-
                 boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
-                boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
 
                 if (iswatch) searchItem.setVisible(false);
-
-                snowfallButton = menu.findItem(R.id.f_nethunter_action_snowfall);
-                if (snowfall) snowfallButton.setIcon(R.drawable.snowflake_trigger);
-                else snowfallButton.setIcon(R.drawable.snowflake_trigger_bw);
 
                 SearchView searchView = (SearchView) searchItem.getActionView();
                 if (searchView != null) {
@@ -125,10 +118,6 @@ public class NetHunterFragment extends Fragment {
                 if (id == f_nethunter_action_search) return true;
                 if (id == R.id.f_nethunter_action_more) {
                     showMoreSheet();
-                    return true;
-                }
-                if (id == f_nethunter_action_snowfall) {
-                    trigger_snowfall();
                     return true;
                 }
                 return false;
@@ -278,20 +267,6 @@ public class NetHunterFragment extends Fragment {
         }
     }
 
-    private void trigger_snowfall() {
-        sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
-        boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
-        if (snowfall) {
-            sharedpreferences.edit().putBoolean("snowfall_enabled", false).apply();
-            snowfallButton.setIcon(R.drawable.snowflake_trigger_bw);
-            Toast.makeText(requireActivity().getApplicationContext(), "Snowfall disabled. Restart app to take effect.", Toast.LENGTH_SHORT).show();
-        } else {
-            sharedpreferences.edit().putBoolean("snowfall_enabled", true).apply();
-            snowfallButton.setIcon(R.drawable.snowflake_trigger);
-            Toast.makeText(requireActivity().getApplicationContext(), "Snowfall enabled. Restart app to take effect.", Toast.LENGTH_SHORT).show();
-        }
-    }
-
     private void showMoreSheet() {
         com.google.android.material.bottomsheet.BottomSheetDialog dialog =
                 new com.google.android.material.bottomsheet.BottomSheetDialog(
@@ -393,18 +368,18 @@ public class NetHunterFragment extends Fragment {
             com.google.android.material.textfield.TextInputEditText delimEt = sheet.findViewById(R.id.add_delimiter_et);
             com.google.android.material.checkbox.MaterialCheckBox runCb = sheet.findViewById(R.id.add_run_checkbox);
 
-            android.widget.AutoCompleteTextView targetActv = sheet.findViewById(R.id.add_target_actv);
+            ExpandableChoiceView target = sheet.findViewById(R.id.add_target_actv);
             com.google.android.material.button.MaterialButtonToggleGroup posGroup = sheet.findViewById(R.id.add_position_group);
 
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(dialog.getContext(), android.R.layout.simple_list_item_1, titles);
-            targetActv.setAdapter(adapter);
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(dialog.getContext(), R.layout.home_choice_selected_item, titles);
+            target.setAdapter(adapter);
 
             // Defaults
-            if (!titles.isEmpty()) targetActv.setText(titles.get(0), false);
             posGroup.check(R.id.add_after);
             if (titles.isEmpty()) {
                 sheet.findViewById(R.id.add_position_label).setVisibility(View.GONE);
-                sheet.findViewById(R.id.add_target_til).setVisibility(View.GONE);
+                sheet.findViewById(R.id.add_target_label).setVisibility(View.GONE);
+                target.setVisibility(View.GONE);
                 posGroup.setVisibility(View.GONE);
             }
             dialog.setContentView(sheet);
@@ -434,8 +409,7 @@ public class NetHunterFragment extends Fragment {
                 List<NethunterModel> current = NethunterData.getInstance().nethunterModelListFull;
                 int size = (current == null) ? 0 : current.size();
 
-                String tgtTitle = String.valueOf(targetActv.getText());
-                int targetItemIndex = titles.indexOf(tgtTitle); // -1 if not found in snapshot
+                int targetItemIndex = titles.indexOf(target.getSelectedItem());
 
                 boolean placeBefore = posGroup.getCheckedButtonId() == R.id.add_before;
 
@@ -487,17 +461,14 @@ public class NetHunterFragment extends Fragment {
             View sheet = inflater.inflate(R.layout.nethunter_move_bottomsheet, null, false);
 
             // Setup dropdown adapters
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(dialog.getContext(), android.R.layout.simple_list_item_1, titles);
-            android.widget.AutoCompleteTextView sourceActv = sheet.findViewById(R.id.move_source_actv);
-            android.widget.AutoCompleteTextView targetActv = sheet.findViewById(R.id.move_target_actv);
-            sourceActv.setAdapter(adapter);
-            targetActv.setAdapter(adapter);
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(dialog.getContext(), R.layout.home_choice_selected_item, titles);
+            ExpandableChoiceView source = sheet.findViewById(R.id.move_source_actv);
+            ExpandableChoiceView target = sheet.findViewById(R.id.move_target_actv);
+            source.setAdapter(adapter);
+            target.setAdapter(adapter);
 
             // Sensible defaults: source first item, target second (or first if only one)
-            int defaultSource = 0;
-            int defaultTarget = Math.min(1, titles.size() - 1);
-            if (!titles.isEmpty()) sourceActv.setText(titles.get(defaultSource), false);
-            if (!titles.isEmpty()) targetActv.setText(titles.get(defaultTarget), false);
+            target.setSelection(Math.min(1, titles.size() - 1));
 
             com.google.android.material.button.MaterialButtonToggleGroup posGroup = sheet.findViewById(R.id.move_position_group);
             // Default to After for a more natural append-like move
@@ -510,14 +481,10 @@ public class NetHunterFragment extends Fragment {
 
             cancelBtn.setOnClickListener(x -> dialog.dismiss());
             confirmBtn.setOnClickListener(x -> {
-                String srcTitle = String.valueOf(sourceActv.getText());
-                String tgtTitle = String.valueOf(targetActv.getText());
-
-                if (srcTitle.isEmpty()) { sourceActv.setError("Select an item"); return; }
-                if (tgtTitle.isEmpty()) { targetActv.setError("Select a target"); return; }
-
-                int originalIndex = adapter.getPosition(srcTitle);
-                int targetItemIndex = adapter.getPosition(tgtTitle);
+                String srcTitle = (String) source.getSelectedItem();
+                String tgtTitle = (String) target.getSelectedItem();
+                int originalIndex = srcTitle == null || srcTitle.isEmpty() ? -1 : adapter.getPosition(srcTitle);
+                int targetItemIndex = tgtTitle == null || tgtTitle.isEmpty() ? -1 : adapter.getPosition(tgtTitle);
                 if (originalIndex < 0 || targetItemIndex < 0) {
                     Toast.makeText(requireContext(), "Invalid selection", Toast.LENGTH_SHORT).show();
                     return;
@@ -571,11 +538,9 @@ public class NetHunterFragment extends Fragment {
                 com.google.android.material.checkbox.MaterialCheckBox cb =
                         new com.google.android.material.checkbox.MaterialCheckBox(dialog.getContext());
                 cb.setText(titles.get(i));
-                cb.setTextColor(androidx.core.content.ContextCompat.getColor(
-                        dialog.getContext(), R.color.home_nh_text));
+                cb.setTextColor(MaterialColors.getColor(cb, R.attr.nhText));
                 cb.setButtonTintList(android.content.res.ColorStateList.valueOf(
-                        androidx.core.content.ContextCompat.getColor(
-                                dialog.getContext(), R.color.home_nh_accent)));
+                        MaterialColors.getColor(cb, R.attr.nhAccent)));
                 cb.setChecked(false);
                 cb.setTag(i); // store 0-based position index
                 container.addView(cb);

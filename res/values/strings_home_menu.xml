@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_toolbar_more_options">More options</string>
+    <string name="home_info_close">Close</string>
+    <string name="snowfall_turn_on">Turn on snowfall</string>
+    <string name="snowfall_turn_off">Turn off snowfall</string>
+    <string name="home_item_to_move">Item to move</string>
+    <string name="home_item_place_near">Place near</string>
+</resources>

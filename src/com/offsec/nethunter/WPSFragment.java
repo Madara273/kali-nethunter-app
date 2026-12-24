@@ -13,7 +13,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,6 +24,7 @@ import androidx.fragment.app.FragmentManager;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -35,11 +35,11 @@ import android.util.Log;
 public class WPSFragment extends Fragment {
     public static final String TAG = "WPSFragment";
     private static final String ARG_SECTION_NUMBER = "section_number";
-    private Spinner ifaceSpinner;
+    private ExpandableChoiceView ifaceSpinner;
     private String selectedInterface = "wlan0";
     private TextView CustomPIN;
     private TextView DelayTime;
-    private Spinner WPSList;
+    private ExpandableChoiceView WPSList;
     private CheckBox PixieCheckbox;
     private CheckBox PixieForceCheckbox;
     private CheckBox BruteCheckbox;

@@ -18,7 +18,7 @@
         android:clickable="true"
         android:focusable="true"
         android:text="Loading"
-        android:textColor="@color/home_nh_text"
+        android:textColor="?attr/nhText"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -34,5 +34,5 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/home_nh_border" />
+        android:background="?attr/nhBorder" />
 </LinearLayout>

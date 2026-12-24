@@ -12,7 +12,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -22,6 +21,7 @@ import androidx.annotation.Nullable;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -57,7 +57,7 @@ public class BtDuckyFragment extends BTFragment {
         ShellExecuter exe = new ShellExecuter();
 
         String[] duckyscript_file = getDuckyScriptFiles();
-        Spinner duckyscriptSpinner = rootView.findViewById(R.id.duckhunter_preset_spinner);
+        ExpandableChoiceView duckyscriptSpinner = rootView.findViewById(R.id.duckhunter_preset_spinner);
         ArrayAdapter<String> duckyscriptAdapter = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_spinner_item, duckyscript_file);
         duckyscriptAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         duckyscriptSpinner.setAdapter(duckyscriptAdapter);

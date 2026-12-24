@@ -18,7 +18,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -30,6 +29,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.utils.NhPaths;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -144,7 +144,7 @@ public class DuckHunterConvertFragment extends Fragment implements View.OnClickL
 
         // Duckhunter preset spinner templates
         String[] duckyscript_file = getDuckyScriptFiles();
-        Spinner duckyscriptSpinner = rootView.findViewById(R.id.duckhunter_preset_spinner);
+        ExpandableChoiceView duckyscriptSpinner = rootView.findViewById(R.id.duckhunter_preset_spinner);
         ArrayAdapter<String> duckyscriptAdapter = new ArrayAdapter<>(activity, android.R.layout.simple_spinner_item, duckyscript_file);
         duckyscriptAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         duckyscriptSpinner.setAdapter(duckyscriptAdapter);

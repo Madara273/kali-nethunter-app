@@ -1,10 +1,11 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:strokeColor="@color/green"
     app:strokeWidth="3dp"
-    app:cardBackgroundColor="?attr/colorSurface"
     android:layout_margin="8dp">
 
     <LinearLayout
@@ -17,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="GPS Settings"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/nhText"
             android:paddingBottom="16dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -26,7 +27,6 @@
             android:layout_height="wrap_content"
             android:text="Close"
             android:layout_gravity="end"
-            android:textColor="@color/orange"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            style="@style/Home.Button.OutlineAction" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

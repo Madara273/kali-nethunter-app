@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Screen.Root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,11 +9,10 @@
     android:padding="16dp">
 
     <com.google.android.material.card.MaterialCardView
+        style="@style/Home.Surface.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp">
+        android:layout_marginBottom="16dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -46,11 +46,10 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
+        style="@style/Home.Surface.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
         android:id="@+id/search_filters">
 
         <RelativeLayout
@@ -66,13 +65,15 @@
                 android:layout_centerInParent="true"
                 android:visibility="gone"/>
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/exdb_platform_spinner"
                 android:layout_gravity="center_horizontal"
                 android:layout_toEndOf="@+id/textView17" />
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/exdb_type_spinner"

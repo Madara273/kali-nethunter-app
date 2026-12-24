@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Screen.Root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fullScrollView"
     android:layout_width="match_parent"
@@ -12,10 +13,9 @@
         android:padding="8dp">
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -25,6 +25,7 @@
 
                 <!-- Clickable header with arrow icon replaced by TextView with compound drawable -->
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/audioSettingsHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -32,7 +33,7 @@
                     android:text="@string/audio_settings"
                     android:textStyle="bold"
                     android:textSize="18sp"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:gravity="center_vertical"
                     app:drawableTint="@color/orange"
                     android:clickable="true"
@@ -49,6 +50,7 @@
                     android:visibility="gone">
 
                     <com.google.android.material.checkbox.MaterialCheckBox
+                        android:buttonTint="@color/home_selection_tint"
                         android:id="@+id/auto_start"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -67,7 +69,8 @@
                             android:layout_weight="0.5"
                             android:text="@string/input_buffer_headroom" />
 
-                        <Spinner
+                        <com.offsec.nethunter.widget.ExpandableChoiceView
+                            style="@style/Home.Dialog.Choice"
                             android:id="@+id/bufferHeadroomSpinner"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -85,7 +88,8 @@
                             android:layout_weight="0.5"
                             android:text="@string/input_target_latency" />
 
-                        <Spinner
+                        <com.offsec.nethunter.widget.ExpandableChoiceView
+                            style="@style/Home.Dialog.Choice"
                             android:id="@+id/targetLatencySpinner"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -96,10 +100,9 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -109,21 +112,22 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/audio_buttons_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/audio_audio_control"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/audio_host_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text">
                     <com.google.android.material.textfield.TextInputEditText
@@ -135,10 +139,11 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/home_section_spacing"
                     android:hint="@string/audio_text_port_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text">
                     <com.google.android.material.textfield.TextInputEditText
@@ -154,17 +159,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_waiting"
-                    android:textColor="@android:color/holo_orange_light"
-                    style="@style/Widget.Material3.Button.Outlined"
+                    style="@style/Home.Button.OutlineAction"
                     android:layout_marginTop="8dp"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -174,12 +177,13 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/title2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/audio_logs"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
@@ -212,17 +216,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/audio_clear_logs"
-                    android:textColor="@android:color/holo_orange_light"
-                    style="@style/Widget.Material3.Button.Outlined"
+                    style="@style/Home.Button.OutlineAction"
                     android:layout_marginTop="8dp"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -232,12 +234,13 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/title3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/audio_about_module"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />

@@ -1,10 +1,12 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <ScrollView
+        android:theme="@style/ThemeOverlay.Home.Screen"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content">
 
         <LinearLayout
+            style="@style/Home.Surface.Panel"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:paddingLeft="16dp"
@@ -32,18 +34,16 @@
                 android:textAppearance="?android:attr/textAppearanceMedium"
                 android:text="Select template" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/set_template"
-                android:spinnerMode="dropdown" />
+                android:id="@+id/set_template" />
         </LinearLayout>
 
             <View
-                android:id="@+id/divider"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -60,6 +60,7 @@
                     android:textAppearance="?android:attr/textAppearanceMedium" />
 
                 <EditText
+                    style="@style/Home.Field.Native"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -84,6 +85,7 @@
                     android:textAppearance="?android:attr/textAppearanceMedium" />
 
                 <EditText
+                    style="@style/Home.Field.Native"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -109,6 +111,7 @@
                     android:textAppearance="?android:attr/textAppearanceMedium" />
 
                 <EditText
+                    style="@style/Home.Field.Native"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -133,6 +136,7 @@
                 android:orientation="horizontal">
 
                 <EditText
+                    style="@style/Home.Field.Native"
                     android:id="@+id/set_pic"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -144,6 +148,7 @@
             </LinearLayout>
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/refreshPreview"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -151,10 +156,8 @@
                 android:layout_weight="1"/>
 
             <View
-                android:id="@+id/divider4"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider4" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -177,29 +180,29 @@
             android:orientation="horizontal">
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/reset_template"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Reset"
-                android:textColor="#ffffffff" />
+                android:text="Reset" />
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/save_template"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Save"
-                android:textColor="#ffffffff" />
+                android:text="Save" />
         </LinearLayout>
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/start_set"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Launch SET"
-                android:textColor="#ffffffff" />
+                android:text="Launch SET" />
         </LinearLayout>
     </ScrollView>
 </layout>

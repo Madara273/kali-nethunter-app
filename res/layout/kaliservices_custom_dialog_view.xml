@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:textColor="@color/home_nh_text"
+        android:textColor="?attr/nhText"
         android:textSize="16sp" />
 
     <com.google.android.material.textfield.TextInputLayout
@@ -27,6 +27,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="textUri"
-            android:textColor="@color/home_nh_text" />
+            android:textColor="?attr/nhText" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

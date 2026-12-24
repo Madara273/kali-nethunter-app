@@ -29,14 +29,14 @@
             android:paddingBottom="4dp"
             android:text="Delete commands"
             android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="@color/home_nh_text" />
+            android:textColor="?attr/nhText" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:text="Select commands to remove"
-            android:textColor="@color/home_nh_muted"
+            android:textColor="?attr/nhMuted"
             android:textSize="12sp" />
 
         <LinearLayout

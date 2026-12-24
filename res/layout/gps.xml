@@ -1,12 +1,12 @@
 <com.google.android.material.card.MaterialCardView
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="8dp">
+    android:layout_margin="16dp">
 
     <ScrollView
         android:layout_width="fill_parent"
@@ -23,7 +23,7 @@
             android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="20dp"
-            android:background="?android:attr/listDivider" />
+            android:background="?attr/nhBorder" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/switch_gps_provider"
@@ -45,8 +45,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/gps_wlan_interface_hint"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="@color/box_stroke_color"
+            style="@style/Home.Dialog.Field"
             app:boxBackgroundColor="@color/transparent"
             app:hintTextColor="@color/ifc_hint_text"
             android:layout_marginBottom="12dp">
@@ -57,7 +56,7 @@
                 android:layout_height="wrap_content"
                 android:autofillHints="none"
                 android:ems="10"
-                android:textColor="@color/ifc_text"
+                android:textColor="?attr/nhText"
                 android:inputType="text"
                 android:text="@string/gps_wlan_interface_text" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -66,8 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/gps_bluetooth_device_hint"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="@color/box_stroke_color"
+            style="@style/Home.Dialog.Field"
             app:boxBackgroundColor="@color/transparent"
             app:hintTextColor="@color/ifc_hint_text"
             android:layout_marginBottom="12dp">
@@ -76,7 +74,7 @@
                 android:id="@+id/bt_interface"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/ifc_text"
+                android:textColor="?attr/nhText"
                 android:inputType="text"
                 android:text="@string/gps_bluetooth_device_text" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -85,8 +83,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/gps_current_satellites_hint"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="@color/box_stroke_color"
+            style="@style/Home.Dialog.Field"
             app:boxBackgroundColor="@color/transparent"
             app:hintTextColor="@color/ifc_hint_text">
 
@@ -151,14 +148,13 @@
                 android:layout_height="56dp"
                 android:layout_weight="1"
                 android:text="@string/gps_button_launch_app"
-                android:textColor="@color/white"
                 android:contentDescription="@string/gps_button_launch_app"
                 android:layout_margin="5dp"
                 app:iconPadding="8dp"
                 app:icon="@drawable/ic_kismet"
                 app:iconTint="@color/orange"
                 app:iconSize="32dp"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+                style="@style/Home.Button.OutlineAction" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/gps_button_settings"
@@ -167,7 +163,7 @@
                 android:layout_marginStart="12dp"
                 android:icon="@drawable/ic_action_settings_applications"
                 android:contentDescription="@string/gps_button_settings_description"
-                style="@style/Widget.Material3.Button.Outlined"
+                style="@style/Home.Button.OutlineAction"
                 android:visibility="gone" />
         </LinearLayout>
 

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_home_nethunter">
+    android:background="?attr/nhSectionBackground">
 
     <LinearLayout
         android:id="@+id/f_nethunter_header"
@@ -26,7 +26,7 @@
             android:padding="4dp"
             android:gravity="center"
             android:text="@string/nethunter_system_information"
-            android:textColor="@color/home_nh_accent"
+            android:textColor="?attr/nhAccent"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
             android:paddingEnd="4dp"
             android:paddingBottom="4dp"
             android:text="@string/nethunter_description"
-            android:textColor="@color/home_nh_muted"
+            android:textColor="?attr/nhMuted"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -78,42 +78,47 @@
             android:id="@+id/f_nethunter_linearlayoutBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/f_nethunter_refreshButton"
-                style="@style/Home.Button.NetHunter"
+                style="@style/Home.Button.ScreenAction"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="3dp"
+                android:minHeight="48dp"
                 android:text="@string/nethunter_refresh" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/f_nethunter_addItemButton"
-                style="@style/Home.Button.NetHunter"
+                style="@style/Home.Button.ScreenAction"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="3dp"
+                android:minHeight="48dp"
                 android:text="@string/nethunter_add" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/f_nethunter_deleteItemButton"
-                style="@style/Home.Button.NetHunter"
+                style="@style/Home.Button.ScreenAction"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="3dp"
+                android:minHeight="48dp"
                 android:text="@string/nethunter_delete" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/f_nethunter_moveItemButton"
-                style="@style/Home.Button.NetHunter"
+                style="@style/Home.Button.ScreenAction"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="3dp"
+                android:minHeight="48dp"
                 android:text="@string/nethunter_move" />
         </LinearLayout>
     </FrameLayout>

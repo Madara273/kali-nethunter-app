@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kernel_flasher_system_info">System info</string>
+    <string name="kernel_flasher_no_file">File not selected</string>
+    <string name="kernel_flasher_select_zip">Select kernel ZIP</string>
+    <string name="kernel_flasher_reboot">Reboot device</string>
+</resources>

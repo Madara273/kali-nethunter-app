@@ -24,7 +24,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -42,6 +41,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.ShellExecuter;
 import com.offsec.nethunter.utils.NhPaths;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -53,9 +53,9 @@ import java.util.List;
 public class EvilTwinFragment extends Fragment {
 
     // UI Components
-    private Spinner interfaceSpinner;
+    private ExpandableChoiceView interfaceSpinner;
     private Button scanButton;
-    private Spinner targetSpinner;
+    private ExpandableChoiceView targetSpinner;
     private TextView channelText;
     private CheckBox concurrencyCheckBox;
     private RadioGroup apSourceGroup;
@@ -646,7 +646,7 @@ if (_iwInfo.contains("type monitor")) {
     }
 
     private void SetupDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle(R.string.eviltwin_setup_title);
         builder.setMessage(R.string.eviltwin_setup_message);
         builder.setPositiveButton(R.string.eviltwin_setup_button, (dialog, which) -> {
@@ -677,7 +677,7 @@ if (_iwInfo.contains("type monitor")) {
     }
 
     private void showEvilTwinDescription() {
-        MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder2.setTitle("EvilTwin");
         builder2.setMessage(getString(R.string.eviltwin_description));
         builder2.setPositiveButton("OK", null);

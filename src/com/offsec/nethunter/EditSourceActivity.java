@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
+import com.offsec.nethunter.utils.NHTheme;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
 
@@ -15,7 +16,6 @@ import java.util.Locale;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NavUtils;
-import androidx.core.content.ContextCompat;
 
 public class EditSourceActivity extends AppCompatActivity {
     private String configFilePath = "";
@@ -28,13 +28,13 @@ public class EditSourceActivity extends AppCompatActivity {
         if (com.offsec.nethunter.utils.WatchUi.isWatch(this)) {
             setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_NOSENSOR);
         }
+        NHTheme.applyTo(this);
         super.onCreate(savedInstanceState);
         activity = this;
         Bundle b = getIntent().getExtras();
         assert b != null;
         configFilePath = b.getString("path");
         setContentView(R.layout.source);
-        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.darkTitle));
 
         EditText source = findViewById(R.id.source);
         source.setText(String.format(Locale.getDefault(),getString(R.string.loading_file), configFilePath));

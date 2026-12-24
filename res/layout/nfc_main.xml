@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
+        android:background="@drawable/bg_home_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="12dp">
 
         <!-- Header Description  -->
         <TextView
+            android:textAppearance="@style/Home.Text.Detail"
             android:id="@+id/nfcDesc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -36,6 +42,7 @@
                 android:textSize="16sp" />
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/nfcRefresh"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -44,11 +51,11 @@
 
         <!-- Section: Features -->
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Features"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:paddingTop="20dp" />
 
         <TextView
@@ -60,11 +67,11 @@
 
         <!-- Section: Limitations -->
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Limitations (Device)"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:paddingTop="20dp" />
 
         <TextView
@@ -75,11 +82,11 @@
 
         <!-- Section: Hardware -->
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Internal NFC Hardware (Device)"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:paddingTop="20dp" />
 
         <TextView
@@ -90,11 +97,11 @@
 
         <!-- Section: External NFC Hardware -->
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="External NFC Hardware"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:paddingTop="20dp" />
 
         <LinearLayout
@@ -113,6 +120,7 @@
                 android:textIsSelectable="true" />
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/nfcExtRefresh"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -121,11 +129,11 @@
 
         <!-- Section: Developer -->
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Module Info"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:paddingTop="20dp" />
 
         <TextView

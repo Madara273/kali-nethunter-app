@@ -10,17 +10,17 @@
             android:background="@drawable/bg_home_sheet_handle" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Edit command" android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="@color/home_nh_text" />
+            android:textColor="?attr/nhText" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginBottom="12dp" android:text="Update this custom command"
-            android:textColor="@color/home_nh_muted" android:textSize="12sp" />
+            android:textColor="?attr/nhMuted" android:textSize="12sp" />
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Home.Dialog.Field" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:hint="Label">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/f_customcommands_edit_adb_et_commandlabel"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:inputType="text" android:textColor="@color/home_nh_text" />
+                android:inputType="text" android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Home.Dialog.Field" android:layout_width="match_parent"
@@ -28,25 +28,25 @@
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/f_customcommands_edit_adb_et_command"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:inputType="textVisiblePassword" android:textColor="@color/home_nh_text" />
+                android:inputType="textVisiblePassword" android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginBottom="8dp" android:text="Send to"
-            android:textColor="@color/home_nh_muted" android:textSize="13sp" />
+            android:textColor="?attr/nhMuted" android:textSize="13sp" />
         <com.offsec.nethunter.widget.ExpandableChoiceView android:id="@+id/f_customcommands_edit_adb_spr_sendto"
             style="@style/Home.Dialog.Choice" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:entries="@array/custom_commands_sendto_array" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:layout_marginBottom="8dp" android:text="Execution mode"
-            android:textColor="@color/home_nh_muted" android:textSize="13sp" />
+            android:textColor="?attr/nhMuted" android:textSize="13sp" />
         <com.offsec.nethunter.widget.ExpandableChoiceView android:id="@+id/f_customcommands_edit_adb_spr_execmode"
             style="@style/Home.Dialog.Choice" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:entries="@array/custom_commands_execmode_array" />
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/f_customcommands_edit_adb_checkbox_runonboot"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:buttonTint="@color/home_nh_accent"
-            android:text="Run on boot" android:textColor="@color/home_nh_text" />
+            android:layout_marginTop="8dp" android:buttonTint="?attr/nhAccent"
+            android:text="Run on boot" android:textColor="?attr/nhText" />
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:gravity="end" android:orientation="horizontal">

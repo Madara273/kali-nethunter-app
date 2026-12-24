@@ -1,4 +1,5 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -11,11 +12,10 @@
 
         <!-- ID -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -26,11 +26,11 @@
                 android:gravity="center_vertical">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/id_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     android:hint="ID">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -41,12 +41,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/counter_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     android:hint="Counter">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -57,13 +57,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/sleep_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     android:hint="Sleep">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -78,11 +77,10 @@
 
         <!-- Data -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -92,11 +90,11 @@
                 android:gravity="center_vertical">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/data_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     android:hint="Data Value">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -112,11 +110,10 @@
         <!-- Mode -->
         <!-- Mode -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="8dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -125,21 +122,20 @@
 
                 <!-- Spinner inside card -->
                 <com.google.android.material.card.MaterialCardView
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent"
                     android:id="@+id/spinner_modules_card"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    app:strokeColor="@color/nh_box_stroke_spinner"
-                    app:strokeWidth="2dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="0dp"
+                    android:layout_height="wrap_content"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/usb_mode_spinner"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:spinnerMode="dropdown"/>
+                        android:layout_height="wrap_content"/>
                 </com.google.android.material.card.MaterialCardView>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -147,11 +143,10 @@
 
         <!-- Debug -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -161,6 +156,7 @@
                 android:gravity="center_vertical">
 
                 <androidx.appcompat.widget.SwitchCompat
+                    app:thumbTint="@color/home_selection_tint"
                     android:id="@+id/btn_toggle_usb_ttyOutput"
                     android:text="Debug"
                     android:layout_width="0dp"

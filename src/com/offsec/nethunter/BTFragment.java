@@ -28,7 +28,6 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ListView;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -48,6 +47,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -454,7 +454,7 @@ public class BTFragment extends Fragment {
                         "mknod --mode=666 /dev/rfcomm0 c 216 0");
             }
 
-            final Spinner ifaces = rootView.findViewById(R.id.hci_interface);
+            final ExpandableChoiceView ifaces = rootView.findViewById(R.id.hci_interface);
 
             // Bluebinder or bt_smd
             final TextView Binder = rootView.findViewById(R.id.bluebinder);
@@ -970,7 +970,7 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             final Button dbusButton = BTFragment.findViewById(R.id.dbus_button);
             final Button btButton = BTFragment.findViewById(R.id.bt_button);
             final Button hciButton = BTFragment.findViewById(R.id.hci_button);
-            final Spinner ifaces = BTFragment.findViewById(R.id.hci_interface);
+            final ExpandableChoiceView ifaces = BTFragment.findViewById(R.id.hci_interface);
             SharedPreferences sharedpreferences = context.getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
 
             EXEC.execute(() -> {
@@ -1308,9 +1308,9 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
                                  Bundle savedInstanceState) {
             View rootView = inflater.inflate(R.layout.bt_carwhisperer, container, false);
             // TTS Fields
-            final Spinner ttsDropdown = rootView.findViewById(R.id.tts_message_dropdown);
-            Spinner ttsVoiceSpinner = rootView.findViewById(R.id.tts_voice_spinner);
-            Spinner ttsSpeedSpinner = rootView.findViewById(R.id.tts_speed_spinner);
+            final ExpandableChoiceView ttsDropdown = rootView.findViewById(R.id.tts_message_dropdown);
+            ExpandableChoiceView ttsVoiceSpinner = rootView.findViewById(R.id.tts_voice_spinner);
+            ExpandableChoiceView ttsSpeedSpinner = rootView.findViewById(R.id.tts_speed_spinner);
             final EditText ttsInput = rootView.findViewById(R.id.tts_input);
             final Button ttsGenerate = rootView.findViewById(R.id.generate_tts);
 
@@ -1337,7 +1337,7 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             final EditText hci_channel = rootView.findViewById(R.id.hci_channel);
 
             // CW Mode
-            Spinner cwmode = rootView.findViewById(R.id.cwmode);
+            ExpandableChoiceView cwmode = rootView.findViewById(R.id.cwmode);
             final ArrayList<String> modes = new ArrayList<>();
             modes.add("Listen");
             modes.add("Inject");
@@ -1602,7 +1602,7 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             final EditText badbt_class = rootView.findViewById(R.id.badbt_class);
 
             // Class spinner
-            Spinner badbtclass = rootView.findViewById(R.id.badbt_class_spinner);
+            ExpandableChoiceView badbtclass = rootView.findViewById(R.id.badbt_class_spinner);
             final ArrayList<String> classes = new ArrayList<>();
             classes.add("Keyboard");
             classes.add("Headset");
@@ -1702,7 +1702,7 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             });
 
             // Mode
-            Spinner badbtmode = rootView.findViewById(R.id.badbtmode);
+            ExpandableChoiceView badbtmode = rootView.findViewById(R.id.badbtmode);
             View BadBTSettingsView = rootView.findViewById(R.id.badbtsettings_layout);
             final ArrayList<String> modes = new ArrayList<>();
             modes.add("Send strings");
@@ -1726,8 +1726,8 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             // Prefix
             CheckBox uacCheckBox = rootView.findViewById(R.id.uac_bypass);
             View BadBTUACView = rootView.findViewById(R.id.badbtuac_layout);
-            Spinner badbtprefix = rootView.findViewById(R.id.badbtprefix);
-            Spinner badbtpresets_uac = rootView.findViewById(R.id.badbtpresets_uac);
+            ExpandableChoiceView badbtprefix = rootView.findViewById(R.id.badbtprefix);
+            ExpandableChoiceView badbtpresets_uac = rootView.findViewById(R.id.badbtpresets_uac);
             final ArrayList<String> presets_uac = new ArrayList<>();
             final ArrayList<String> prefixes = new ArrayList<>();
             prefixes.add("Mobile Home");
@@ -1799,7 +1799,7 @@ private void applyAirplaneButtonStyle(android.widget.ImageButton btn, boolean on
             });
 
             // Presets
-            Spinner badbtpresets = rootView.findViewById(R.id.badbtpresets);
+            ExpandableChoiceView badbtpresets = rootView.findViewById(R.id.badbtpresets);
             // Removed duplicate lookup: use existing badbt_string instead of re-finding editBadBT
             final ArrayList<String> presets = new ArrayList<>();
             presets.add("Rickroll");

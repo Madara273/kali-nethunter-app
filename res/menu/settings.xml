@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/settings_animation_tools"
+        android:icon="@drawable/ic_home_more"
+        android:title="@string/settings_animation_tools"
+        app:showAsAction="always" />
+</menu>

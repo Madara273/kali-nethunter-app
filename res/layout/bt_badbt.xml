@@ -1,17 +1,22 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content">
 
     <LinearLayout
+        android:padding="12dp"
+        android:background="@drawable/bg_home_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
         android:orientation="vertical"
         android:focusableInTouchMode="true">
 
         <TextView
+            android:textAppearance="@style/Home.Text.Detail"
             android:id="@+id/badbt_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,9 +36,10 @@
             android:layout_height="wrap_content"
             android:text="Bluetooth interface"
             android:padding="4dp"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textAppearance="@style/Home.Text.Heading" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/badbt_interface"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,9 +58,10 @@
                 android:layout_height="wrap_content"
                 android:text="Bluetooth address"
                 android:padding="4dp"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                android:textAppearance="@style/Home.Text.Heading" />
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/badbt_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -67,7 +74,7 @@
             android:layout_height="wrap_content"
             android:text="Bluetooth class"
             android:padding="4dp"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textAppearance="@style/Home.Text.Heading" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -75,13 +82,14 @@
             android:layout_gravity="center_horizontal"
             android:orientation="horizontal">
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/badbt_class_spinner"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:prompt="@string/payload_select" />
+                android:layout_height="wrap_content" />
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/badbt_class"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -102,9 +110,10 @@
                 android:layout_height="wrap_content"
                 android:text="Name"
                 android:padding="4dp"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                android:textAppearance="@style/Home.Text.Heading" />
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/badbt_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -112,6 +121,7 @@
                 android:layout_weight="15" />
 
             <ImageButton
+                android:tint="?attr/nhAccent"
                 android:id="@+id/refreshBadBTStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -120,10 +130,8 @@
         </LinearLayout>
 
         <View
-            android:id="@+id/divider2"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="?android:attr/listDivider" />
+            style="@style/Home.Divider.Section"
+            android:id="@+id/divider2" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -140,7 +148,7 @@
                 android:layout_margin="10dp"
                 android:layout_weight="1"
                 android:text="Server:"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_1"/>
 
@@ -152,7 +160,7 @@
                 android:layout_weight="1"
                 android:hint="Loading.."
                 android:maxLength="50"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_1" />
 
@@ -169,18 +177,16 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/badbtserver_button"
             android:text="Start"
-            android:textColor="#ffffffff"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent" />
 
         <View
-            android:id="@+id/divider3"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="?android:attr/listDivider" />
+            style="@style/Home.Divider.Section"
+            android:id="@+id/divider3" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -193,13 +199,13 @@
                 android:layout_height="wrap_content"
                 android:text="Mode"
                 android:padding="4dp"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                android:textAppearance="@style/Home.Text.Heading" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/badbtmode"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:prompt="@string/payload_select" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
     <LinearLayout
@@ -220,13 +226,13 @@
                 android:layout_height="wrap_content"
                 android:text="Prefix"
                 android:padding="4dp"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                android:textAppearance="@style/Home.Text.Heading" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/badbtprefix"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:prompt="@string/payload_select" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <LinearLayout
@@ -241,13 +247,13 @@
                 android:layout_height="wrap_content"
                 android:text="Preset"
                 android:padding="4dp"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                android:textAppearance="@style/Home.Text.Heading" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/badbtpresets"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:prompt="@string/payload_select" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <LinearLayout
@@ -259,32 +265,32 @@
             android:padding="4dp">
 
             <CheckBox
+                android:buttonTint="@color/home_selection_tint"
                 android:id="@+id/uac_bypass"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="false"
                 android:text="UAC Bypass" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/badbtpresets_uac"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:visibility="gone"/>
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/injectstringbrowse"
             android:layout_width="fill_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:text="Load from file"
-            android:textColor="#ffffffff" />
+            android:text="Load from file" />
 
         <View
-            android:id="@+id/divider4"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="?android:attr/listDivider" />
+            style="@style/Home.Divider.Section"
+            android:id="@+id/divider4" />
 
         <TextView
             android:layout_width="match_parent"
@@ -293,6 +299,7 @@
             android:padding="4dp" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/editBadBT"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -303,12 +310,12 @@
     </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/start_badbt"
             android:layout_width="fill_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:text="Send"
-            android:textColor="#ffffffff" />
+            android:text="Send" />
 
     </LinearLayout>
 </ScrollView>

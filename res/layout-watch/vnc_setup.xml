@@ -6,6 +6,7 @@
      centre). The advanced settings stay hidden on watches (the fragment hides them), they are
      kept here only for their view ids. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Screen.Root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,17 +24,17 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/set_up_vnc"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Home.Button.OutlineAction"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
             android:textSize="13sp"
-            android:textColor="@color/white"
             android:text="@string/vnc_setup_local_server"
             app:cornerRadius="22dp" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
+            style="@style/Home.CheckBox"
             android:id="@+id/vnc_checkBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -44,6 +45,7 @@
             android:text="@string/vnc_localhost_only" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
+            style="@style/Home.CheckBox"
             android:id="@+id/vnc_serviceCheckBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -61,6 +63,7 @@
             android:baselineAligned="false">
 
             <com.google.android.material.checkbox.MaterialCheckBox
+                style="@style/Home.CheckBox"
                 android:id="@+id/delay_checkBox"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -74,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
-                app:boxStrokeColor="@color/ifc_box_stroke"
+                app:boxStrokeColor="@color/home_field_stroke"
                 app:boxBackgroundColor="@color/transparent"
                 app:hintEnabled="false">
 
@@ -109,7 +112,8 @@
                 android:alpha="0.75"
                 android:text="@string/vnc_user_text" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice.Compact"
                 android:id="@+id/user"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -132,7 +136,8 @@
                 android:alpha="0.75"
                 android:text="@string/vnc_display_text" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice.Compact"
                 android:id="@+id/display"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -143,7 +148,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/vnc_audio"
-            style="@style/WatchSmallButton"
+            style="@style/Home.Button.WatchAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -159,7 +164,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/start_vnc"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
@@ -169,7 +174,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/stop_vnc"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
@@ -181,37 +186,47 @@
         <!-- server status with the refresh button, then the active sessions -->
         <LinearLayout
             android:id="@+id/linearLayout2"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/status"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textSize="13sp"
-                android:text="@string/vnc_kex_server_status" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/KeXstatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:hint="-"
-                android:maxLength="17"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vnc_kex_server_status"
+                    android:textColor="?attr/nhText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/KeXstatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:hint="-"
+                    android:textColor="?attr/nhAccent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <ImageButton
+                android:tint="?attr/nhAccent"
                 android:id="@+id/refreshKeX"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_marginStart="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:scaleType="centerInside"
-                android:contentDescription="@string/vnc_content_description_none"
+                android:contentDescription="@string/vnc_refresh_status"
                 app:srcCompat="@drawable/ic_action_refresh" />
         </LinearLayout>
 
@@ -242,7 +257,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/vncClientStart"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Home.Button.ScreenAction"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
             android:layout_marginTop="8dp"
@@ -255,7 +270,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/AdvancedButton"
-            style="@style/WatchSmallButton"
+            style="@style/Home.Button.WatchAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -280,7 +295,8 @@
                 android:textSize="12sp"
                 android:text="@string/vnc_kex_server_resolution_optional" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice.Compact"
                 android:id="@+id/vncresolution"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -290,38 +306,35 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/DelVncResolutionButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_remove_selected_resolution_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/AddVncResolutionButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_new_resolution_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/BackupVncResolutions"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_backup_resolutions_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/RestoreVncResolutions"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_restore_resolutions_button" />
 
             <View
-                android:id="@+id/divider3"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="6dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider3" />
 
             <TextView
                 android:id="@+id/textView6"
@@ -334,19 +347,20 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/AddUserButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_add_new_kali_user" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/DelUserButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_remove_selected_kali_user" />
 
             <androidx.appcompat.widget.SwitchCompat
+                app:thumbTint="@color/home_selection_tint"
                 android:id="@+id/immersionSwitch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -355,10 +369,8 @@
                 android:text="@string/vnc_immersive_mode" />
 
             <View
-                android:id="@+id/divider2"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider2" />
 
             <TextView
                 android:id="@+id/textView2"
@@ -369,7 +381,8 @@
                 android:textSize="12sp"
                 android:text="@string/vnc_device_resolution_for_hdmi" />
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice.Compact"
                 android:id="@+id/resolution"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -379,42 +392,42 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/ApplyResolutionButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_apply_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/DelResolutionButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_remove_selected_resolution" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/AddResolutionButton"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_new_resolution" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/reset_hdmi"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_reset_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/BackupResolutions"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_backup_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/RestoreResolutions"
-                style="@style/WatchSmallButton"
+                style="@style/Home.Button.WatchAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/vnc_restore_button" />

@@ -1,10 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Home.Screen.Root" parent="">
+        <item name="android:background">?attr/nhSectionBackground</item>
+        <item name="android:theme">@style/ThemeOverlay.Home.Screen</item>
+    </style>
+
+    <style name="Home.Surface.Panel" parent="">
+        <item name="android:background">@drawable/bg_home_panel</item>
+    </style>
+
+    <style name="Home.Divider.Section" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginTop">@dimen/home_section_spacing</item>
+        <item name="android:layout_marginBottom">@dimen/home_section_spacing</item>
+        <item name="android:background">?attr/nhBorder</item>
+    </style>
+
+    <style name="Home.NavigationDrawer" parent="Widget.Material3.NavigationView">
+        <item name="android:background">?attr/nhSurface</item>
+        <item name="itemTextColor">@color/nh_drawer_foreground</item>
+        <item name="itemIconTint">@color/nh_drawer_foreground</item>
+        <item name="itemRippleColor">?attr/nhHighlight</item>
+        <item name="itemShapeFillColor">@color/nh_drawer_selection</item>
+    </style>
+
+    <style name="Home.TabStrip" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@drawable/bg_home_panel</item>
+        <item name="tabIndicatorColor">?attr/nhAccent</item>
+        <item name="tabTextColor">?attr/nhMuted</item>
+        <item name="tabSelectedTextColor">?attr/nhAccent</item>
+    </style>
+
+    <style name="Home.Surface.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/nhPanelFill</item>
+        <item name="cardCornerRadius">@dimen/home_card_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">?attr/nhBorder</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Home.Text.Heading" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Home.Text.Detail" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/nhMuted</item>
+    </style>
+
+    <style name="Home.Text.Badge" parent="Home.Text.Heading">
+        <item name="android:background">@drawable/bg_home_badge</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Home.Text.Mono" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">?attr/nhText</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
     <style name="Home.Button.NetHunter" parent="Tech.Button.Primary.Compact">
-        <item name="android:backgroundTint">@color/home_nh_control</item>
-        <item name="android:textColor">@color/home_nh_accent</item>
-        <item name="strokeColor">@color/home_nh_border</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="android:backgroundTint">?attr/nhControl</item>
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="strokeColor">?attr/nhBorder</item>
+        <item name="cornerRadius">@dimen/home_card_radius</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:textSize">13sp</item>
         <item name="android:singleLine">true</item>
@@ -12,53 +78,152 @@
         <item name="android:paddingEnd">4dp</item>
     </style>
 
+    <style name="Home.Button.ScreenAction" parent="Home.Button.NetHunter">
+        <item name="android:singleLine">false</item>
+    </style>
+
+    <style name="Home.Button.FileAction" parent="Home.Button.ScreenAction">
+        <item name="android:layout_marginStart">@dimen/home_action_half_gap</item>
+        <item name="android:layout_marginEnd">@dimen/home_action_half_gap</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="Home.Button.GroupAction" parent="Home.Button.FileAction">
+        <item name="android:layout_marginTop">@dimen/home_action_half_gap</item>
+        <item name="android:layout_marginBottom">@dimen/home_action_half_gap</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Home.Button.GridAction" parent="Home.Button.GroupAction">
+        <item name="android:layout_gravity">fill</item>
+    </style>
+
+    <style name="Home.ActionGroup.Row" parent="">
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginStart">@dimen/home_action_group_gutter</item>
+        <item name="android:layout_marginEnd">@dimen/home_action_group_gutter</item>
+    </style>
+
+    <style name="Home.ActionGroup.Grid" parent="">
+        <item name="android:alignmentMode">alignMargins</item>
+        <item name="android:useDefaultMargins">false</item>
+        <item name="android:layout_marginStart">@dimen/home_action_group_gutter</item>
+        <item name="android:layout_marginEnd">@dimen/home_action_group_gutter</item>
+    </style>
+
+    <style name="Home.Icon.FieldAction" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:tint">?attr/nhAccent</item>
+    </style>
+
+    <style name="Home.Button.OutlineAction" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="cornerRadius">@dimen/home_card_radius</item>
+        <item name="iconTint">?attr/nhAccent</item>
+        <item name="strokeColor">?attr/nhBorder</item>
+    </style>
+
+    <style name="Home.Button.WatchAction" parent="WatchSmallButton">
+        <item name="backgroundTint">?attr/nhControl</item>
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="cornerRadius">@dimen/home_card_radius</item>
+        <item name="strokeColor">?attr/nhBorder</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Home.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/home_selection_tint</item>
+        <item name="buttonIconTint">?attr/nhBackground</item>
+    </style>
+
     <style name="ThemeOverlay.Home.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="colorPrimary">@color/home_nh_accent</item>
-        <item name="colorOnPrimary">@color/home_nh_bg_start</item>
-        <item name="colorSurface">@color/home_nh_surface</item>
-        <item name="colorOnSurface">@color/home_nh_text</item>
-        <item name="colorOutline">@color/home_nh_border</item>
-        <item name="colorControlActivated">@color/home_nh_accent</item>
+        <item name="nhPanelFill">?attr/nhSurface</item>
+        <item name="colorPrimary">?attr/nhAccent</item>
+        <item name="colorOnPrimary">?attr/nhBackground</item>
+        <item name="colorSurface">?attr/nhSurface</item>
+        <item name="colorOnSurface">?attr/nhText</item>
+        <item name="colorOutline">?attr/nhBorder</item>
+        <item name="colorControlActivated">?attr/nhAccent</item>
     </style>
 
     <style name="ThemeOverlay.Home.Controls" parent="ThemeOverlay.Material3">
-        <item name="colorPrimary">@color/home_nh_accent</item>
-        <item name="colorOnSurface">@color/home_nh_text</item>
-        <item name="colorSurface">@color/home_nh_surface</item>
-        <item name="colorControlActivated">@color/home_nh_accent</item>
+        <item name="colorPrimary">?attr/nhAccent</item>
+        <item name="colorOnSurface">?attr/nhText</item>
+        <item name="colorSurface">?attr/nhSurface</item>
+        <item name="colorControlActivated">?attr/nhAccent</item>
+    </style>
+
+    <style name="ThemeOverlay.Home.DrawerContent" parent="">
+        <item name="nhSectionBackground">@android:color/transparent</item>
+        <item name="nhPanelFill">@color/nh_backdrop_panel</item>
+    </style>
+
+    <style name="ThemeOverlay.Home.Screen" parent="ThemeOverlay.Home.Controls">
+        <item name="android:colorAccent">?attr/nhAccent</item>
+        <item name="android:textColorPrimary">?attr/nhText</item>
+        <item name="android:textColorSecondary">?attr/nhMuted</item>
+        <item name="colorOutline">?attr/nhBorder</item>
+        <item name="colorOutlineVariant">?attr/nhBorder</item>
+        <item name="colorOnSurfaceVariant">?attr/nhMuted</item>
+        <item name="colorSecondaryContainer">?attr/nhControl</item>
+        <item name="colorOnSecondaryContainer">?attr/nhAccent</item>
+        <item name="materialButtonStyle">@style/Home.Button.ScreenAction</item>
+        <item name="materialButtonOutlinedStyle">@style/Home.Button.OutlineAction</item>
+        <item name="materialCardViewStyle">@style/Home.Surface.Card</item>
+        <item name="tabStyle">@style/Home.TabStrip</item>
+        <item name="textInputStyle">@style/Home.Dialog.Field</item>
     </style>
 
     <style name="ThemeOverlay.Home.Alert" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">@color/home_nh_accent</item>
-        <item name="colorOnPrimary">@color/home_nh_bg_start</item>
-        <item name="colorSurface">@color/home_nh_surface</item>
-        <item name="colorOnSurface">@color/home_nh_text</item>
-        <item name="colorOutline">@color/home_nh_border</item>
-        <item name="colorControlActivated">@color/home_nh_accent</item>
+        <item name="nhPanelFill">?attr/nhSurface</item>
+        <item name="alertDialogStyle">@style/NhAlertDialog</item>
+        <item name="colorPrimary">?attr/nhAccent</item>
+        <item name="colorOnPrimary">?attr/nhBackground</item>
+        <item name="colorSurface">?attr/nhSurface</item>
+        <item name="colorOnSurface">?attr/nhText</item>
+        <item name="colorOutline">?attr/nhBorder</item>
+        <item name="colorControlActivated">?attr/nhAccent</item>
         <item name="buttonBarPositiveButtonStyle">@style/Home.Dialog.AlertButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/Home.Dialog.AlertButton</item>
     </style>
 
     <style name="Home.Dialog.AlertButton" parent="Widget.Material3.Button.TextButton">
-        <item name="android:textColor">@color/home_nh_accent</item>
+        <item name="android:textColor">?attr/nhAccent</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Home.Dialog.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/home_field_stroke</item>
-        <item name="hintTextColor">@color/home_nh_accent</item>
-        <item name="android:textColorHint">@color/home_nh_muted</item>
+        <item name="hintTextColor">?attr/nhAccent</item>
+        <item name="android:textColorHint">?attr/nhMuted</item>
         <item name="boxCornerRadiusTopStart">10dp</item>
         <item name="boxCornerRadiusTopEnd">10dp</item>
         <item name="boxCornerRadiusBottomStart">10dp</item>
         <item name="boxCornerRadiusBottomEnd">10dp</item>
     </style>
 
+    <style name="Home.Field.Native" parent="">
+        <item name="android:backgroundTint">@color/home_field_stroke</item>
+        <item name="android:textColor">?attr/nhText</item>
+        <item name="android:textColorHint">?attr/nhMuted</item>
+    </style>
+
     <style name="Home.Dialog.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxStrokeColor">@color/home_field_stroke</item>
-        <item name="hintTextColor">@color/home_nh_accent</item>
-        <item name="android:textColorHint">@color/home_nh_muted</item>
+        <item name="hintTextColor">?attr/nhAccent</item>
+        <item name="android:textColorHint">?attr/nhMuted</item>
         <item name="boxCornerRadiusTopStart">10dp</item>
         <item name="boxCornerRadiusTopEnd">10dp</item>
         <item name="boxCornerRadiusBottomStart">10dp</item>
@@ -69,9 +234,17 @@
         <item name="android:minHeight">52dp</item>
     </style>
 
+    <style name="Home.Dialog.ChoiceLabel" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/nhMuted</item>
+    </style>
+
+    <style name="Home.Dialog.Choice.Compact" parent="Home.Dialog.Choice">
+        <item name="android:minHeight">40dp</item>
+    </style>
+
     <style name="Home.Dialog.Spinner" parent="Widget.AppCompat.Spinner">
         <item name="android:background">@drawable/bg_home_spinner</item>
-        <item name="android:popupBackground">@color/home_nh_surface</item>
+        <item name="android:popupBackground">?attr/nhSurface</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">12dp</item>
         <item name="android:paddingEnd">36dp</item>
@@ -80,13 +253,14 @@
     </style>
 
     <style name="Home.Dialog.Toggle" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="strokeColor">@color/home_nh_border</item>
+        <item name="strokeColor">?attr/nhBorder</item>
         <item name="backgroundTint">@color/home_dialog_toggle_background</item>
         <item name="android:textColor">@color/home_dialog_toggle_text</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Home.Dialog.Action" parent="Home.Button.NetHunter">
+        <item name="android:gravity">center</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:textSize">14sp</item>
         <item name="android:paddingStart">16dp</item>
@@ -94,7 +268,7 @@
     </style>
 
     <style name="Home.Dialog.Cancel" parent="Widget.Material3.Button.TextButton">
-        <item name="android:textColor">@color/home_nh_muted</item>
+        <item name="android:textColor">?attr/nhMuted</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">44dp</item>
     </style>

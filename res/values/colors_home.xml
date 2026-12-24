@@ -3,6 +3,7 @@
     <color name="home_nh_bg_start">@color/system_bg</color>
     <color name="home_nh_bg_end">#1B2029</color>
     <color name="home_nh_surface">@color/hightech_card</color>
+    <color name="home_nh_popup_highlight">#4073CECB</color>
     <color name="home_nh_control">@color/system_card_button_bg</color>
     <color name="home_nh_border">@color/md_theme_dark_outlineVariant</color>
     <color name="home_nh_scroll_thumb">#677881</color>

@@ -295,7 +295,7 @@ public class ChrootManagerFragment extends Fragment {
         if (!isEmpty(userdata)) msg.append("userdata block: ").append(userdata).append('\n');
         if (!isEmpty(verity)) msg.append("verified boot: ").append(verity).append('\n');
 
-        new MaterialAlertDialogBuilder(act, R.style.DialogStyleCompat)
+        new MaterialAlertDialogBuilder(act, R.style.ThemeOverlay_Home_Alert)
                 .setTitle("Encryption Status")
                 .setMessage(msg.toString().trim())
                 .setPositiveButton("Close", null)
@@ -363,7 +363,7 @@ public class ChrootManagerFragment extends Fragment {
     private void setEditButton() {
         if (activity == null || sharedPreferences == null) return;
         baseChrootPathTextView.setOnClickListener(v -> {
-            MaterialAlertDialogBuilder adb = new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat);
+            MaterialAlertDialogBuilder adb = new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert);
             final AlertDialog ad = adb.create();
             LinearLayout ll = new LinearLayout(activity);
             ll.setOrientation(LinearLayout.VERTICAL);
@@ -486,12 +486,12 @@ public class ChrootManagerFragment extends Fragment {
                     getString(R.string.chrootmgr_download_latest),
                     getString(R.string.chrootmgr_install_from_local_storage)
             };
-            new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+            new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                     .setTitle(R.string.installkalichrootbutton)
                     .setItems(topOptions, (dialog, whichTop) -> {
                         if (whichTop == 0) {
                             String[] variants = {"Minimal", "Full"};
-                            new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                            new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                                     .setTitle("Select Kali Image")
                                     .setItems(variants, (d2, which) -> {
                                         String arch = getDeviceArch();
@@ -503,7 +503,7 @@ public class ChrootManagerFragment extends Fragment {
                                         File target = new File(downloadDir, fileName);
                                         Runnable run = () -> startDownloadAndRestoreChroot(fileName, downloadDir, type, arch);
                                         if (target.exists()) {
-                                            new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                                            new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                                                     .setTitle("Overwrite File?")
                                                     .setMessage("File exists. Overwrite?")
                                                     .setPositiveButton("Overwrite",(dd,w)->run.run())
@@ -591,10 +591,10 @@ public class ChrootManagerFragment extends Fragment {
     }
 
     private void setRemoveChrootButton(){
-        removeChrootButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+        removeChrootButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                 .setTitle("Warning!")
                 .setMessage("Remove folder?\n" + NhPaths.CHROOT_PATH())
-                .setPositiveButton("Yes", (d,i)-> new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                .setPositiveButton("Yes", (d,i)-> new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                         .setTitle("Last chance")
                         .setMessage("This cannot be undone.")
                         .setPositiveButton("Delete",(dd,ii)-> {
@@ -640,7 +640,7 @@ public class ChrootManagerFragment extends Fragment {
             }
 
             // Prepare bottom sheet dialog
-            final com.google.android.material.bottomsheet.BottomSheetDialog dialog = new com.google.android.material.bottomsheet.BottomSheetDialog(activity);
+            final com.google.android.material.bottomsheet.BottomSheetDialog dialog = new com.google.android.material.bottomsheet.BottomSheetDialog(activity, R.style.ThemeOverlay_Home_BottomSheet);
             dialog.setContentView(sheet);
 
             View cancelBtn = sheet.findViewById(R.id.meta_cancel_btn);
@@ -686,7 +686,7 @@ public class ChrootManagerFragment extends Fragment {
     private void setBackupChrootButton() {
         backupChrootButton.setOnClickListener(v -> {
             // Ensure external folders exist first
-            AlertDialog ad = new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat).create();
+            AlertDialog ad = new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert).create();
             EditText backupFullPathEditText = new EditText(activity);
             LinearLayout ll = new LinearLayout(activity);
             ll.setOrientation(LinearLayout.VERTICAL);
@@ -728,7 +728,7 @@ public class ChrootManagerFragment extends Fragment {
                     chrootManagerExecutor.execute(resultViewerLoggerTextView, NhPaths.CHROOT_PATH(), out);
                 };
                 if (new File(out).exists()) {
-                    AlertDialog overwrite = new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                    AlertDialog overwrite = new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                             .setMessage("File exists. Overwrite?")
                             .setPositiveButton("YES",(d1,i1)-> runBackup.run())
                             .setNegativeButton("NO", null)
@@ -877,7 +877,7 @@ public class ChrootManagerFragment extends Fragment {
             File targetDir = new File(NhPaths.CHROOT_PATH());
             boolean hasContent = targetDir.exists() && targetDir.isDirectory() && targetDir.listFiles() != null && Objects.requireNonNull(targetDir.listFiles()).length > 0;
             if (hasContent) {
-                new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                         .setTitle("Replace existing chroot?")
                         .setMessage("The target directory is not empty. Remove current chroot before restore?")
                         .setPositiveButton("Remove & Continue", (d, i) -> {

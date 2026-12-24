@@ -16,9 +16,9 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 
 import com.offsec.nethunter.bridge.Bridge;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.util.ArrayList;
 
@@ -105,7 +105,7 @@ public class NmapFragment extends Fragment {
                 view -> getCmd());
 
         // NMAP Interface Spinner
-        Spinner typeSpinner = rootView.findViewById(R.id.nmap_int_spinner);
+        ExpandableChoiceView typeSpinner = rootView.findViewById(R.id.nmap_int_spinner);
         ArrayAdapter<CharSequence> typeAdapter = ArrayAdapter.createFromResource(context,
                 R.array.nmap_interface_array, android.R.layout.simple_spinner_item);
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -151,7 +151,7 @@ public class NmapFragment extends Fragment {
         });
 
         // NMAP Technique Spinner
-        Spinner techSpinner = rootView.findViewById(R.id.nmap_scan_tech_spinner);
+        ExpandableChoiceView techSpinner = rootView.findViewById(R.id.nmap_scan_tech_spinner);
         ArrayAdapter<CharSequence> techAdapter = ArrayAdapter.createFromResource(context,
                 R.array.nmap_scantechnique_array, android.R.layout.simple_spinner_item);
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -219,7 +219,7 @@ public class NmapFragment extends Fragment {
         addClickListener(v -> run_cmd("nmap " + getCmd()), rootView);
 
         // NMAP Timing Spinner
-        Spinner timeSpinner = rootView.findViewById(R.id.nmap_timing_spinner);
+        ExpandableChoiceView timeSpinner = rootView.findViewById(R.id.nmap_timing_spinner);
         ArrayAdapter<CharSequence> timeAdapter = ArrayAdapter.createFromResource(context,
                 R.array.nmap_timing_array, android.R.layout.simple_spinner_item);
         timeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

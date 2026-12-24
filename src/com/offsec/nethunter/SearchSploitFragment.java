@@ -24,13 +24,13 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import androidx.appcompat.widget.SearchView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -88,7 +88,7 @@ public class SearchSploitFragment extends Fragment {
         rootView = inflater.inflate(R.layout.searchsploit, container, false);
 
         database = new SearchSploitSQL(context);
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Exploit Database Archive");
         builder.setMessage("Loading...wait");
 
@@ -157,7 +157,7 @@ public class SearchSploitFragment extends Fragment {
                         loadExploits();
                         hideSoftKeyboard(view);
                     } else {
-                        new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+                        new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                                 .setTitle("Raw search warning")
                                 .setMessage("The exploit db is pretty big (+30K exploits), activating raw search will make the search slow.\nIs useful to do global searches when you don't find a exploit.")
                                 .setNegativeButton("Cancel", (d,i)->d.dismiss())
@@ -193,7 +193,7 @@ public class SearchSploitFragment extends Fragment {
 
         sp.edit().putBoolean(PREF_FIRST_RUN_KEY, false).apply();
 
-        new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat)
+        new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert)
                 .setTitle("SearchSploit setup")
                 .setMessage("SearchSploit needs two dependencies to work, install now?\nThis will run:\napt update && apt install exploitdb python3-six")
                 .setNegativeButton("Cancel", (d,i)-> d.dismiss())
@@ -204,7 +204,7 @@ public class SearchSploitFragment extends Fragment {
 
     private void showSetupDialog() {
         if (!isAdded()) return;
-        new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat)
+        new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert)
                 .setTitle("SearchSploit setup")
                 .setMessage("Install required packages in chroot now?\nThis will run:\napt update && apt install exploitdb python3-six")
                 .setNegativeButton("Cancel", (d,i)-> d.dismiss())
@@ -269,7 +269,7 @@ public class SearchSploitFragment extends Fragment {
         }
 
         final List<String> platformList = database.getPlatforms();
-        Spinner platformSpin = rootView.findViewById(R.id.exdb_platform_spinner);
+        ExpandableChoiceView platformSpin = rootView.findViewById(R.id.exdb_platform_spinner);
         ArrayAdapter<String> adp12 = new ArrayAdapter<>(activity, android.R.layout.simple_list_item_1, platformList);
         adp12.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         platformSpin.setAdapter(adp12);
@@ -286,7 +286,7 @@ public class SearchSploitFragment extends Fragment {
         });
 
         final List<String> typeList = database.getTypes();
-        Spinner typeSpin = rootView.findViewById(R.id.exdb_type_spinner);
+        ExpandableChoiceView typeSpin = rootView.findViewById(R.id.exdb_type_spinner);
         ArrayAdapter<String> adp13 = new ArrayAdapter<>(activity, android.R.layout.simple_list_item_1, typeList);
         adp13.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         typeSpin.setAdapter(adp13);

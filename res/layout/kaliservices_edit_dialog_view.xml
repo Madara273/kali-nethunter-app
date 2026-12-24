@@ -29,14 +29,14 @@
             android:paddingBottom="4dp"
             android:text="Edit service"
             android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="@color/home_nh_text" />
+            android:textColor="?attr/nhText" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:text="Update this Kali Chroot service"
-            android:textColor="@color/home_nh_muted"
+            android:textColor="?attr/nhMuted"
             android:textSize="12sp" />
 
         <com.google.android.material.textfield.TextInputLayout
@@ -50,7 +50,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="text"
-                android:textColor="@color/home_nh_text" />
+                android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -63,15 +63,15 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Start command"
-                android:textColor="@color/home_nh_muted"
+                android:textColor="?attr/nhMuted"
                 android:textSize="13sp" />
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/f_kaliservices_edit_btn_info_fab1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/home_nh_control"
+                android:backgroundTint="?attr/nhControl"
                 android:src="@drawable/ic_action_information"
-                android:tint="@color/home_nh_accent"
+                android:tint="?attr/nhAccent"
                 android:contentDescription="Start command help"
                 app:fabCustomSize="32dp"
                 app:elevation="0dp" />
@@ -86,7 +86,7 @@
                 android:id="@+id/f_kaliservices_edit_adb_et_startcommand"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/home_nh_text" />
+                android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -99,15 +99,15 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Stop command"
-                android:textColor="@color/home_nh_muted"
+                android:textColor="?attr/nhMuted"
                 android:textSize="13sp" />
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/f_kaliservices_edit_btn_info_fab2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/home_nh_control"
+                android:backgroundTint="?attr/nhControl"
                 android:src="@drawable/ic_action_information"
-                android:tint="@color/home_nh_accent"
+                android:tint="?attr/nhAccent"
                 android:contentDescription="Stop command help"
                 app:fabCustomSize="32dp"
                 app:elevation="0dp" />
@@ -122,7 +122,7 @@
                 android:id="@+id/f_kaliservices_edit_adb_et_stopcommand"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/home_nh_text" />
+                android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -135,15 +135,15 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Status check"
-                android:textColor="@color/home_nh_muted"
+                android:textColor="?attr/nhMuted"
                 android:textSize="13sp" />
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/f_kaliservices_edit_btn_info_fab3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/home_nh_control"
+                android:backgroundTint="?attr/nhControl"
                 android:src="@drawable/ic_action_information"
-                android:tint="@color/home_nh_accent"
+                android:tint="?attr/nhAccent"
                 android:contentDescription="Status check help"
                 app:fabCustomSize="32dp"
                 app:elevation="0dp" />
@@ -157,7 +157,7 @@
                 android:id="@+id/f_kaliservices_edit_adb_et_checkstatuscommand"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/home_nh_text" />
+                android:textColor="?attr/nhText" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -171,16 +171,16 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:buttonTint="@color/home_nh_accent"
+                android:buttonTint="?attr/nhAccent"
                 android:text="Run on Chroot start"
-                android:textColor="@color/home_nh_text" />
+                android:textColor="?attr/nhText" />
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/f_kaliservices_edit_btn_info_fab4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/home_nh_control"
+                android:backgroundTint="?attr/nhControl"
                 android:src="@drawable/ic_action_information"
-                android:tint="@color/home_nh_accent"
+                android:tint="?attr/nhAccent"
                 android:contentDescription="Chroot start help"
                 app:fabCustomSize="32dp"
                 app:elevation="0dp" />

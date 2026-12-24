@@ -1,16 +1,22 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
+    android:background="?attr/nhSectionBackground"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content">
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:padding="12dp"
+        android:background="@drawable/bg_home_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
         android:orientation="vertical"
         android:focusableInTouchMode="true">
 
         <TextView
+            android:textAppearance="@style/Home.Text.Detail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpc_description"
@@ -19,12 +25,15 @@
             android:padding="10dp" />
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpc_type"
             android:padding="4dp" />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            android:layout_marginBottom="8dp"
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/mpc_type_spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,65 +41,76 @@
             android:focusable="false" />
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpc_port"
             android:padding="4dp" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/mpc_port"
             android:layout_width="68dp"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:maxWidth="15dp"
             android:maxLines="1"
             android:maxLength="5" />
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpc_ip_address"
             android:padding="4dp" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/mpc_ip_address"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
             android:inputType="number"
             android:digits="0123456789."
-            android:maxWidth="15dp"
             android:maxLines="1"
             android:maxLength="15" />
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpc_payload"
             android:padding="4dp" />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            android:layout_marginBottom="8dp"
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/mpc_payload_spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/mpc_payload_array"
             />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            android:layout_marginBottom="8dp"
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/mpc_callback_spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/mpc_callback_array"
             />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            android:layout_marginBottom="8dp"
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/mpc_stage_spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/mpc_stage_array"
              />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            android:layout_marginBottom="8dp"
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/mpc_callbacktype_spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -98,12 +118,16 @@
              />
 
         <Button
+            android:layout_gravity="center_horizontal"
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/mpc_GenerateSDCARD"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/mpc_generateSDCARD" />
 
         <Button
+            android:layout_gravity="center_horizontal"
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/mpc_GenerateHTTP"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

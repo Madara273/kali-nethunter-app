@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Home.Screen.Root"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,10 +16,8 @@
         android:text="@string/modules_description" />
 
     <View
-        android:id="@+id/divider2"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/listDivider" />
+        style="@style/Home.Divider.Section"
+        android:id="@+id/divider2" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -41,10 +40,9 @@
             android:layout_height="54dp"
             android:layout_marginStart="50dp"
             android:layout_weight="5"
-            app:boxStrokeColor="@color/box_stroke_color"
             app:boxBackgroundColor="@color/transparent"
             app:hintTextColor="@color/ifc_hint_text"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+            style="@style/Home.Dialog.Field">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/modulesPath"
                 android:layout_width="match_parent"
@@ -68,14 +66,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/modules_lsmod"
-            android:textColor="@color/white"
             android:contentDescription="Show loaded kernel modules"
             android:layout_margin="5dp"
             app:iconPadding="8dp"
             app:icon="@drawable/ic_list"
             app:iconTint="@color/orange"
             app:iconSize="24dp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            style="@style/Home.Button.OutlineAction" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/refresh"
@@ -83,14 +80,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/modules_refresh"
-            android:textColor="@color/white"
             android:contentDescription="Refresh modules list"
             android:layout_margin="5dp"
             app:iconPadding="8dp"
             app:icon="@drawable/ic_refresh"
             app:iconTint="@color/orange"
             app:iconSize="24dp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            style="@style/Home.Button.OutlineAction" />
     </LinearLayout>
 
     <TextView

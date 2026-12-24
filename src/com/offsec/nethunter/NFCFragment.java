@@ -28,6 +28,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import org.json.JSONObject;
 
@@ -1227,7 +1228,7 @@ public class NFCFragment extends Fragment {
     /* ========================================================= */
     public static class NFCBlockEditorFragment extends Fragment {
 
-        Spinner keyTypeSpin, sectorSpin, blockSpin;
+        ExpandableChoiceView keyTypeSpin, sectorSpin, blockSpin;
         EditText keyInput, blockData;
         TextView blockMeta, result;
         CheckBox allowTrailerWrite;

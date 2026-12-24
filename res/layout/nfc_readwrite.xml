@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
     <LinearLayout
+        android:background="@drawable/bg_home_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="12dp">
 
         <!-- ================= Status / Output ================= -->
 
         <TextView
+            android:textColor="?attr/nhText"
             android:id="@+id/nfcOutput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -20,7 +26,7 @@
             android:textSize="14sp"
             android:textIsSelectable="true"
             android:padding="12dp"
-            android:background="@drawable/background"
+            android:background="@drawable/bg_home_panel"
             android:layout_marginBottom="16dp" />
         
         <!-- Countdown-->
@@ -44,6 +50,7 @@
             android:layout_marginBottom="8dp" />
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/readTag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -55,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="20dp"
-            android:background="#444444" />
+            android:background="?attr/nhBorder" />
 
         <!-- ================= Write Section ================= -->
 
@@ -70,6 +77,7 @@
         <!-- Write Input -->
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/writeData"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,6 +90,7 @@
         <!-- Write Button -->
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/writeTag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,7 +102,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="20dp"
-            android:background="#444444" />
+            android:background="?attr/nhBorder" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -113,12 +122,14 @@
             android:layout_marginBottom="12dp" />
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/externalScan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Scan with External Adapter" />
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/externalDump"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

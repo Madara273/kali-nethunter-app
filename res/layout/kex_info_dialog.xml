@@ -1,8 +1,9 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="?attr/colorSurface"
     app:strokeWidth="3dp"
     android:layout_margin="8dp">
 
@@ -18,7 +19,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="@string/kex_description"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/nhText"
             android:paddingTop="10dp"
             android:paddingBottom="5dp" />
 
@@ -28,7 +29,6 @@
             android:layout_height="wrap_content"
             android:text="@string/vnc_close_button"
             android:layout_gravity="end"
-            android:textColor="@color/orange"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            style="@style/Home.Button.OutlineAction" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

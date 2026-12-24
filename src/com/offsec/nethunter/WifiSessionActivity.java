@@ -18,7 +18,9 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.tabs.TabLayoutMediator;
+import com.offsec.nethunter.utils.NHTheme;
 import com.offsec.nethunter.service.WifiSessionService;
 import com.offsec.nethunter.wifi.WifiSessionRequest;
 import com.offsec.nethunter.wifi.WifiSessionState;
@@ -40,6 +42,7 @@ public class WifiSessionActivity extends AppCompatActivity {
     }
 
     @Override protected void onCreate(@Nullable Bundle state) {
+        NHTheme.applyTo(this);
         super.onCreate(state);
         generation = getIntent().getLongExtra(GENERATION, -1);
         try { request = WifiSessionRequest.read(getIntent()); }
@@ -158,8 +161,9 @@ public class WifiSessionActivity extends AppCompatActivity {
                 TextView phase = view.findViewById(R.id.wifi_session_phase);
                 phase.setText(!available ? getString(R.string.wifi_session_unavailable_help)
                         : session.status.isEmpty() ? getString(R.string.wifi_stage_preparing) : session.status);
-                phase.setTextColor(ContextCompat.getColor(requireContext(), available && session.error
-                        ? R.color.light_red : R.color.md_theme_dark_onSurface));
+                phase.setTextColor(available && session.error
+                        ? ContextCompat.getColor(requireContext(), R.color.light_red)
+                        : MaterialColors.getColor(phase, R.attr.nhText));
                 text(view, R.id.wifi_session_elapsed, DateUtils.formatElapsedTime(available ? session.elapsed : 0));
                 view.findViewById(R.id.wifi_session_busy).setVisibility(active ? View.VISIBLE : View.GONE);
                 view.findViewById(R.id.wifi_session_help).setVisibility(active ? View.VISIBLE : View.GONE);

@@ -11,6 +11,6 @@
         android:paddingStart="4dp"
         android:paddingEnd="4dp"
         android:paddingBottom="2dp"
-        android:textColor="@color/home_nh_muted"
+        android:textColor="?attr/nhMuted"
         android:textSize="13sp" />
 </LinearLayout>

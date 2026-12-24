@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Screen.Root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -11,11 +12,10 @@
         android:padding="16dp">
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp">
+            android:layout_margin="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -43,7 +43,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/iface"
-                    style="?attr/textInputOutlinedStyle">
+                    style="@style/Home.Dialog.Field">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/ifc"
@@ -66,8 +66,7 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:text="Start"
-                    android:textColor="@color/orange"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    style="@style/Home.Button.OutlineAction" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/Stop"
@@ -76,8 +75,7 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:text="Stop"
-                    android:textColor="@color/orange"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    style="@style/Home.Button.OutlineAction" />
 
                 </LinearLayout>
             </LinearLayout>

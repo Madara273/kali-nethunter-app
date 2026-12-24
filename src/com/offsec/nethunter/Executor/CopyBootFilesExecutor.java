@@ -41,11 +41,14 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 public class CopyBootFilesExecutor {
     public static final String TAG = "CopyBootFilesExecutor";
+    private static final String PENDING_SD_SYNC = "pending_sd_sync";
+    // A storage permission prompt can outlive the startup job or recreate its Activity.
+    private static final Executor FILE_EXECUTOR = Executors.newSingleThreadExecutor();
     private String objects = "";
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private String lastMessage = "";
@@ -64,7 +67,6 @@ public class CopyBootFilesExecutor {
     private final ShellExecuter exe = new ShellExecuter();
     private final WeakReference<Context> context;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final AssetManager assetManager;
     private static final boolean NH_SYSTEM_LOGGING = false;
 
@@ -105,9 +107,10 @@ public class CopyBootFilesExecutor {
 
     public void execute() {
         mainHandler.post(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
             onPreExecute();
             // Keep root operations off the main thread to avoid an ANR.
-            executor.execute(() -> {
+            FILE_EXECUTOR.execute(() -> {
                 String res = shouldRun ? doInBackground() : refreshShellTools();
                 mainHandler.post(() -> onPostExecute(res));
             });
@@ -226,13 +229,7 @@ public class CopyBootFilesExecutor {
             return "Permission required to manage external storage.";
         }
         publishProgress("Syncing nh_files to /sdcard/nh_files ...");
-        syncNhFilesToSdcard();
-
-        File nhFilesDir = new File(NhPaths.SD_PATH, "nh_files");
-        if (nhFilesDir.exists() && nhFilesDir.isDirectory()) {
-            logDebug("\"nh_files\" successfully copied to: " + nhFilesDir.getAbsolutePath());
-        } else {
-            logDebug("\"nh_files\" directory does NOT exist at: " + nhFilesDir.getAbsolutePath());
+        if (!syncNhFilesToSdcard()) {
             publishProgress("Failed to copy nh_files to SD card!");
         }
         return "";
@@ -297,7 +294,7 @@ public class CopyBootFilesExecutor {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             if (!Environment.isExternalStorageManager()) {
                 // Mark that we need to resume SD sync once the user grants the permission
-                prefs.edit().putBoolean("pending_sd_sync", true).apply();
+                prefs.edit().putBoolean(PENDING_SD_SYNC, true).apply();
                 // Prefer per‑app All files access page; fall back to the generic one if needed
                 Runnable launch = () -> {
                     try {
@@ -348,30 +345,18 @@ public class CopyBootFilesExecutor {
 
     // Public method: if the user has just granted the All files access, finish the SD card sync only.
     public void resumePendingSyncIfPermitted() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            boolean pending = prefs.getBoolean("pending_sd_sync", false);
-            if (!pending) return;
-            if (!Environment.isExternalStorageManager()) return;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R
+                || !prefs.getBoolean(PENDING_SD_SYNC, false)
+                || !Environment.isExternalStorageManager()) return;
 
-            // Clear the flag before starting work to avoid re-entry
-            prefs.edit().putBoolean("pending_sd_sync", false).apply();
-
+        FILE_EXECUTOR.execute(() -> {
+            // A previous resume or the startup copy may have finished while this was queued.
+            if (!prefs.getBoolean(PENDING_SD_SYNC, false) || !Environment.isExternalStorageManager()) return;
             publishProgress("Finalizing setup: syncing nh_files to SD card...");
-            executor.execute(() -> {
-                try {
-                    syncNhFilesToSdcard();
-                    File nhFilesDir = new File(NhPaths.SD_PATH, "nh_files");
-                    if (nhFilesDir.exists() && nhFilesDir.isDirectory()) {
-                        logDebug("\"nh_files\" successfully copied to: " + nhFilesDir.getAbsolutePath());
-                    } else {
-                        logDebug("\"nh_files\" directory does NOT exist at: " + nhFilesDir.getAbsolutePath());
-                        publishProgress("Failed to copy nh_files to SD card!");
-                    }
-                } catch (Exception e) {
-                    logDebug(TAG, "resumePendingSyncIfPermitted error: " + e.getMessage(), e);
-                }
-            });
-        }
+            if (!syncNhFilesToSdcard()) {
+                publishProgress("Failed to copy nh_files to SD card!");
+            }
+        });
     }
 
     private void copyAssetFolder(String assetFolder, String destFolder) {
@@ -597,8 +582,6 @@ public class CopyBootFilesExecutor {
         if (listener != null && !activity.isFinishing() && !activity.isDestroyed()) {
             listener.onExecutorFinished(objects);
         }
-        // Prevent thread leaks
-        executor.shutdown();
     }
 
     public void setListener(CopyBootFilesExecutorListener listener) {
@@ -677,7 +660,7 @@ public class CopyBootFilesExecutor {
     }
 
     // Mirror /data/data/com.offsec.nethunter/nh_files to /sdcard/nh_files without overwriting user changes
-    private void syncNhFilesToSdcard() {
+    private boolean syncNhFilesToSdcard() {
         try {
             final String src = NhPaths.APP_NHFILES_PATH;
             final String dst = NhPaths.SD_PATH + "/nh_files";
@@ -686,7 +669,7 @@ public class CopyBootFilesExecutor {
             int mkres = exe.RunAsRootReturnValue("mkdir -p '" + dst + "'");
             if (mkres != 0) {
                 logDebug(TAG, "Failed to create destination nh_files directory on SD card");
-                return;
+                return false;
             }
 
             // Prefer busybox cp -au to copy only missing/newer files and preserve attrs
@@ -701,11 +684,14 @@ public class CopyBootFilesExecutor {
             int rc = exe.RunAsRootReturnValue(cmd);
             if (rc != 0) {
                 logDebug(TAG, "syncNhFilesToSdcard: copy command failed rc=" + rc);
-            } else {
-                logDebug(TAG, "syncNhFilesToSdcard: SD card nh_files synced.");
+                return false;
             }
+            prefs.edit().remove(PENDING_SD_SYNC).apply();
+            logDebug(TAG, "syncNhFilesToSdcard: SD card nh_files synced.");
+            return true;
         } catch (Exception e) {
             logDebug(TAG, "syncNhFilesToSdcard() error: " + e.getMessage(), e);
+            return false;
         }
     }
 

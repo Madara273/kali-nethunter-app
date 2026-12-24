@@ -9,7 +9,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
 import android.widget.AdapterView;
-import android.widget.AutoCompleteTextView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import android.view.View;
@@ -17,7 +16,6 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.text.Html;
@@ -40,6 +38,7 @@ import com.offsec.nethunter.RecyclerViewAdapter.LootArchiveAdapter;
 import com.offsec.nethunter.models.LootArchive;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -59,12 +58,12 @@ public class UsbExfiltrationFragment extends Fragment {
     private TextView tvLogs;
     private ScrollView svLogs;
     private Button btnStart, btnStop, btnDucky, btnViewLoot;
-    private Spinner spLaunchKeys;
-    private Spinner spTargetOS;
+    private ExpandableChoiceView spLaunchKeys;
+    private ExpandableChoiceView spTargetOS;
     private Switch swStealthMode;
     private Switch swAutoInject;
-    private AutoCompleteTextView actvLinuxScript;
-    private AutoCompleteTextView actvWindowsScript;
+    private ExpandableChoiceView actvLinuxScript;
+    private ExpandableChoiceView actvWindowsScript;
     private LinearLayout llLinuxScriptContainer;
     private LinearLayout llWindowsScriptContainer;
     private String selectedLinuxScript = "loot.sh";
@@ -102,10 +101,10 @@ public class UsbExfiltrationFragment extends Fragment {
                         appendLog("[*] Custom script loaded successfully");
                         if (selectedTarget.equals("Linux")) {
                             selectedLinuxScript = "Custom";
-                            actvLinuxScript.setText("Custom", false);
+                            actvLinuxScript.setDisplayLabel("Custom");
                         } else {
                             selectedWindowsScript = "Custom";
-                            actvWindowsScript.setText("Custom", false);
+                            actvWindowsScript.setDisplayLabel("Custom");
                         }
                     } catch (IOException e) {
                         appendLog("[-] Error loading custom script: " + e.getMessage());
@@ -581,7 +580,7 @@ public class UsbExfiltrationFragment extends Fragment {
         }).start();
     }
 
-    private void populateScriptDropdown(AutoCompleteTextView dropdown, String subdirectory) {
+    private void populateScriptDropdown(ExpandableChoiceView dropdown, String subdirectory) {
         List<String> scripts = new ArrayList<>();
 
         // Check SD card (user can add custom scripts here)
@@ -618,7 +617,7 @@ public class UsbExfiltrationFragment extends Fragment {
 
         // Set default selection
         if (!scripts.isEmpty() && !scripts.get(0).equals("Custom...")) {
-            dropdown.setText(scripts.get(0), false);
+            dropdown.setSelection(0);
             if (subdirectory.equals("scripts_linux")) {
                 selectedLinuxScript = scripts.get(0);
             } else {

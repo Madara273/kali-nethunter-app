@@ -1,5 +1,6 @@
 package com.offsec.nethunter;
 
+import android.content.res.ColorStateList;
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.Intent;
@@ -19,13 +20,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDialog;
-import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.wifi.WifiStore;
@@ -84,7 +85,7 @@ public class WifiCaptureDialog extends DialogFragment {
         });
         view.findViewById(R.id.wifi_capture_delete).setOnClickListener(v -> {
             if (capture == null) return;
-            WifiFragment.show(this, new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.wifi_delete)
+            WifiFragment.show(this, new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert).setTitle(R.string.wifi_delete)
                     .setMessage(getString(R.string.wifi_delete_question, capture.name))
                     .setPositiveButton(R.string.wifi_delete, (dialog, which) -> model.delete(capture))
                     .setNegativeButton(R.string.wifi_cancel, null).create());
@@ -122,8 +123,8 @@ public class WifiCaptureDialog extends DialogFragment {
         boolean verified = validation.equals("HANDSHAKE") || validation.equals("PMKID") || validation.equals("HANDSHAKE_AND_PMKID");
         TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(status,
                 verified ? R.drawable.ic_wifi_selected : R.drawable.ic_wifi_capture, 0, 0, 0);
-        TextViewCompat.setCompoundDrawableTintList(status, ContextCompat.getColorStateList(requireContext(),
-                verified ? R.color.system_accent : R.color.system_tab_text));
+        TextViewCompat.setCompoundDrawableTintList(status, ColorStateList.valueOf(MaterialColors.getColor(status,
+                verified ? R.attr.nhAccent : R.attr.nhMuted)));
         ((TextView) view.findViewById(R.id.wifi_capture_state_help)).setText(verified ? R.string.wifi_capture_verified_help
                 : validation.equals("EMPTY") ? R.string.wifi_capture_empty_help : R.string.wifi_capture_unverified_help);
         text(view, R.id.wifi_capture_verification, details.isEmpty() ? getString(R.string.wifi_capture_no_details) : details);

@@ -1,8 +1,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212"
+    android:background="?attr/nhSectionBackground"
     android:fillViewport="true">
 
     <androidx.appcompat.widget.LinearLayoutCompat
@@ -16,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_card_tech"
+            android:background="@drawable/bg_home_panel"
             android:padding="12dp">
 
             <LinearLayout
@@ -25,10 +26,11 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/kernel_device_details"
-                    android:textColor="@color/settings_accent_color"
+                    android:textColor="?attr/nhAccent"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="16dp" />
@@ -52,7 +54,7 @@
                             android:layout_weight="1"
                             android:drawablePadding="8dp"
                             android:text="@string/kernel_device"
-                            android:textColor="#FFFFFF"
+                            android:textColor="?attr/nhText"
                             android:textSize="14sp" />
 
                         <TextView
@@ -62,7 +64,7 @@
                             android:layout_weight="1"
                             android:hint="@string/kernel_loading"
                             android:maxLength="50"
-                            android:textColor="@color/settings_accent_color"
+                            android:textColor="?attr/nhAccent"
                             android:textSize="14sp" />
                     </LinearLayout>
 
@@ -78,7 +80,7 @@
                             android:layout_weight="1"
                             android:drawablePadding="8dp"
                             android:text="@string/kernel_codename"
-                            android:textColor="#FFFFFF"
+                            android:textColor="?attr/nhText"
                             android:textSize="14sp" />
 
                         <TextView
@@ -88,7 +90,7 @@
                             android:layout_weight="1"
                             android:hint="@string/kernel_loading"
                             android:maxLength="50"
-                            android:textColor="@color/settings_accent_color"
+                            android:textColor="?attr/nhAccent"
                             android:textSize="14sp" />
                     </LinearLayout>
 
@@ -103,7 +105,7 @@
                             android:layout_weight="1"
                             android:drawablePadding="8dp"
                             android:text="@string/kernel_android"
-                            android:textColor="#FFFFFF"
+                            android:textColor="?attr/nhText"
                             android:textSize="14sp" />
 
                         <TextView
@@ -113,7 +115,7 @@
                             android:layout_weight="1"
                             android:hint="@string/kernel_loading"
                             android:maxLength="50"
-                            android:textColor="@color/settings_accent_color"
+                            android:textColor="?attr/nhAccent"
                             android:textSize="14sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -127,31 +129,33 @@
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="8dp"
-            app:strokeColor="@color/settings_accent_color"
+            app:strokeColor="?attr/nhAccent"
             app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card_tech"
+                android:background="@drawable/bg_home_panel"
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/kernel_custom_codename"
-                    android:textColor="@color/settings_accent_color"
+                    android:textColor="?attr/nhAccent"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="16dp" />
 
-                <Spinner
+                <com.offsec.nethunter.widget.ExpandableChoiceView
+                    style="@style/Home.Dialog.Choice"
                     android:id="@+id/repo_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:backgroundTint="@color/settings_accent_color" />
+                    android:backgroundTint="?attr/nhAccent" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -159,12 +163,13 @@
                     android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Home.Dialog.Field"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="8dp"
                         app:hintTextColor="@color/settings_accent_color"
-                        app:boxStrokeColor="@color/settings_accent_color">
+                        app:boxStrokeColor="?attr/nhAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/custom_codename"
@@ -172,16 +177,17 @@
                             android:layout_height="wrap_content"
                             android:hint="@string/kernel_device_codename"
                             android:textColor="#FFFFFF"
-                            android:textColorHint="@color/settings_accent_color" />
+                            android:textColorHint="?attr/nhAccent" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
+                        style="@style/Home.Button.ScreenAction"
                         android:id="@+id/custom_search"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/kernel_check"
-                        android:textColor="@color/settings_font_color"
-                        app:backgroundTint="@color/settings_accent_color"
+                        android:textColor="?attr/nhText"
+                        app:backgroundTint="?attr/nhAccent"
                         app:cornerRadius="8dp" />
                 </LinearLayout>
             </LinearLayout>
@@ -194,21 +200,22 @@
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="8dp"
-            app:strokeColor="@color/settings_accent_color"
+            app:strokeColor="?attr/nhAccent"
             app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card_tech"
+                android:background="@drawable/bg_home_panel"
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/kernel_select_kernel_to_flash"
-                    android:textColor="@color/settings_accent_color"
+                    android:textColor="?attr/nhAccent"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
@@ -219,12 +226,13 @@
                     android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Home.Dialog.Field"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="8dp"
                         app:hintTextColor="@color/settings_accent_color"
-                        app:boxStrokeColor="@color/settings_accent_color">
+                        app:boxStrokeColor="?attr/nhAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/kernelpath"
@@ -232,16 +240,17 @@
                             android:layout_height="wrap_content"
                             android:hint="@string/kernel_kernel_nethunter_zip"
                             android:textColor="#FFFFFF"
-                            android:textColorHint="@color/settings_accent_color" />
+                            android:textColorHint="?attr/nhAccent" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
+                        style="@style/Home.Button.ScreenAction"
                         android:id="@+id/kernelfilebrowse"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/kernel_dots"
-                        android:textColor="@color/settings_font_color"
-                        app:backgroundTint="@color/settings_accent_color"
+                        android:textColor="?attr/nhText"
+                        app:backgroundTint="?attr/nhAccent"
                         app:cornerRadius="8dp" />
 
                 </LinearLayout>
@@ -251,6 +260,7 @@
                     android:orientation="horizontal">
 
                     <com.google.android.material.button.MaterialButton
+                        style="@style/Home.Button.ScreenAction"
                         android:id="@+id/flash_kernel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -258,8 +268,8 @@
                         app:cornerRadius="12dp"
                         android:textSize="18sp"
                         android:layout_marginTop="8dp"
-                        android:textColor="@color/settings_font_color"
-                        app:backgroundTint="@color/settings_accent_color"/>
+                        android:textColor="?attr/nhText"
+                        app:backgroundTint="?attr/nhAccent"/>
                 </LinearLayout>
             </LinearLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>

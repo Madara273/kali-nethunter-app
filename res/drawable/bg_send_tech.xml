@@ -8,16 +8,16 @@
                 <gradient
                     android:type="linear"
                     android:angle="135"
-                    android:startColor="@color/system_card_bg"
-                    android:endColor="@color/system_card_button_bg" />
-                <stroke android:width="1dp" android:color="@color/md_theme_dark_outlineVariant"/>
+                    android:startColor="?attr/nhSurface"
+                    android:endColor="?attr/nhControl" />
+                <stroke android:width="1dp" android:color="?attr/nhBorder"/>
             </shape>
         </inset>
     </item>
     <item android:id="@android:id/mask">
         <shape android:shape="rectangle">
             <corners android:radius="0dp" />
-            <solid android:color="@color/system_accent" />
+            <solid android:color="?attr/nhAccent" />
         </shape>
     </item>
 </ripple>

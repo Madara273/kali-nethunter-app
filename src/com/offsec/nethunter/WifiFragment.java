@@ -19,7 +19,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -52,6 +51,7 @@ import com.offsec.nethunter.wifi.WifiSessionState;
 import com.offsec.nethunter.wifi.WifiStore;
 import com.offsec.nethunter.wifi.WifiViewModel;
 import com.offsec.nethunter.wifi.WirelessInterface;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.text.DateFormat;
 import java.util.ArrayList;
@@ -116,7 +116,7 @@ public class WifiFragment extends Fragment {
         model.changes().observe(getViewLifecycleOwner(), ignored -> model.refresh());
         model.messages.observe(getViewLifecycleOwner(), event -> {
             String message = event == null ? null : event.consume();
-            if (message != null) show(this, new MaterialAlertDialogBuilder(requireContext())
+            if (message != null) show(this, new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
                     .setTitle(R.string.wifi_title).setMessage(message).setPositiveButton(R.string.wifi_close, null).create());
         });
     }
@@ -163,7 +163,7 @@ public class WifiFragment extends Fragment {
     public static class NetworksTab extends Fragment {
         private WifiViewModel model;
         private Rows adapter;
-        private Spinner interfaces;
+        private ExpandableChoiceView interfaces;
         private List<WirelessInterface> radios = Collections.emptyList();
         private List<WifiNetwork> lastNetworks;
 
@@ -360,7 +360,7 @@ public class WifiFragment extends Fragment {
                 labels.add(getString(R.string.wifi_retry)); actions.add(() -> model.submit(upload.captureId, upload.email));
             }
             labels.add(getString(R.string.wifi_dashboard)); actions.add(() -> dashboard(this));
-            show(this, new MaterialAlertDialogBuilder(requireContext()).setTitle(uploadState(requireContext(), upload))
+            show(this, new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert).setTitle(uploadState(requireContext(), upload))
                     .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
                     .setNegativeButton(R.string.wifi_close, null).create());
         }
@@ -410,7 +410,7 @@ public class WifiFragment extends Fragment {
         form.addView(input);
         ScrollView scroll = new ScrollView(context);
         scroll.addView(form);
-        AlertDialog dialog = new MaterialAlertDialogBuilder(context).setTitle(title).setView(scroll)
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Home_Alert).setTitle(title).setView(scroll)
                 .setPositiveButton(email ? R.string.wifi_submit : R.string.wifi_save, null)
                 .setNegativeButton(R.string.wifi_cancel, null).create();
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {

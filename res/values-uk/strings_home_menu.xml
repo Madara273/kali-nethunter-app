@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_info_close">Закрити</string>
+    <string name="snowfall_turn_on">Увімкнути снігопад</string>
+    <string name="snowfall_turn_off">Вимкнути снігопад</string>
+</resources>

@@ -723,6 +723,11 @@
     <string name="can_canusb_desc">Use your CAN Analyzer USB by Dumping and Sending signals using usb-can!</string>
     <string name="can_caribou_desc">A friendly automotive security exploration tool.</string>
     <string name="can_sim_desc">Instrument Cluster Simulator for SocketCAN (ICSim) and Unified Diagnostic Services Simulator (UDSim)</string>
+    <string name="can_overlay_permission_title">Floating window permission</string>
+    <string name="can_overlay_permission_message">Allow NetHunter to display over other apps in Android settings, then try opening the floating window again.</string>
+    <string name="can_overlay_settings_unavailable">Overlay permission settings are unavailable on this device.</string>
+    <string name="can_overlay_unsupported">The floating window requires Android 8.0 or newer.</string>
+    <string name="can_overlay_open_failed">Android could not open the floating window.</string>
     <string name="can_msf_desc">Use Metasploit Automotive modules!</string>
     <string name="can_app_name">MyApp</string>
     <string name="can_settings">Settings</string>
@@ -1388,6 +1393,7 @@
     <string name="vnc_active_sessions">Active Sessions:</string>
     <string name="vnc_content_description_none">none</string>
     <string name="vnc_kex_server_status">KeX Server Status:</string>
+    <string name="vnc_refresh_status">Refresh KeX server status</string>
     <string name="vnc_stop_server_button">Stop Server</string>
     <string name="vnc_start_server_button">Start Server</string>
     <string name="vnc_enable_audio_button">Enable audio</string>
@@ -1462,6 +1468,7 @@
     </string-array>
 
     <!-- NFC -->
+    <string name="nfc_module_info">Module Info</string>
     <string name="nfc_main_desc">
         NFC Arsenal allows you to scan, read, write, dump, and analyze NFC tags.
         Advanced features integrate with Kali NetHunter for penetration testing.

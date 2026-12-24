@@ -1,4 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -6,12 +7,11 @@
     android:padding="16dp">
 
     <com.google.android.material.card.MaterialCardView
+        style="@style/Home.Surface.Card"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp">
+        android:layout_marginBottom="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,11 +29,11 @@
 
                 <!-- Input field gets weight -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/mtu_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     android:hint="MTU Value">
 
@@ -54,11 +54,11 @@
 
                 <!-- Input field gets same weight as MTU input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:id="@+id/txq_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     android:hint="Txqueuelen Value">
 

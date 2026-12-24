@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="?attr/nhSectionBackground">
 
     <LinearLayout
         android:id="@+id/terminal_content_container"
@@ -26,7 +27,7 @@
                 android:layout_height="match_parent"
                 android:overScrollMode="never"
                 android:scrollbars="vertical"
-                android:background="@drawable/bg_card_tech"
+                android:background="@drawable/bg_home_panel"
                 android:clipToPadding="false"
                 android:paddingBottom="72dp" />
 
@@ -59,15 +60,14 @@
 
         <!-- High-end keyboard panel -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:id="@+id/keyboard_container_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardElevation="6dp"
             app:cardUseCompatPadding="true"
             app:strokeColor="?attr/colorPrimary"
             app:strokeWidth="1dp"
-            app:cardBackgroundColor="@color/system_card_bg"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent">
 
             <LinearLayout
@@ -87,7 +87,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_esc"
-                        style="@style/Tech.Button.Primary.Compact"
+                        style="@style/Home.Button.ScreenAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -99,7 +99,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_up"
-                        style="@style/Tech.Button.Primary.Compact"
+                        style="@style/Home.Button.ScreenAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -111,7 +111,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_down"
-                        style="@style/Tech.Button.Primary.Compact"
+                        style="@style/Home.Button.ScreenAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -134,7 +134,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_tab"
-                        style="@style/Tech.Button.Primary.Compact"
+                        style="@style/Home.Button.ScreenAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -146,7 +146,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_ctrl"
-                        style="@style/Tech.Button.Primary.Compact"
+                        style="@style/Home.Button.ScreenAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -158,7 +158,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/terminal_cmd_clear"
-                        style="@style/Tech.Button.Outlined.Compact"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -187,13 +187,13 @@
                         android:layout_marginEnd="8dp"
                         android:hint="@string/terminal_hint_enter_command"
                         app:boxBackgroundMode="filled"
-                        app:boxBackgroundColor="@color/system_card_bg"
+                        app:boxBackgroundColor="?attr/nhSurface"
                         app:boxStrokeColor="?attr/colorPrimary"
                         app:boxCornerRadiusTopStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusBottomEnd="12dp"
-                        app:hintTextColor="@color/md_theme_dark_onSurfaceVariant"
+                        app:hintTextColor="?attr/nhMuted"
                         app:endIconMode="custom"
                         app:endIconDrawable="@drawable/ic_send"
                         app:endIconContentDescription="@string/terminal_send_command_desc">
@@ -207,7 +207,7 @@
                             android:importantForAutofill="no"
                             android:inputType="textNoSuggestions|textVisiblePassword"
                             android:maxLines="1"
-                            android:textColor="@color/md_theme_dark_onSurface"
+                            android:textColor="?attr/nhText"
                             android:fontFamily="monospace" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>

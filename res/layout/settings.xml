@@ -1,617 +1,201 @@
-<LinearLayout android:layout_width="fill_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:theme="@style/ThemeOverlay.Home.Controls"
+    android:background="?attr/nhSectionBackground"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls"
+    android:scrollbars="none">
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp">
 
-        <LinearLayout
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingLeft="@dimen/base_listItem_LR"
-            android:paddingRight="@dimen/base_listItem_LR"
-            android:paddingBottom="@dimen/base_listItem_TB">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal|center"
-                android:gravity="center"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:text="@string/settings_description" />
-
-            <View
-                android:id="@+id/divider4"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView1"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:text="SCREEN SIZE:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <TextView
-                    android:id="@+id/screen_size"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView4"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="15dp"
-                    android:text="SELECT ANIMATION:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <Spinner
-                    android:id="@+id/animation_spinner"
-                    android:layout_width="fill_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:dropDownWidth="match_parent"
-                    android:saveEnabled="false" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <CheckBox
-                    android:id="@+id/convert"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:text="Convert"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <CheckBox
-                    android:id="@+id/preview_checkbox"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:text="Preview"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/pre_view"
-                android:layout_width="756dp"
-                android:layout_height="1344dp"
-                android:paddingTop="10dp"
-                android:visibility="gone"
-                android:layout_gravity="center">
-
-                <VideoView
-                    android:id="@+id/videoView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView5"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="2"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:text="IMAGE RESOLUTION:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <EditText
-                    android:id="@+id/image_width"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autofillHints="none"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="1080"
-                    android:textColor="#40FFFFFF" />
-
-                <EditText
-                    android:id="@+id/image_height"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autofillHints="none"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="1920"
-                    android:textColor="#40FFFFFF" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_height="match_parent"
-                    android:layout_width="60dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="10dp"
-                    android:paddingTop="10dp"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <Button
-                    android:id="@+id/imageresminus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:text="-"
-                    android:textColor="#40FFFFFF" />
-
-                <Button
-                    android:id="@+id/imageresplus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
-                    android:text="+"
-                    android:textColor="#40FFFFFF" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView8"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="2"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:text="FINAL RESOLUTION:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <EditText
-                    android:id="@+id/final_width"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autofillHints="none"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="1080" />
-
-                <EditText
-                    android:id="@+id/final_height"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autofillHints="none"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="1920" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal" >
-
-                <View
-                    android:layout_height="match_parent"
-                    android:layout_width="60dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="10dp"
-                    android:paddingTop="10dp"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <Button
-                    android:id="@+id/finalresminus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:text="-" />
-
-                <Button
-                    android:id="@+id/finalresplus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
-                    android:text="+" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView2"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="3"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:text="FRAME RATE:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <EditText
-                    android:id="@+id/fps"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:autofillHints="none"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="30" />
-
-                <TextView
-                    android:id="@+id/textView3"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="4"
-                    android:paddingTop="10dp"
-                    android:text="FPS"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView9"
-                    android:layout_height="match_parent"
-                    android:layout_width="match_parent"
-                    android:layout_weight="3"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:text="PATH:"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
-
-                <EditText
-                    android:id="@+id/bootanimation_path"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autofillHints="none"
-                    android:ems="80"
-                    android:hint="Detecting..." />
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/make_bootanimation"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Make bootanimation"
-                android:textColor="#ffffffff" />
-
-            <Button
-                android:id="@+id/set_bootanimation"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Install bootanimation"
-                android:textColor="#ffffffff" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+        <LinearLayout style="@style/Settings.Panel">
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="CHROOT AUTO START"
-                android:paddingTop="10dp"
-                android:padding="4dp" />
+                style="@style/Settings.Title"
+                android:text="@string/settings_startup_title" />
 
-            <Button
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/chroot_toogle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Disable"
-                android:textColor="#ffffffff" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="COLOR THEME"
-                    android:paddingTop="10dp"
-                    android:padding="4dp" />
-
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/accent_color_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Accent Color"
-                android:layout_weight="1"
-                android:textColor="@color/settings_accent_color" />
-
-            <Button
-                android:id="@+id/font_color_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Font Color"
-                android:layout_weight="1"
-                android:textColor="@color/settings_font_color" />
-
+                style="@style/Settings.Switch"
+                android:saveEnabled="false"
+                android:text="@string/settings_chroot_autostart" />
         </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+        <LinearLayout style="@style/Settings.Panel">
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="IN APP TERMINAL"
-                android:paddingTop="10dp"
-                android:padding="4dp" />
+                style="@style/Settings.Title"
+                android:text="@string/settings_terminal_title" />
 
-            <Button
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/inapp_term_toogle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Enable"
-                android:textColor="#ffffffff" />
-
-            <View
-                android:id="@+id/divider5"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="BACKUP OR RESTORE NETHUNTER FILES"
-                android:paddingTop="10dp"
-                android:padding="4dp" />
-
-            <Button
-                android:id="@+id/backup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Backup"
-                android:textColor="#ffffffff" />
-
-            <LinearLayout
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:layout_gravity="center_horizontal"
-              android:orientation="horizontal">
-
-              <EditText
-                  android:id="@+id/restorefilename"
-                  android:layout_width="fill_parent"
-                  android:layout_height="wrap_content"
-                  android:layout_weight="1"
-                  android:autofillHints="none"
-                  android:hint="/sdcard/nh_files_20201010.tar"
-                  android:inputType="text" />
-
-              <Button
-                  android:id="@+id/restorefilebrowse"
-                  android:layout_width="fill_parent"
-                  android:layout_height="wrap_content"
-                  android:layout_weight="5"
-                  android:text="..."
-                  android:textColor="#ffffffff" />
-          </LinearLayout>
-
-            <Button
-              android:id="@+id/restore"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:text="Restore"
-              android:textColor="#ffffffff" />
-
-            <View
-                android:id="@+id/divider11"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
-
-            <CheckBox
-                android:id="@+id/selinuxonboot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Set SELinux to permissive on boot" />
+                style="@style/Settings.Switch"
+                android:saveEnabled="false"
+                android:text="@string/settings_inapp_terminal" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="SELINUX STATUS"
-                    android:paddingTop="10dp"
-                    android:padding="4dp"
-                    android:layout_weight="1"/>
-
-                <TextView
-                    android:id="@+id/selinux"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Loading.."
-                    android:paddingTop="10dp"
-                    android:padding="4dp"
-                    android:layout_weight="3"/>
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/selinux_toggle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Loading.."
-                android:textColor="#ffffffff" />
-
-            <View
-                android:id="@+id/divider10"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="CURRENT TERMINAL STYLE"
-                    android:padding="4dp"
-                    android:layout_weight="1"/>
+                    style="@style/Settings.Label"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/settings_prompt_current" />
 
                 <TextView
                     android:id="@+id/prompt_type"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Loading.."
-                    android:paddingTop="10dp"
-                    android:padding="4dp"
-                    android:layout_weight="3"/>
+                    style="@style/Settings.Value"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:maxWidth="176dp"
+                    android:text="@string/settings_status_loading" />
             </LinearLayout>
+
+            <TextView
+                style="@style/Settings.Label"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@id/prompt_spinner"
+                android:text="@string/settings_prompt_choose" />
+
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                android:id="@+id/prompt_spinner"
+                style="@style/Home.Dialog.Choice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:entries="@array/settings_prompt_options" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/apply_prompt"
+                style="@style/Settings.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/settings_prompt_apply" />
+        </LinearLayout>
+
+        <include layout="@layout/settings_boot_animation" />
+
+        <LinearLayout style="@style/Settings.Panel">
+
+            <TextView
+                style="@style/Settings.Title"
+                android:text="@string/settings_files_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/backup"
+                style="@style/Settings.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_backup" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Home.Dialog.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/settings_backup_archive">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/restorefilename"
+                    style="@style/Settings.Input"
+                    android:inputType="textUri" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/restorefilebrowse"
+                    style="@style/Settings.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/settings_backup_browse" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/restore"
+                    style="@style/Settings.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_restore" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Settings.Panel">
+
+            <TextView
+                style="@style/Settings.Title"
+                android:text="@string/settings_selinux_title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/textView11"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:padding="4dp"
+                    style="@style/Settings.Label"
+                    android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:text="SELECT NEW STYLE:" />
+                    android:text="@string/settings_selinux_status" />
 
-                <Spinner
-                    android:id="@+id/prompt_spinner"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:dropDownWidth="match_parent"
-                    android:saveEnabled="false"
-                    android:textAppearance="?android:attr/textAppearanceSmall"/>
+                <TextView
+                    android:id="@+id/selinux"
+                    style="@style/Settings.Value"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/settings_status_loading" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/apply_prompt"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="10dp"
-                android:text="Set zsh style"
-                android:textColor="#ffffffff" />
-
-            <View
-                android:id="@+id/divider7"
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/selinuxonboot"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/settings_selinux_on_boot"
+                android:textColor="?attr/nhText" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/selinux_toggle"
+                style="@style/Settings.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_status_loading" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Settings.Panel">
 
             <TextView
+                style="@style/Settings.Title"
+                android:text="@string/settings_system_app_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/uninstall_nh"
+                style="@style/Settings.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="REMOVE NETHUNTER SYSTEM APP"
-                android:paddingTop="10dp"
-                android:padding="4dp" />
-
-            <Button
-                android:id="@+id/uninstall_nh"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="5"
-                android:paddingBottom="10dp"
-                android:text="Uninstall NetHunter App"
-                android:textColor="#ffffffff" />
-      </LinearLayout>
-  </ScrollView>
-</LinearLayout>
+                android:text="@string/settings_uninstall"
+                android:textColor="?attr/colorError" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

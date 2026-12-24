@@ -17,7 +17,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,6 +31,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -79,7 +79,7 @@ public class KernelFragment extends Fragment implements MenuProvider {
         checkKernel(Build.DEVICE);
 
         // Custom codename
-        final Spinner repoSpinner = rootView.findViewById(R.id.repo_list);
+        final ExpandableChoiceView repoSpinner = rootView.findViewById(R.id.repo_list);
         final Button codenamesearchButton = rootView.findViewById(R.id.custom_search);
         EditText customCodename = rootView.findViewById(R.id.custom_codename);
 
@@ -161,7 +161,7 @@ public class KernelFragment extends Fragment implements MenuProvider {
     }
 
     private void showKernelDescription() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Kernel Information");
         builder.setMessage(getString(R.string.kernel_description));
         builder.setPositiveButton("OK", null);
@@ -183,13 +183,13 @@ public class KernelFragment extends Fragment implements MenuProvider {
             if (!kernel_zip.equals("NA")) {
 
                 requireActivity().runOnUiThread(() -> {
-                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
                     builder.setTitle("Your device is supported!");
                     builder.setMessage("Do you want to flash the latest kernel?");
                     builder.setPositiveButton("Yes", (dialog, which) -> {
                         if (kernel_zip.contains("\n")) {
                             final String[] kernelsArray = kernel_zip.split("\n");
-                            MaterialAlertDialogBuilder builderInner = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+                            MaterialAlertDialogBuilder builderInner = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
                             builderInner.setTitle("Multiple kernels available. Please select");
                             builderInner.setItems(kernelsArray, (dialog2, which2) -> {
                                 String kernelName = kernelsArray[which2];

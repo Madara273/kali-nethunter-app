@@ -4,48 +4,51 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- As the main content view, the view below consumes the entire
-         space available using match_parent in both dimensions. -->
-
-    <!--//Snowfall-->
-    <com.jetradarmobile.snowfall.SnowfallView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/snowfall"
-        app:snowflakesNum="250"
-        app:snowflakeAlphaMin="150"
-        app:snowflakeAlphaMax="255"
-        app:snowflakeAngleMax="10"
-        app:snowflakeSizeMin="2dp"
-        app:snowflakeSizeMax="8dp"
-        app:snowflakeSpeedMin="1"
-        app:snowflakeSpeedMax="3"
-        app:snowflakesFadingEnabled="true"
-        app:snowflakesAlreadyFalling="false"
-        app:snowflakeImage="@drawable/snowflake" />
-
     <FrameLayout
-        android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@string/app_name"
-        android:scaleType="centerCrop" />
+        android:background="@drawable/bg_home_nethunter">
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_alignParentTop="true"
-        android:alpha="0.05"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/kali_newnh"
-        android:scaleType="center" />
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0.18"
+            android:importantForAccessibility="no"
+            android:src="@drawable/kali_newnh"
+            android:scaleType="center" />
+
+        <!-- Snow sits between the shared artwork and the section content. -->
+        <com.jetradarmobile.snowfall.SnowfallView
+            android:id="@+id/snowfall"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:importantForAccessibility="no"
+            app:snowflakesNum="250"
+            app:snowflakeAlphaMin="150"
+            app:snowflakeAlphaMax="255"
+            app:snowflakeAngleMax="10"
+            app:snowflakeSizeMin="2dp"
+            app:snowflakeSizeMax="8dp"
+            app:snowflakeSpeedMin="1"
+            app:snowflakeSpeedMax="3"
+            app:snowflakesFadingEnabled="true"
+            app:snowflakesAlreadyFalling="false"
+            app:snowflakeImage="@drawable/snowflake" />
+
+        <FrameLayout
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/app_name" />
+    </FrameLayout>
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigation_view"
+        style="@style/Home.NavigationDrawer"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:itemTextColor="@drawable/activated_color"
-        app:itemIconTint="@drawable/activated_color"
         app:menu="@menu/sidebar" />
 </androidx.drawerlayout.widget.DrawerLayout>

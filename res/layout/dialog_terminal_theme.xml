@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/bg_home_sheet"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -90,11 +92,11 @@
     </HorizontalScrollView>
 
     <com.google.android.material.card.MaterialCardView
+        style="@style/Home.Surface.Card"
         android:id="@+id/preview_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
         app:cardUseCompatPadding="true">
 
         <LinearLayout
@@ -104,6 +106,7 @@
             android:padding="16dp">
 
             <TextView
+                android:textAppearance="@style/Home.Text.Heading"
                 android:id="@+id/preview_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -197,21 +200,21 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_reset"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Home.Dialog.Cancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/terminal_btn_reset" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_cancel"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Home.Dialog.Cancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/terminal_btn_cancel" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_apply"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Home.Button.ScreenAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/terminal_btn_apply" />

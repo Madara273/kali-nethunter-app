@@ -1,16 +1,23 @@
 <LinearLayout android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/nhSectionBackground"
     android:orientation="vertical"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:background="@drawable/bg_home_panel"
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/wps_desc"
@@ -19,13 +26,12 @@
                 android:layout_gravity="center_horizontal|center"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="@string/wps_description" />
+                android:text="@string/wps_description"
+                android:textAppearance="@style/Home.Text.Detail" />
 
             <View
-                android:id="@+id/divider2"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider2" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -41,28 +47,28 @@
                     android:layout_marginStart="20dp"
                     android:layout_weight="3"
                     android:text="@string/wps_wireless_interface"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
+                    android:textAppearance="@style/Home.Text.Heading" />
 
-                <Spinner
+                <com.offsec.nethunter.widget.ExpandableChoiceView
+                    style="@style/Home.Dialog.Choice"
                     android:id="@+id/wps_iface_spinner"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_weight="2" />
             </LinearLayout>
 
-            <Spinner
+            <com.offsec.nethunter.widget.ExpandableChoiceView
+                style="@style/Home.Dialog.Choice"
                 android:id="@+id/wpslist"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <View
-                android:id="@+id/divider1"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                style="@style/Home.Divider.Section"
+                android:id="@+id/divider1" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -72,12 +78,14 @@
                 android:orientation="vertical">
 
                 <Button
+                    style="@style/Home.Button.ScreenAction"
                     android:id="@+id/scanwps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/wps_scan" />
 
                 <Button
+                    style="@style/Home.Button.ScreenAction"
                     android:id="@+id/resetinterface"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -91,6 +99,7 @@
                 android:orientation="horizontal">
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/pixie"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -101,6 +110,7 @@
                     android:textAppearance="?android:attr/textAppearanceSmall" />
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/pixieforce"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -118,6 +128,7 @@
                 android:orientation="horizontal">
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/brute"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -128,6 +139,7 @@
                     android:textAppearance="?android:attr/textAppearanceSmall" />
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/custompin"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -145,6 +157,7 @@
                 android:orientation="horizontal">
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/delay"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -155,6 +168,7 @@
                     android:textAppearance="?android:attr/textAppearanceSmall" />
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/pbc"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -235,6 +249,7 @@
             </LinearLayout>
 
             <Button
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/start_oneshot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

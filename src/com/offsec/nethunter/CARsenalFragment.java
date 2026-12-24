@@ -3,6 +3,7 @@ package com.offsec.nethunter;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -37,7 +38,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -65,6 +65,7 @@ import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.BootKali;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -309,7 +310,7 @@ public class CARsenalFragment extends Fragment {
     // First Setup
     public void SetupDialog() {
         sharedpreferences = activity.getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Welcome to CARsenal!");
         builder.setMessage("This seems to be the first run. Install the CAN tools?");
         builder.setPositiveButton("Install", (dialog, which) -> {
@@ -396,7 +397,7 @@ public class CARsenalFragment extends Fragment {
         int padding = (int) (16 * activity.getResources().getDisplayMetrics().density);
         titleView.setPadding(0, padding, 0, padding);
 
-        new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+        new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                 .setCustomTitle(titleView)
                 .setView(dialogView)
                 .setNegativeButton("Close", (dialog, id) -> {
@@ -838,7 +839,7 @@ public class CARsenalFragment extends Fragment {
 
             // Interfaces
             // Can Type Spinner
-            final Spinner canTypeList = rootView.findViewById(R.id.cantype_spinner);
+            final ExpandableChoiceView canTypeList = rootView.findViewById(R.id.cantype_spinner);
             ArrayAdapter<String> adapter = getStringArrayAdapter();
             canTypeList.setAdapter(adapter);
             canTypeList.setSelection(0);  // Set initial selection to "Type"
@@ -1047,7 +1048,7 @@ public class CARsenalFragment extends Fragment {
             txqEditText.setText(prefs.getString("txq_value", ""));
 
             // Build dialog
-            new MaterialAlertDialogBuilder(requireContext(), R.style.DialogStyleCompat)
+            new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
                     .setTitle("Interface Settings")
                     .setView(dialogView)
                     .setPositiveButton("Apply", (dialog, which) -> {
@@ -1116,7 +1117,7 @@ public class CARsenalFragment extends Fragment {
             log2ascCmd[0] = prefs.getString("log2asc_cmd", "");
 
             // Interfaces
-            Spinner spinner = rootView.findViewById(R.id.device_interface);
+            ExpandableChoiceView spinner = rootView.findViewById(R.id.device_interface);
             ImageButton refreshBtn = rootView.findViewById(R.id.refreshUSB);
 
             SpinnerUtils.setupDeviceInterfaceSpinner(
@@ -1565,7 +1566,7 @@ public class CARsenalFragment extends Fragment {
             });
 
             // Build the dialog
-            new MaterialAlertDialogBuilder(requireContext(), R.style.DialogStyleCompat)
+            new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
                     .setTitle("Tools Settings")
                     .setView(dialogView)
                     .setPositiveButton("Save", (dialog, which) -> {
@@ -1652,7 +1653,7 @@ public class CARsenalFragment extends Fragment {
             selectedCanSpeedUSB = rootView.findViewById(R.id.canspeed_usb);
 
             // Devices Interfaces Spinner
-            Spinner spinner = rootView.findViewById(R.id.device_interface);
+            ExpandableChoiceView spinner = rootView.findViewById(R.id.device_interface);
             ImageButton refreshBtn = rootView.findViewById(R.id.refreshUSB);
             SpinnerUtils.setupDeviceInterfaceSpinner(
                     requireContext(),
@@ -1680,7 +1681,7 @@ public class CARsenalFragment extends Fragment {
             final EditText counterInput = dialogView.findViewById(R.id.usb_counter_value);
             final EditText sleepInput = dialogView.findViewById(R.id.usb_sleep_value);
             final EditText dataInput = dialogView.findViewById(R.id.usb_data_value);
-            final Spinner modeSpinner = dialogView.findViewById(R.id.usb_mode_spinner);
+            final ExpandableChoiceView modeSpinner = dialogView.findViewById(R.id.usb_mode_spinner);
             final SwitchCompat debugSwitch = dialogView.findViewById(R.id.btn_toggle_usb_ttyOutput);
 
             // Setup mode spinner
@@ -1703,7 +1704,7 @@ public class CARsenalFragment extends Fragment {
             }
 
             // Build dialog
-            new MaterialAlertDialogBuilder(requireContext(), R.style.DialogStyleCompat)
+            new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
                     .setTitle("CAN-USB Configuration")
                     .setView(dialogView)
                     .setPositiveButton("Apply", (dialog, which) -> {
@@ -1781,7 +1782,7 @@ public class CARsenalFragment extends Fragment {
         private final ExecutorService executorService = Executors.newCachedThreadPool();
         private EditText SelectedFile;
         private EditText SelectedMessage;
-        private Spinner ecuResetTypeSpinner, ecuResetMethodeSpinner, sessionTypeSpinner, securityLevelSpinner;
+        private ExpandableChoiceView ecuResetTypeSpinner, ecuResetMethodeSpinner, sessionTypeSpinner, securityLevelSpinner;
         private String selected_caniface = "";
         private TextInputLayout seedContainer, minContainer, maxContainer, srcContainer, dstContainer;
         private TextInputLayout delayContainer, lengthContainer, startAddrContainer, idContainer, separateLineContainer;
@@ -1981,7 +1982,7 @@ public class CARsenalFragment extends Fragment {
             });
 
             // Interfaces
-            Spinner spinner = rootView.findViewById(R.id.device_interface);
+            ExpandableChoiceView spinner = rootView.findViewById(R.id.device_interface);
             ImageButton refreshBtn = rootView.findViewById(R.id.refreshUSB);
             SpinnerUtils.setupDeviceInterfaceSpinner(
                     requireContext(),
@@ -1996,8 +1997,8 @@ public class CARsenalFragment extends Fragment {
             );
 
             // Module and SubModule spinners
-            final Spinner moduleSpinner = rootView.findViewById(R.id.module_spinner);
-            final Spinner subModuleSpinner = rootView.findViewById(R.id.submodule_spinner);
+            final ExpandableChoiceView moduleSpinner = rootView.findViewById(R.id.module_spinner);
+            final ExpandableChoiceView subModuleSpinner = rootView.findViewById(R.id.submodule_spinner);
             final Button startButton = rootView.findViewById(R.id.start_button);
             final String[] modules = {"Modules", "Dump", "Fuzzer", "Listener", "module_template", "Send", "UDS", "UDS_Fuzz", "XCP"};
             final Map<String, String[]> subModulesMap = new HashMap<>();
@@ -2330,7 +2331,7 @@ public class CARsenalFragment extends Fragment {
             return "";
         }
 
-        private String getVisibleSpinnerValue(Spinner spinner, ViewGroup container, String prefix) {
+        private String getVisibleSpinnerValue(ExpandableChoiceView spinner, ViewGroup container, String prefix) {
             if (container != null && container.getVisibility() == View.VISIBLE && container.isEnabled()) {
                 int pos = spinner.getSelectedItemPosition();
                 if (pos > 0) { // skip the disabled placeholder (like "Select...")
@@ -2348,7 +2349,7 @@ public class CARsenalFragment extends Fragment {
         }
 
         private String getVisibleSpinnerOrInputValue(
-                Spinner spinner,
+                ExpandableChoiceView spinner,
                 ViewGroup spinnerContainer,
                 TextInputLayout inputContainer
         ) {
@@ -2763,12 +2764,11 @@ public class CARsenalFragment extends Fragment {
         private String selected_caniface = "";
         private TextInputEditText udsimConfigEdit;
 
-        @RequiresApi(api = Build.VERSION_CODES.O)
         @Override
         public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
             View rootView = inflater.inflate(R.layout.carsenal_sim, container, false);
 
-            Spinner spinner = rootView.findViewById(R.id.device_interface);
+            ExpandableChoiceView spinner = rootView.findViewById(R.id.device_interface);
             ImageButton refreshBtn = rootView.findViewById(R.id.refreshUSB);
 
             // Setup device interface spinner
@@ -2785,7 +2785,7 @@ public class CARsenalFragment extends Fragment {
             );
 
             // Level Spinner
-            Spinner levelList = rootView.findViewById(R.id.level_spinner);
+            ExpandableChoiceView levelList = rootView.findViewById(R.id.level_spinner);
             levelList.setAdapter(getStringArrayAdapter());
             levelList.setSelection(0);
             levelList.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -2801,13 +2801,6 @@ public class CARsenalFragment extends Fragment {
                 @Override
                 public void onNothingSelected(AdapterView<?> parent) {}
             });
-
-            // Todo : Move perm to PermissionCheck
-            if (!Settings.canDrawOverlays(requireContext())) {
-                Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:" + requireContext().getPackageName()));
-                startActivity(intent);
-            }
 
             udsimConfigEdit = rootView.findViewById(R.id.udsim_config_path);
             ImageButton udsimBrowseBtn = rootView.findViewById(R.id.udsim_config_browse);
@@ -2902,7 +2895,7 @@ public class CARsenalFragment extends Fragment {
             ICSIMWebViewHolder.release();
         }
 
-        private void runICSIM(WebView icsimView, WebView controlsView, Spinner levelList, WebView udsimView) {
+        private void runICSIM(WebView icsimView, WebView controlsView, ExpandableChoiceView levelList, WebView udsimView) {
             if (!selected_caniface.isEmpty() && !selected_caniface.equals("Interfaces")) {
 
                 String udsimConfig = (udsimConfigEdit != null && udsimConfigEdit.getText() != null)
@@ -2944,15 +2937,38 @@ public class CARsenalFragment extends Fragment {
             udsimView.loadUrl("about:blank");
         }
 
-        @RequiresApi(api = Build.VERSION_CODES.O)
         private void toggleFloatingICSIM(WebView icsimView, WebView udsimView) {
-            if (floatingContainer == null) {
-                // Show both inside floating window
-                showFloatingWebView(icsimView, udsimView);
-            } else {
-                // Restore both back to their containers
+            if (floatingContainer != null) {
                 removeFloatingWebViews(icsimView, udsimView);
+                return;
             }
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                Toast.makeText(requireContext(), R.string.can_overlay_unsupported, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!Settings.canDrawOverlays(requireContext())) {
+                showOverlayPermissionDialog();
+                return;
+            }
+            showFloatingWebView(icsimView, udsimView);
+        }
+
+        private void showOverlayPermissionDialog() {
+            new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
+                    .setTitle(R.string.can_overlay_permission_title)
+                    .setMessage(R.string.can_overlay_permission_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.can_settings, (dialog, which) -> {
+                        Context context = requireContext();
+                        Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                Uri.fromParts("package", context.getPackageName(), null));
+                        try {
+                            startActivity(intent);
+                        } catch (ActivityNotFoundException | SecurityException e) {
+                            Toast.makeText(context, R.string.can_overlay_settings_unavailable, Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .show();
         }
 
         // Remove floating container and restore BOTH WebViews
@@ -2985,18 +3001,12 @@ public class CARsenalFragment extends Fragment {
         // Show BOTH ICSIM + UDSIM WebViews in floating overlay
         @RequiresApi(api = Build.VERSION_CODES.O)
         private void showFloatingWebView(WebView icsimView, WebView udsimView) {
-            if (floatingContainer != null) return;
-
             final WindowManager wm = (WindowManager) requireContext().getSystemService(Context.WINDOW_SERVICE);
 
-            // Detach WebViews if they already have a parent
-            if (icsimView.getParent() != null) ((ViewGroup) icsimView.getParent()).removeView(icsimView);
-            if (udsimView.getParent() != null) ((ViewGroup) udsimView.getParent()).removeView(udsimView);
-
-            floatingContainer = new FrameLayout(requireContext());
+            FrameLayout window = new FrameLayout(requireContext());
             int floatingInitialWidth = 800;
             int floatingInitialHeight = 600;
-            floatingContainer.setLayoutParams(new FrameLayout.LayoutParams(floatingInitialWidth, floatingInitialHeight));
+            window.setLayoutParams(new FrameLayout.LayoutParams(floatingInitialWidth, floatingInitialHeight));
 
             MaterialCardView cardView = new MaterialCardView(requireContext());
             FrameLayout.LayoutParams cardParams = new FrameLayout.LayoutParams(
@@ -3021,19 +3031,11 @@ public class CARsenalFragment extends Fragment {
             icsimWrapper.setLayoutParams(new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             ));
-            icsimWrapper.addView(icsimView, new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-            ));
-
             // Inner wrapper for UDSIM
             FrameLayout udsimWrapper = new FrameLayout(requireContext());
             udsimWrapper.setLayoutParams(new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             ));
-            udsimWrapper.addView(udsimView, new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-            ));
-
             // Add both wrappers to vertical layout
             verticalWrapper.addView(icsimWrapper);
             verticalWrapper.addView(udsimWrapper);
@@ -3048,7 +3050,7 @@ public class CARsenalFragment extends Fragment {
             // Add everything inside card
             cardView.addView(verticalWrapper);
             cardView.addView(overlay);
-            floatingContainer.addView(cardView);
+            window.addView(cardView);
 
             // Close button
             ImageButton closeBtn = new ImageButton(requireContext());
@@ -3056,7 +3058,7 @@ public class CARsenalFragment extends Fragment {
             FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(80, 80);
             closeParams.gravity = Gravity.TOP | Gravity.END;
             closeBtn.setLayoutParams(closeParams);
-            floatingContainer.addView(closeBtn);
+            window.addView(closeBtn);
             ViewCompat.setElevation(closeBtn, 16f);
 
             closeBtn.setOnClickListener(v -> removeFloatingWebViews(icsimView, udsimView));
@@ -3073,7 +3075,28 @@ public class CARsenalFragment extends Fragment {
             layoutParams.x = 100;
             layoutParams.y = 100;
 
-            wm.addView(floatingContainer, layoutParams);
+            try {
+                wm.addView(window, layoutParams);
+            } catch (WindowManager.BadTokenException | WindowManager.InvalidDisplayException | SecurityException e) {
+                Log.w(TAG, "Unable to open simulator overlay", e);
+                if (!Settings.canDrawOverlays(requireContext())) {
+                    showOverlayPermissionDialog();
+                } else {
+                    Toast.makeText(requireContext(), R.string.can_overlay_open_failed, Toast.LENGTH_SHORT).show();
+                }
+                return;
+            }
+            floatingContainer = window;
+
+            // Leave the embedded views in place until Android accepts the floating window.
+            if (icsimView.getParent() != null) ((ViewGroup) icsimView.getParent()).removeView(icsimView);
+            if (udsimView.getParent() != null) ((ViewGroup) udsimView.getParent()).removeView(udsimView);
+            icsimWrapper.addView(icsimView, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+            ));
+            udsimWrapper.addView(udsimView, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+            ));
 
             // Touch for move/resize
             overlay.setOnTouchListener(new View.OnTouchListener() {
@@ -3168,8 +3191,8 @@ public class CARsenalFragment extends Fragment {
         }
 
         private String getVisibleParam(View view) {
-            if (view.getVisibility() == View.VISIBLE && view instanceof Spinner) {
-                String selected = ((Spinner) view).getSelectedItem().toString().trim();
+            if (view.getVisibility() == View.VISIBLE && view instanceof ExpandableChoiceView) {
+                String selected = ((ExpandableChoiceView) view).getSelectedItem().toString().trim();
                 if (!selected.isEmpty() && !selected.equals("Level")) return " -l " + selected;
             }
             return "";
@@ -3270,7 +3293,7 @@ public class CARsenalFragment extends Fragment {
             final EditText selected_baud = rootView.findViewById(R.id.baud_speed);
 
             // Interfaces
-            Spinner spinner = rootView.findViewById(R.id.device_interface);
+            ExpandableChoiceView spinner = rootView.findViewById(R.id.device_interface);
             ImageButton refreshBtn = rootView.findViewById(R.id.refreshUSB);
 
             SpinnerUtils.setupDeviceInterfaceSpinner(
@@ -3302,7 +3325,7 @@ public class CARsenalFragment extends Fragment {
             });
 
             // Modules
-            final Spinner modulesList = rootView.findViewById(R.id.msf_modules_spinner);
+            final ExpandableChoiceView modulesList = rootView.findViewById(R.id.msf_modules_spinner);
 
             executorService.submit(() -> {
                 String result = exe.RunAsChrootOutput(
@@ -3585,7 +3608,7 @@ public class CARsenalFragment extends Fragment {
                 Context context,
                 ExecutorService executorService,
                 ShellExecuter exe,
-                Spinner spinner,
+                ExpandableChoiceView spinner,
                 View refreshButton,
                 SharedPreferences sharedPreferences,
                 String sharedPrefKey,

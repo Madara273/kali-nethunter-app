@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/primary_dark_material_dark"
+    android:background="?attr/nhBackground"
     android:orientation="vertical"
     android:weightSum="1">
 
@@ -28,7 +28,7 @@
             android:contentDescription="none"
             android:textSize="10sp"
             android:src="@drawable/ic_action_information"
-            android:backgroundTint="@color/colorPrimary"
+            android:backgroundTint="?attr/nhControl"
             app:elevation="6dp"
             app:fabSize="mini"
             app:pressedTranslationZ="12dp" />
@@ -55,7 +55,7 @@
             android:layout_gravity="center_horizontal|center"
             android:gravity="center"
             android:paddingTop="4dp"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/nhText"
             android:textSize="10sp" />
 
         <com.google.android.material.textview.MaterialTextView
@@ -65,7 +65,7 @@
             android:layout_gravity="center_horizontal|center"
             android:gravity="center"
             android:paddingBottom="4dp"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/nhMuted"
             android:textSize="10sp" />
     </LinearLayout>
 </LinearLayout>

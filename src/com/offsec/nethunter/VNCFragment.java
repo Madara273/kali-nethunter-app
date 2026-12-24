@@ -25,7 +25,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,6 +32,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -246,12 +246,12 @@ public class VNCFragment extends Fragment {
         final String[] vncresArray = outputVNCRES.split("\n");
 
         // HDMI Resolution spinner
-        Spinner resolution = rootView.findViewById(R.id.resolution);
+        ExpandableChoiceView resolution = rootView.findViewById(R.id.resolution);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(),android.R.layout.simple_list_item_1, resArray);
         resolution.setAdapter(adapter);
 
         // VNC Resolution spinner
-        Spinner vncresolution = rootView.findViewById(R.id.vncresolution);
+        ExpandableChoiceView vncresolution = rootView.findViewById(R.id.vncresolution);
         ArrayAdapter<String> vncadapter = new ArrayAdapter<>(requireContext(),android.R.layout.simple_list_item_1, vncresArray);
         vncresolution.setAdapter(vncadapter);
 
@@ -266,7 +266,7 @@ public class VNCFragment extends Fragment {
         prevusr = sharedpreferences.getString("user", "");
 
         // Users spinner
-        Spinner users = rootView.findViewById(R.id.user);
+        ExpandableChoiceView users = rootView.findViewById(R.id.user);
         ArrayAdapter<String> usersadapter = new ArrayAdapter<>(requireContext(),android.R.layout.simple_list_item_1, userArray);
         users.setAdapter(usersadapter);
         Arrays.sort(userArray);
@@ -278,7 +278,7 @@ public class VNCFragment extends Fragment {
 
         // Display spinner
         String[] displaylist = new String[]{"1","2","3","4","5","6","7","8","9","10"};
-        Spinner displays = rootView.findViewById(R.id.display);
+        ExpandableChoiceView displays = rootView.findViewById(R.id.display);
         ArrayAdapter<String> displayadapter = new ArrayAdapter<>(requireContext(),android.R.layout.simple_list_item_1, displaylist);
         displays.setAdapter(displayadapter);
         displays.setSelection(posd);
@@ -734,12 +734,12 @@ public class VNCFragment extends Fragment {
         String outputUSR = exe.RunAsRootOutput(commandUSR);
         final String[] userArray = outputUSR.split("\n");
         Arrays.sort(userArray);
-        Spinner users = VNCFragment.findViewById(R.id.user);
+        ExpandableChoiceView users = VNCFragment.findViewById(R.id.user);
         ArrayAdapter<String> usersadapter = new ArrayAdapter<>(requireContext(),android.R.layout.simple_list_item_1, userArray);
         users.setAdapter(usersadapter);
         SharedPreferences sharedpreferences = context.getSharedPreferences(BuildConfig.APPLICATION_ID, Context.MODE_PRIVATE);
         posd = sharedpreferences.getInt("display", 0);
-        Spinner displays = VNCFragment.findViewById(R.id.display);
+        ExpandableChoiceView displays = VNCFragment.findViewById(R.id.display);
         displays.setSelection(posd);
         prevusr = sharedpreferences.getString("user", "");
         posu = usersadapter.getPosition(prevusr);
@@ -764,7 +764,7 @@ public class VNCFragment extends Fragment {
     }
 
     private void openResolutionDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         LayoutInflater inflater = this.getLayoutInflater();
         final View dialogView = inflater.inflate(R.layout.resolutiondialog, null);
         builder.setView(dialogView);
@@ -782,7 +782,7 @@ public class VNCFragment extends Fragment {
                 logToast("Please enter the values!");
                 openResolutionDialog();
             } else if (Integer.parseInt(width.getText().toString()) > Integer.parseInt(height.getText().toString())){
-                MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+                MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
                 builder2.setTitle("Width is bigger than height!");
                 builder2.setMessage("Bigger width is usually only for tablets. Misconfiguration can render the device unresponsive");
                 builder2.setPositiveButton("Keep", (dialog2, which1) -> {
@@ -802,7 +802,7 @@ public class VNCFragment extends Fragment {
     }
 
     private void openVNCResolutionDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         LayoutInflater inflater = this.getLayoutInflater();
         final View dialogView = inflater.inflate(R.layout.vncresolutiondialog, null);
         builder.setView(dialogView);
@@ -851,7 +851,7 @@ public class VNCFragment extends Fragment {
 
     @NonNull
     private AlertDialog getAlertDialog(SharedPreferences sharedpreferences) {
-        final MaterialAlertDialogBuilder confirmbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        final MaterialAlertDialogBuilder confirmbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         confirmbuilder.setTitle("Do you want to keep the resolution?");
         confirmbuilder.setMessage("Loading..");
         confirmbuilder.setPositiveButton("Keep resolution", (dialogInterface, i) -> {
@@ -864,7 +864,7 @@ public class VNCFragment extends Fragment {
     }
 
     private void dbusDialog() {
-        final MaterialAlertDialogBuilder dbusbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        final MaterialAlertDialogBuilder dbusbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         ShellExecuter exe = new ShellExecuter();
         dbusbuilder.setMessage("Do you want to stop dbus service? If you have no more sessions opened, press Yes.");
         dbusbuilder.setPositiveButton("Yes", (dialogInterface, i) -> exe.RunAsRoot(new String[]{NhPaths.APP_SCRIPTS_PATH + "/bootkali custom_cmd service dbus stop"}));
@@ -874,7 +874,7 @@ public class VNCFragment extends Fragment {
     }
 
     private void desktopDialog() {
-        final MaterialAlertDialogBuilder dbusbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        final MaterialAlertDialogBuilder dbusbuilder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         dbusbuilder.setMessage("There's no desktop environment installed. Would you like to install kali-desktop-xfce?");
         dbusbuilder.setPositiveButton("Yes", (dialogInterface, i) -> run_cmd("echo -ne \"\\033]0;Installing XFCE\\007\" && clear;apt update && apt install -y kali-desktop-xfce tigervnc-standalone-server dbus-x11 tigervnc-tools xfce4-goodies; apt clean; echo 'Done! Exiting..' && sleep 2 && exit"));
         dbusbuilder.setNegativeButton("No", (dialog, whichButton) -> {

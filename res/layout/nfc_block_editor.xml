@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
-        android:padding="16dp"
+        android:background="@drawable/bg_home_panel"
+        android:padding="12dp"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="MIFARE Classic Block Editor"
-            android:textStyle="bold"
-            android:textSize="18sp"/>
+            android:textStyle="bold"/>
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/keyInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -25,25 +31,29 @@
             android:layout_marginTop="8dp"
             android:inputType="textNoSuggestions|textVisiblePassword"/>
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/keyTypeSpin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"/>
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/sectorSpin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"/>
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/blockSpin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/authBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -51,18 +61,21 @@
             android:layout_marginTop="12dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/readBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Read Block"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/writeBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Write Block"/>
 
         <CheckBox
+            android:buttonTint="@color/home_selection_tint"
             android:id="@+id/allowTrailerWrite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -70,6 +83,7 @@
             android:layout_marginTop="8dp"/>
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/blockData"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

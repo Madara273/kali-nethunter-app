@@ -15,13 +15,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDialog;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.offsec.nethunter.wifi.WifiCommands;
 import com.offsec.nethunter.wifi.WifiNetwork;
@@ -145,8 +145,8 @@ public class WifiTargetDialog extends DialogFragment {
     }
 
     private void updateMode() {
-        int accent = ContextCompat.getColor(requireContext(), R.color.system_accent);
-        int outline = ContextCompat.getColor(requireContext(), R.color.md_theme_dark_outlineVariant);
+        int accent = MaterialColors.getColor(requireContext(), R.attr.nhAccent, "WifiTargetDialog");
+        int outline = MaterialColors.getColor(requireContext(), R.attr.nhBorder, "WifiTargetDialog");
         boolean capture = actionMode == WifiSessionRequest.Mode.CAPTURE;
         boolean deauth = actionMode == WifiSessionRequest.Mode.DEAUTH;
         boolean pmkid = actionMode == WifiSessionRequest.Mode.PMKID_CAPTURE;

@@ -2,6 +2,10 @@
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="base_listItem_LR">14dp</dimen>
     <dimen name="base_listItem_TB">12dp</dimen>
+    <dimen name="home_card_radius">12dp</dimen>
+    <dimen name="home_section_spacing">8dp</dimen>
+    <dimen name="home_action_half_gap">4dp</dimen>
+    <dimen name="home_action_group_gutter">16dp</dimen>
     <!-- Round watch: inset content from the bezel -->
     <dimen name="watch_content_top">42dp</dimen>
     <dimen name="watch_content_side">14dp</dimen>

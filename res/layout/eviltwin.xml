@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Screen.Root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/eviltwin_scroll"
     android:layout_width="match_parent"
@@ -13,11 +14,10 @@
 
         <!-- Card 1: Target Configuration -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -27,9 +27,10 @@
                 android:background="@android:color/transparent">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:paddingBottom="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -38,33 +39,32 @@
                 <!-- Monitor Interface Label -->
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
                     android:text="Monitor Interface"/>
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Home.Surface.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="0dp"
                     app:strokeColor="@android:color/holo_orange_light"
                     app:strokeWidth="2dp">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/eviltwin_interface"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:spinnerMode="dropdown"
+                        android:layout_height="wrap_content"
                         android:textColor="@android:color/white"/>
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Target Network Label -->
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -72,19 +72,18 @@
                     android:text="Target Network"/>
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Home.Surface.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="0dp"
                     app:strokeColor="@android:color/holo_orange_light"
                     app:strokeWidth="2dp">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/eviltwin_target"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:spinnerMode="dropdown"
+                        android:layout_height="wrap_content"
                         android:textColor="@android:color/white"/>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -94,10 +93,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Channel: --"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textSize="14sp"/>
 
                 <CheckBox
+                    android:buttonTint="@color/home_selection_tint"
                     android:id="@+id/eviltwin_concurrency"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -111,11 +111,10 @@
 
         <!-- Card 2: Scan Button -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -126,11 +125,11 @@
                 android:gravity="center">
 
                 <Button
+                    style="@style/Home.Button.ScreenAction"
                     android:id="@+id/eviltwin_scan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="SCAN NETWORKS"
-                    android:textColor="@android:color/holo_orange_light"
                     android:background="?attr/selectableItemBackgroundBorderless"/>
 
             </LinearLayout>
@@ -138,11 +137,10 @@
 
         <!-- Card 3: AP Configuration -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -152,9 +150,10 @@
                 android:background="@android:color/transparent">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:paddingBottom="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -167,6 +166,7 @@
                     android:layout_marginBottom="12dp">
 
                     <RadioButton
+                        android:buttonTint="@color/home_selection_tint"
                         android:id="@+id/eviltwin_ap_virtual"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -175,6 +175,7 @@
                         android:checked="true"/>
 
                     <RadioButton
+                        android:buttonTint="@color/home_selection_tint"
                         android:id="@+id/eviltwin_ap_existing"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -185,22 +186,22 @@
 
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
                     android:text="AP Interface Name"/>
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Home.Surface.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="0dp"
                     app:strokeColor="@android:color/holo_orange_light"
                     app:strokeWidth="2dp">
 
                     <EditText
+                        style="@style/Home.Field.Native"
                         android:id="@+id/eviltwin_ap_name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -218,11 +219,10 @@
 
         <!-- Card 4: Internet Source -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -232,9 +232,10 @@
                 android:background="@android:color/transparent">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:paddingBottom="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -247,6 +248,7 @@
                     android:layout_marginBottom="12dp">
 
                     <RadioButton
+                        android:buttonTint="@color/home_selection_tint"
                         android:id="@+id/eviltwin_internet_auto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -255,6 +257,7 @@
                         android:checked="true"/>
 
                     <RadioButton
+                        android:buttonTint="@color/home_selection_tint"
                         android:id="@+id/eviltwin_internet_wifi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -267,11 +270,10 @@
 
         <!-- Card 5: Controls - Single Toggle Button -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:orientation="horizontal"
@@ -282,11 +284,11 @@
                 android:gravity="center">
 
                 <Button
+                    style="@style/Home.Button.ScreenAction"
                     android:id="@+id/eviltwin_start"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="START"
-                    android:textColor="@android:color/holo_orange_light"
                     android:background="?attr/selectableItemBackgroundBorderless"/>
 
             </LinearLayout>
@@ -294,11 +296,10 @@
 
         <!-- Card 6: Output Logs (WITH orange border) -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
             app:strokeColor="@android:color/holo_orange_light"
             app:strokeWidth="2dp">
 
@@ -316,16 +317,17 @@
                     android:paddingBottom="8dp">
 
                     <TextView
+                        android:textAppearance="@style/Home.Text.Heading"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="@android:color/holo_orange_light"
+                        android:textColor="?attr/nhAccent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="OUTPUT"/>
 
                     <TextView
                         android:textSize="14sp"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/nhText"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -333,21 +335,20 @@
                         android:text="Made by @dr.rootsu"/>
 
                     <Button
+                        style="@style/Home.Button.ScreenAction"
                         android:id="@+id/eviltwin_clear"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="CLEAR"
-                        android:textColor="@android:color/holo_orange_light"
                         android:background="?attr/selectableItemBackgroundBorderless"/>
 
                 </LinearLayout>
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Home.Surface.Card"
                     android:layout_width="match_parent"
                     android:layout_height="300dp"
                     android:padding="4dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="0dp"
                     app:strokeColor="@android:color/holo_orange_light"
                     app:strokeWidth="2dp">
 

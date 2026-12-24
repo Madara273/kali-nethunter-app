@@ -1,11 +1,11 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    app:cardElevation="4dp"
-    app:cardCornerRadius="12dp">
+    android:layout_margin="16dp">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -42,44 +42,47 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:background="?android:attr/listDivider" />
+                android:background="?attr/nhBorder" />
 
             <LinearLayout
+                android:baselineAligned="false"
                 android:id="@+id/linearLayout2"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="5dp"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="top">
 
                 <com.google.android.material.card.MaterialCardView
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent"
                     android:id="@+id/spinner_iface_card"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:strokeColor="@color/nh_box_stroke_iface"
-                    app:strokeWidth="2dp"
-                    app:boxStrokeWidthFocused="3dp"
-                    android:padding="4dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/device_interface"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:spinnerMode="dropdown"/>
+                        android:layout_height="wrap_content"/>
 
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:layout_marginTop="2dp"
+                    android:layout_gravity="top"
+                    style="@style/Home.Surface.Card"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_marginStart="8dp"
-                    app:strokeColor="@color/nh_box_stroke_iface"
+                    app:strokeColor="@color/home_field_stroke"
                     app:strokeWidth="2dp"
                     app:boxStrokeWidthFocused="3dp"
                     android:padding="4dp"
@@ -87,6 +90,7 @@
                     android:focusable="true">
 
                     <ImageButton
+                        android:tint="?attr/nhAccent"
                         android:id="@+id/refreshUSB"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -97,6 +101,7 @@
             </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:id="@+id/msf_elmconfig_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -104,9 +109,7 @@
                 android:layout_marginBottom="10dp"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
-                app:strokeColor="@color/ifc_box_stroke"
+                app:strokeColor="@color/home_field_stroke"
                 app:strokeWidth="2dp">
 
                 <LinearLayout
@@ -117,11 +120,12 @@
 
                     <!-- Title -->
                     <TextView
+                        android:textAppearance="@style/Home.Text.Heading"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="ELM Config"
-                        android:textColor="@color/white"
+                        android:textColor="?attr/nhText"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp"/>
@@ -138,12 +142,12 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Home.Dialog.Field"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             app:strokeWidth="2dp"
                             app:boxStrokeWidthFocused="3dp"
-                            app:boxStrokeColor="@color/ifc_box_stroke"
                             app:boxBackgroundColor="@color/transparent"
                             app:hintTextColor="@color/ifc_hint_text"
                             android:hint="@string/baudspeed">
@@ -160,13 +164,10 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
+                            style="@style/Home.Icon.FieldAction"
                             android:id="@+id/run_relay"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:src="@drawable/ic_action_play"
-                            android:contentDescription="Run"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:padding="8dp"/>
+                            android:contentDescription="Run"/>
 
                     </LinearLayout>
 
@@ -175,74 +176,74 @@
 
 
             <Button
+                style="@style/Home.Button.GroupAction"
                 android:id="@+id/msfconsole_start"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="5dp"
-                android:layout_weight="1"
                 android:text="start msfconsole"
                 tools:ignore="ButtonStyle,HardcodedText,VisualLintButtonSize" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp">
 
                 <com.google.android.material.card.MaterialCardView
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent"
                     android:id="@+id/spinner_modules_card"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    app:strokeColor="@color/nh_box_stroke_spinner"
-                    app:strokeWidth="2dp"
-                    app:boxStrokeWidthFocused="3dp"
-                    android:padding="4dp"
+                    android:layout_height="wrap_content"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/msf_modules_spinner"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:spinnerMode="dropdown"/>
+                        android:layout_height="wrap_content"/>
 
                 </com.google.android.material.card.MaterialCardView>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
+                style="@style/Home.ActionGroup.Row"
                 android:id="@+id/button_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
                 android:orientation="horizontal"
-                android:layout_marginTop="8dp"
-                android:gravity="center">
+                android:layout_marginTop="8dp">
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/info_module"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="Info"
                     tools:ignore="ButtonStyle,HardcodedText,VisualLintButtonSize" />
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/set_module"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="Set"
                     tools:ignore="ButtonStyle,HardcodedText,VisualLintButtonSize" />
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/run_module"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="Run"
                     tools:ignore="ButtonStyle,HardcodedText,VisualLintButtonSize" />

@@ -1,17 +1,22 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content">
 
     <LinearLayout
+        android:padding="12dp"
+        android:background="@drawable/bg_home_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
         android:orientation="vertical"
         android:focusableInTouchMode="true">
 
         <TextView
+            android:textAppearance="@style/Home.Text.Detail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/bt_spoof"
@@ -36,9 +41,10 @@
             android:paddingRight="4dp"
             android:paddingBottom="4dp"
             android:padding="4dp"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textAppearance="@style/Home.Text.Heading" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/spoof_interface"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,19 +54,19 @@
     </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/set_target"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Use selected target"
-            android:textColor="#ffffffff" />
+            android:text="Use selected target" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="4dp"
             android:text="Spoof settings"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textAppearance="@style/Home.Text.Heading" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -75,6 +81,7 @@
             android:text="Address" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/targetAddress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -95,6 +102,7 @@
                 android:padding="4dp"/>
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/targetClass"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -115,6 +123,7 @@
                 android:padding="4dp"/>
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/targetName"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -129,20 +138,20 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/apply_spoof"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Apply"
-            android:textColor="#ffffffff" />
+            android:text="Apply" />
 
         <com.google.android.material.button.MaterialButton
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/refreshSpoof"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Check"
-            android:textColor="#ffffffff" />
+            android:text="Check" />
     </LinearLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -160,7 +169,7 @@
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
                 android:text="Current Address:"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_1"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -173,7 +182,7 @@
                 android:layout_weight="1"
                 android:hint="-"
                 android:maxLength="50"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_1" />
 
@@ -204,7 +213,7 @@
                 android:layout_marginEnd="10dp"
                 android:text="Current Class:"
                 android:layout_weight="1"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_2"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -217,7 +226,7 @@
                 android:layout_weight="1"
                 android:hint="-"
                 android:maxLength="50"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_2" />
 
@@ -243,7 +252,7 @@
                 android:layout_gravity="center"
                 android:hint="-"
                 android:maxLength="50"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_4" />
 
@@ -261,7 +270,7 @@
                  android:layout_marginEnd="10dp"
                  android:text="Current Name:"
                  android:layout_weight="1"
-                 android:textAppearance="?android:attr/textAppearanceMedium"
+                 android:textAppearance="@style/Home.Text.Heading"
                  app:layout_constraintEnd_toStartOf="@+id/guideline_3"
                  app:layout_constraintTop_toTopOf="parent" />
 
@@ -274,7 +283,7 @@
                 android:layout_weight="1"
                 android:hint="-"
                 android:maxLength="50"
-                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textAppearance="@style/Home.Text.Heading"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_3" />
 

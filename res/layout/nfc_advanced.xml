@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
-        android:padding="16dp"
+        android:background="@drawable/bg_home_panel"
+        android:padding="12dp"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <TextView
+            android:textAppearance="@style/Home.Text.Heading"
             android:text="Advanced NFC Attacks"
             android:textStyle="bold"
-            android:textSize="18sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
@@ -25,6 +30,7 @@
             android:layout_height="wrap_content"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/advRefreshHardware"
             android:text="Refresh Hardware"
             android:layout_width="match_parent"
@@ -48,6 +54,7 @@
             android:layout_marginTop="18dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/readerDiagnostics"
             android:text="Reader Diagnostics"
             android:layout_width="match_parent"
@@ -55,6 +62,7 @@
             android:layout_marginTop="8dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/hfSearch"
             android:text="HF Search"
             android:layout_width="match_parent"
@@ -62,6 +70,7 @@
             android:layout_marginTop="8dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/mfClassicDump"
             android:text="MIFARE Classic Dump"
             android:layout_width="match_parent"
@@ -69,6 +78,7 @@
             android:layout_marginTop="8dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/mfKeyRecovery"
             android:text="MIFARE Key Recovery"
             android:layout_width="match_parent"
@@ -84,6 +94,7 @@
             android:layout_marginTop="18dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/uidSpoof"
             android:text="UID Spoofing"
             android:layout_width="match_parent"
@@ -91,6 +102,7 @@
             android:layout_marginTop="8dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/replayAttack"
             android:text="RF Replay Attack"
             android:layout_width="match_parent"
@@ -98,6 +110,7 @@
             android:layout_marginTop="8dp"/>
 
         <Button
+            style="@style/Home.Button.ScreenAction"
             android:id="@+id/relayAttack"
             android:text="Relay Planning"
             android:layout_width="match_parent"

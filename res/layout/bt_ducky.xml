@@ -1,17 +1,23 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingBottom="8dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingStart="12dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content">
     <LinearLayout
+        android:padding="12dp"
+        android:background="@drawable/bg_home_panel"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
         android:orientation="vertical"
         android:focusable="true"
         android:focusableInTouchMode="true">
 
         <TextView
+            android:textColorLink="?attr/nhAccent"
+            android:textAppearance="@style/Home.Text.Detail"
             android:id="@+id/reference_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -23,28 +29,30 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textAppearance="@style/Home.Text.Heading"
             android:text="Duckyscripts" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Place your own duckyscripts at /sdcard/nh_files/duckyscripts/"
-            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textAppearance="@style/Home.Text.Heading"
             android:textSize="12sp" />
 
-        <Spinner
+        <com.offsec.nethunter.widget.ExpandableChoiceView
+            style="@style/Home.Dialog.Choice"
             android:id="@+id/duckhunter_preset_spinner"
             android:layout_width="match_parent"
-            android:layout_height="38dp" />
+            android:layout_height="wrap_content" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textAppearance="@style/Home.Text.Heading"
             android:text="Preview" />
 
         <EditText
+            style="@style/Home.Field.Native"
             android:id="@+id/editSource"
             android:autofillHints="none"
             android:minLines="5"
@@ -57,28 +65,46 @@
             android:layout_marginLeft="1dip"
             android:layout_marginRight="1dip" />
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="fill_parent"
-            android:layout_height="fill_parent">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
 
-            <Button
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/load"
-                android:id="@+id/duckyLoad" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="336dp">
 
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/save"
-                android:id="@+id/duckySave" />
+                <Button
+                    android:id="@+id/duckyLoad"
+                    style="@style/Home.Button.FileAction"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/load" />
 
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Inject"
-                android:id="@+id/duckyInject" />
-        </LinearLayout>
+                <Button
+                    android:id="@+id/duckySave"
+                    style="@style/Home.Button.FileAction"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/save" />
+
+                <Button
+                    android:id="@+id/duckyInject"
+                    style="@style/Home.Button.FileAction"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Inject" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 </ScrollView>

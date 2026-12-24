@@ -598,7 +598,7 @@ public class KaliGpsServiceFragment extends Fragment implements KaliGPSUpdates.R
 
     // info
     private void showWardrivingDescription() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Wardriving info");
         builder.setMessage(getString(R.string.gps_description));
         builder.setPositiveButton("OK", null);
@@ -607,7 +607,7 @@ public class KaliGpsServiceFragment extends Fragment implements KaliGPSUpdates.R
 
     // First setup
     public void SetupDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Welcome to Wardriving!");
         builder.setMessage("You have missing packages to run kismet. Install them now?");
         builder.setPositiveButton("Install", (dialog, which) -> {
@@ -685,7 +685,7 @@ public class KaliGpsServiceFragment extends Fragment implements KaliGPSUpdates.R
                             gpsTextView.append("Kismet stopped.\n");
                             gpsTextView.append("Capture file saved to /sdcard/kismet_captures.\n");
                             if (iswatch) {
-                                final MaterialAlertDialogBuilder remove_session_files = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+                                final MaterialAlertDialogBuilder remove_session_files = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
                                 remove_session_files.setMessage("Erase all stored Kismet session files in chroot?");
                                 remove_session_files.setPositiveButton("Yes", (dialogInterface, i) -> {
                                     new ShellExecuter().RunAsChrootOutput("while pgrep -x \"kismet\" >/dev/null; do sleep 1; done; wipe -f -i -r /root/captures/Kismet-*");

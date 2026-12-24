@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Tech.Card" android:layout_width="match_parent" android:layout_height="match_parent"
     android:padding="0dp" android:orientation="vertical">
@@ -17,9 +18,9 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:padding="20dp" android:orientation="vertical">
             <FrameLayout android:layout_width="64dp" android:layout_height="64dp"
-                android:layout_gravity="center_horizontal" android:background="@drawable/bg_card_tech">
+                android:layout_gravity="center_horizontal" android:background="@drawable/bg_home_panel">
                 <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center"
-                    app:srcCompat="@drawable/ic_wifi_capture" app:tint="@color/system_accent"
+                    app:srcCompat="@drawable/ic_wifi_capture" app:tint="?attr/nhAccent"
                     android:contentDescription="@null" android:importantForAccessibility="no" />
             </FrameLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
@@ -28,12 +29,12 @@
                 android:layout_marginTop="4dp" android:gravity="center" android:textIsSelectable="true"
                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card_tech">
+                android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_home_panel">
                 <androidx.appcompat.widget.AppCompatTextView android:id="@+id/wifi_capture_state"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:gravity="center_vertical" android:drawablePadding="10dp"
                     android:textAppearance="@style/TextAppearance.Material3.TitleSmall" android:accessibilityLiveRegion="polite"
-                    app:drawableStartCompat="@drawable/ic_wifi_selected" app:drawableTint="@color/system_accent" />
+                    app:drawableStartCompat="@drawable/ic_wifi_selected" app:drawableTint="?attr/nhAccent" />
                 <TextView android:id="@+id/wifi_capture_state_help" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:textAppearance="@style/WifiCaption" />
                 <ProgressBar android:id="@+id/wifi_capture_action_busy" style="?android:attr/progressBarStyleHorizontal"
@@ -78,22 +79,22 @@
                     android:textColor="@color/light_red" app:iconTint="@color/light_red" />
             </LinearLayout>
             <com.google.android.material.button.MaterialButton android:id="@+id/wifi_capture_details_toggle"
-                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                style="@style/Home.Dialog.Cancel" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:layout_marginTop="8dp" android:text="@string/wifi_capture_validation_details"
-                android:textColor="@color/system_tab_text" app:icon="@drawable/ic_expand_more" app:iconTint="@color/system_tab_text" />
+                android:textColor="?attr/nhMuted" app:icon="@drawable/ic_expand_more" app:iconTint="?attr/nhMuted" />
             <TextView android:id="@+id/wifi_capture_verification" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:padding="12dp" android:textIsSelectable="true" android:visibility="gone"
                 android:textAppearance="@style/TextAppearance.Material3.BodySmall" android:fontFamily="monospace"
-                android:background="@drawable/bg_card_tech" />
+                android:background="@drawable/bg_home_panel" />
         </LinearLayout>
     </ScrollView>
     <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/wifi_capture_upload_help" android:textAppearance="@style/WifiCaption" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/wifi_capture_submit" style="@style/Tech.Button.Primary"
+        <com.google.android.material.button.MaterialButton android:id="@+id/wifi_capture_submit" style="@style/Home.Button.ScreenAction"
             android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
             android:layout_marginTop="8dp" android:text="@string/wifi_submit"
-            app:icon="@drawable/ic_wifi_upload" app:iconGravity="textStart" app:strokeColor="@color/system_accent" />
+            app:icon="@drawable/ic_wifi_upload" app:iconGravity="textStart" app:strokeColor="?attr/nhAccent" />
     </LinearLayout>
 </LinearLayout>

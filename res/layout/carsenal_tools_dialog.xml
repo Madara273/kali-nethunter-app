@@ -1,5 +1,6 @@
 <!-- res/layout/carsenal_tools_dialog.xml -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -21,10 +22,9 @@
 
             <!-- CAN-Utils Configuration Card -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
                 android:padding="12dp">
 
                 <LinearLayout
@@ -45,6 +45,7 @@
 
                     <!-- Sequence -->
                     <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Home.Dialog.Field"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
@@ -52,7 +53,6 @@
                         android:hint="@string/Sequence"
                         app:strokeWidth="2dp"
                         app:boxStrokeWidthFocused="3dp"
-                        app:boxStrokeColor="@color/ifc_box_stroke"
                         app:boxBackgroundColor="@color/transparent"
                         app:hintTextColor="@color/ifc_hint_text">
 
@@ -67,24 +67,23 @@
 
                     <!-- Input File Row -->
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="20dp"
+                        android:layout_marginStart="@dimen/home_action_group_gutter"
+                        android:layout_marginEnd="@dimen/home_action_group_gutter"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginTop="8dp"
-                        android:spacing="8dp">
+                        android:layout_marginTop="8dp">
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Home.Dialog.Field"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginEnd="10dp"
                             android:hint="@string/Input"
                             app:strokeWidth="2dp"
                             app:boxStrokeWidthFocused="3dp"
-                            app:boxStrokeColor="@color/ifc_box_stroke"
                             app:boxBackgroundColor="@color/transparent"
                             app:hintTextColor="@color/ifc_hint_text">
 
@@ -98,35 +97,31 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
+                            style="@style/Home.Icon.FieldAction"
                             android:id="@+id/inputfilebrowse"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:src="@drawable/baseline_folder_open_24"
-                            android:contentDescription="Browse Input"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:padding="8dp"/>
+                            android:contentDescription="Browse Input"/>
                     </LinearLayout>
 
                     <!-- Output File Row -->
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="20dp"
+                        android:layout_marginStart="@dimen/home_action_group_gutter"
+                        android:layout_marginEnd="@dimen/home_action_group_gutter"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginTop="8dp"
-                        android:spacing="8dp">
+                        android:layout_marginTop="8dp">
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Home.Dialog.Field"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginEnd="10dp"
                             android:hint="@string/Output"
                             app:strokeWidth="2dp"
                             app:boxStrokeWidthFocused="3dp"
-                            app:boxStrokeColor="@color/ifc_box_stroke"
                             app:boxBackgroundColor="@color/transparent"
                             app:hintTextColor="@color/ifc_hint_text">
 
@@ -140,13 +135,10 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
+                            style="@style/Home.Icon.FieldAction"
                             android:id="@+id/outputfilebrowse"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:src="@drawable/baseline_folder_open_24"
-                            android:contentDescription="Browse Output"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:padding="8dp"/>
+                            android:contentDescription="Browse Output"/>
 
 
                     </LinearLayout>
@@ -170,13 +162,14 @@
                             android:layout_marginTop="4dp">
 
                             <com.google.android.material.card.MaterialCardView
+                                style="@style/Home.Surface.Card"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                app:cardCornerRadius="4dp"
                                 android:padding="8dp">
 
                                 <androidx.appcompat.widget.SwitchCompat
+                                    app:thumbTint="@color/home_selection_tint"
                                     android:id="@+id/btn_toggle_interactive"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -203,13 +196,14 @@
                             android:layout_marginTop="4dp">
 
                             <com.google.android.material.card.MaterialCardView
+                                style="@style/Home.Surface.Card"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                app:cardCornerRadius="4dp"
                                 android:padding="8dp">
 
                                 <androidx.appcompat.widget.SwitchCompat
+                                    app:thumbTint="@color/home_selection_tint"
                                     android:id="@+id/btn_toggle_verbose"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -235,13 +229,14 @@
                             android:layout_marginTop="4dp">
 
                             <com.google.android.material.card.MaterialCardView
+                                style="@style/Home.Surface.Card"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                app:cardCornerRadius="4dp"
                                 android:padding="8dp">
 
                                 <androidx.appcompat.widget.SwitchCompat
+                                    app:thumbTint="@color/home_selection_tint"
                                     android:id="@+id/btn_toggle_loopback"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -264,12 +259,11 @@
 
             <!-- Cannelloni Configuration Card -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="8dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
                 android:padding="12dp">
 
                 <LinearLayout
@@ -290,6 +284,7 @@
 
                     <!-- RHOST -->
                     <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Home.Dialog.Field"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
@@ -297,7 +292,6 @@
                         android:hint="@string/RHOST"
                         app:strokeWidth="2dp"
                         app:boxStrokeWidthFocused="3dp"
-                        app:boxStrokeColor="@color/ifc_box_stroke"
                         app:boxBackgroundColor="@color/transparent"
                         app:hintTextColor="@color/ifc_hint_text">
 
@@ -325,13 +319,13 @@
                         android:spacing="8dp">
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Home.Dialog.Field"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:hint="@string/RPORT"
                             app:strokeWidth="2dp"
                             app:boxStrokeWidthFocused="3dp"
-                            app:boxStrokeColor="@color/ifc_box_stroke"
                             app:boxBackgroundColor="@color/transparent"
                             app:hintTextColor="@color/ifc_hint_text">
 
@@ -346,12 +340,12 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Home.Dialog.Field"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:hint="@string/LPORT"
-                            app:boxStrokeColor="@color/ifc_box_stroke"
                             app:strokeWidth="2dp"
                             app:boxStrokeWidthFocused="3dp"
                             app:boxBackgroundColor="@color/transparent"

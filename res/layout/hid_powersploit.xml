@@ -8,28 +8,30 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
         android:focusableInTouchMode="true">
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp">
+            android:layout_marginBottom="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="12dp">
 
                 <TextView
                     android:id="@+id/hid_powersploit_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/hid_powersploit_description"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textAppearance="@style/Home.Text.Detail"
                     android:gravity="center"
                     android:paddingBottom="16dp" />
 
@@ -37,7 +39,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ps_ip_address"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -57,7 +59,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ps_port"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -77,21 +79,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/payload"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:paddingBottom="8dp" />
 
-                <Spinner
+                <com.offsec.nethunter.widget.ExpandableChoiceView
+                    style="@style/Home.Dialog.Choice"
                     android:id="@+id/payload"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:entries="@array/payloads"
-                    android:prompt="@string/payload_select" />
+                    android:entries="@array/payloads" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ps_payload_url"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -108,14 +110,13 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
+                    style="@style/Home.Button.ScreenAction"
                     android:id="@+id/powersploitOptionsUpdate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="16dp"
-                    android:text="@string/update"
-                    android:textColor="@color/orange"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    android:text="@string/update" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

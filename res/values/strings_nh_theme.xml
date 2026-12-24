@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nh_theme_title" translatable="false">NHTheme</string>
+    <string name="nh_theme_default" translatable="false">NetHunter</string>
+    <string name="nh_theme_graphite">Graphite</string>
+    <string name="nh_theme_ocean">Ocean</string>
+    <string name="nh_theme_forest">Forest</string>
+    <string name="nh_theme_sand">Sand</string>
+</resources>

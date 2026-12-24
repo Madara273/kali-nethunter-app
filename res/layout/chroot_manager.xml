@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fragment_chrootmanager"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_tech_gradient">
+    android:background="?attr/nhSectionBackground">
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/f_chrootmanager_viewholder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/bg_card_tech"
+        android:background="@drawable/bg_home_panel"
         android:padding="12dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
@@ -35,8 +36,8 @@
                 android:singleLine="false"
                 android:text="@string/data_local_nhsystem"
                 android:textSize="12sp"
-                android:textColor="@color/md_theme_dark_onSurface"
-                style="@style/Tech.Text.Mono"
+                android:textColor="?attr/nhText"
+                style="@style/Home.Text.Mono"
                 android:layout_weight="1" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -45,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="4dp"
-            android:background="@drawable/bg_card_tech"
+            android:background="@drawable/bg_home_panel"
             android:padding="8dp"
             android:gravity="center">
 
@@ -66,8 +67,8 @@
                     android:layout_margin="8dp"
                     android:gravity="center"
                     android:text="@string/loading_dot_dot_dot"
-                    android:textColor="@color/md_theme_dark_onSurface"
-                    style="@style/Tech.Text.Mono" />
+                    android:textColor="?attr/nhText"
+                    style="@style/Home.Text.Mono" />
             </LinearLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
     </androidx.appcompat.widget.LinearLayoutCompat>
@@ -79,7 +80,7 @@
         android:layout_width="0dp"
         android:layout_height="4dp"
         android:indeterminate="true"
-        android:indeterminateTint="@color/system_accent"
+        android:indeterminateTint="?attr/nhAccent"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/f_chrootmanager_viewholder"
         app:layout_constraintStart_toStartOf="parent"
@@ -94,7 +95,7 @@
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="8dp"
         android:alpha="1.0"
-        android:background="@drawable/bg_card_tech"
+        android:background="@drawable/bg_home_panel"
         android:padding="12dp"
         android:fadeScrollbars="true"
         android:focusable="true"
@@ -103,8 +104,8 @@
         android:scrollbars="vertical"
         android:singleLine="false"
         android:textSize="12sp"
-        android:textColor="@color/md_theme_dark_onSurface"
-        style="@style/Tech.Text.Mono"
+        android:textColor="?attr/nhText"
+        style="@style/Home.Text.Mono"
         app:layout_constraintTop_toBottomOf="@id/f_chrootmanager_progress"
         app:layout_constraintBottom_toTopOf="@id/f_chrootmanager_btn_scrollView"
         app:layout_constraintStart_toStartOf="parent"
@@ -120,7 +121,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="12dp"
-        android:background="@drawable/bg_card_tech"
+        android:background="@drawable/bg_home_panel"
         android:padding="8dp"
         app:layout_constraintTop_toBottomOf="@+id/f_chrootmanager_viewlogger"
         app:layout_constraintStart_toStartOf="parent"
@@ -134,6 +135,7 @@
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_install_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -149,6 +151,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_addmetapkg_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -164,6 +167,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_backupchroot_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -179,6 +183,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_restorechroot_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -194,6 +199,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_mount_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -209,6 +215,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_unmount_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -224,6 +231,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/Home.Button.ScreenAction"
                 android:id="@+id/f_chrootmanager_removechroot_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

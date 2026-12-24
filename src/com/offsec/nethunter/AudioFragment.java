@@ -17,7 +17,6 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
@@ -33,6 +32,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 
 import com.offsec.nethunter.audio.AudioPlayState;
 import com.offsec.nethunter.audio.AudioPlaybackService;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -48,8 +48,8 @@ public class AudioFragment extends Fragment {
     private ActivityResultLauncher<String> audioPermissionLauncher;
     private ActivityResultLauncher<String> notificationPermissionLauncher;
     private Button playButton;
-    private Spinner bufferHeadroomSpinner;
-    private Spinner targetLatencySpinner;
+    private ExpandableChoiceView bufferHeadroomSpinner;
+    private ExpandableChoiceView targetLatencySpinner;
     private EditText serverInput;
     private EditText portInput;
     private CheckBox autoStartCheckBox;
@@ -313,7 +313,7 @@ public class AudioFragment extends Fragment {
         }
     }
 
-    private void setUpSpinner(Spinner spinner, List<Long> values, long value, int defaultIndex) {
+    private void setUpSpinner(ExpandableChoiceView spinner, List<Long> values, long value, int defaultIndex) {
         int pos = values.indexOf(value);
         spinner.setSelection(pos >= 0 ? pos : defaultIndex);
 

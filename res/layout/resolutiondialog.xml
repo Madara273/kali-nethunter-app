@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
+    android:theme="@style/ThemeOverlay.Home.Screen"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -19,6 +20,7 @@
             android:paddingTop="10dp">
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/width"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -27,6 +29,7 @@
                 android:inputType="number" />
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/height"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -35,6 +38,7 @@
                 android:inputType="number" />
 
             <EditText
+                style="@style/Home.Field.Native"
                 android:id="@+id/density"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"

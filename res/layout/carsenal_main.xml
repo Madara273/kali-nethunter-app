@@ -1,11 +1,11 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    app:cardElevation="4dp"
-    app:cardCornerRadius="12dp">
+    android:layout_margin="16dp">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -42,21 +42,22 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:background="?android:attr/listDivider" />
+                android:background="?attr/nhBorder" />
 
             <LinearLayout
+                android:baselineAligned="false"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="top">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:boxStrokeColor="@color/nh_box_stroke_iface"
                     app:boxStrokeWidth="2dp"
                     app:boxStrokeWidthFocused="3dp"
                     app:boxBackgroundColor="@color/transparent"
@@ -73,49 +74,48 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.card.MaterialCardView
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent"
                     android:id="@+id/spinner_card"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="10dp"
-                    app:strokeColor="@color/nh_box_stroke_iface"
-                    app:strokeWidth="2dp"
-                    app:boxStrokeWidthFocused="3dp">
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/cantype_spinner"
                         android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:spinnerMode="dropdown" />
+                        android:layout_height="wrap_content" />
                 </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
             <LinearLayout
+                style="@style/Home.ActionGroup.Row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
                 android:orientation="horizontal">
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/start_caniface"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:text="@string/Start"
                     android:textColor="@color/green"
                     android:layout_weight="1"
-                    android:minWidth="100dp"
                     tools:ignore="ButtonStyle" />
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/reset_iface"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:text="@string/Stop"
                     android:textColor="@color/red"
                     android:layout_weight="1"
-                    android:minWidth="100dp"
                     tools:ignore="ButtonStyle" />
             </LinearLayout>
 
@@ -126,86 +126,84 @@
                 android:orientation="vertical">
 
                 <GridLayout
+                    style="@style/Home.ActionGroup.Grid"
                     android:id="@+id/button_row_services"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:alignmentMode="alignMargins"
                     android:columnCount="3"
                     android:rowCount="2">
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_slcand"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="0"
                         android:layout_column="0"
-                        android:text="@string/slcand"
-                        android:textColor="@android:color/holo_orange_dark" />
+                        android:text="@string/slcand" />
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_hlcand"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="0"
                         android:layout_column="1"
-                        android:text="@string/hlcand"
-                        android:textColor="@android:color/holo_orange_dark"/>
+                        android:text="@string/hlcand"/>
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_socketcand"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="0"
                         android:layout_column="2"
-                        android:text="@string/socketcand"
-                        android:textColor="@android:color/holo_orange_dark"/>
+                        android:text="@string/socketcand"/>
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_slcanattach"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="1"
                         android:layout_column="0"
-                        android:text="@string/slcan_attach"
-                        android:textColor="@android:color/holo_orange_dark" />
+                        android:text="@string/slcan_attach" />
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_ldattach"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="1"
                         android:layout_column="1"
-                        android:text="@string/ldattach"
-                        android:textColor="@android:color/holo_orange_dark" />
+                        android:text="@string/ldattach" />
 
                     <Button
+                        style="@style/Home.Button.GridAction"
                         android:id="@+id/start_rfcommbinder"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_columnWeight="1"
                         android:layout_row="1"
                         android:layout_column="2"
-                        android:text="@string/RfcommBind"
-                        android:textColor="@android:color/holo_orange_dark" />
+                        android:text="@string/RfcommBind" />
 
                 </GridLayout>
 
                 <Button
+                    style="@style/Home.Button.GroupAction"
                     android:id="@+id/start_rfcommconnect"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_columnWeight="1"
-                    android:text="@string/RfcommConnect"
-                    android:textColor="@android:color/holo_orange_dark"/>
+                    android:text="@string/RfcommConnect"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -224,7 +222,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
                 android:layout_height="1dp"
-                android:background="?android:attr/listDivider" />
+                android:background="?attr/nhBorder" />
 
             <LinearLayout
                 android:baselineAligned="false"
@@ -236,10 +234,10 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:strokeWidth="2dp"
                     app:boxStrokeWidthFocused="3dp"
                     app:boxBackgroundColor="@color/transparent"
@@ -259,16 +257,14 @@
             </LinearLayout>
 
             <GridLayout
+                style="@style/Home.ActionGroup.Grid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:alignmentMode="alignMargins"
-                android:columnCount="3"
-                android:rowCount="2"
-                android:useDefaultMargins="true">
+                android:columnCount="2"
+                android:rowCount="1">
 
                 <Button
+                    style="@style/Home.Button.GridAction"
                     android:id="@+id/vin_show"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -278,6 +274,7 @@
                     android:text="@string/Show" />
 
                 <Button
+                    style="@style/Home.Button.GridAction"
                     android:id="@+id/vin_check"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -299,11 +296,11 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="@string/Output"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:strokeWidth="2dp"
                     app:boxStrokeWidthFocused="3dp"
                     app:boxBackgroundColor="@android:color/black"

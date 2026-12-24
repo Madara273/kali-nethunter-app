@@ -28,14 +28,14 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="@color/home_nh_text" />
+            android:textColor="?attr/nhText" />
 
         <TextView
             android:id="@+id/macchanger_info_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="3dp"
-            android:textColor="@color/home_nh_muted"
+            android:textColor="?attr/nhMuted"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton

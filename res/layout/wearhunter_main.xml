@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fullScrollView"
     android:layout_width="match_parent"
@@ -12,10 +13,9 @@
         android:padding="8dp">
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -25,12 +25,13 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/wearhunter_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/wearhunter"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
@@ -47,10 +48,10 @@
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/wearhunter_watch_ip_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text"
                     android:layout_marginBottom="8dp">
@@ -63,10 +64,10 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/wearhunter_watch_port_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text">
 
@@ -92,8 +93,7 @@
                         android:layout_row="0"
                         android:layout_column="0"
                         android:text="@string/btn_adb_setprop"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
 
@@ -111,8 +111,7 @@
                         android:layout_row="0"
                         android:layout_column="0"
                         android:text="@string/btn_adb_tcpip"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -123,8 +122,7 @@
                         android:layout_row="0"
                         android:layout_column="1"
                         android:text="@string/btn_adb_forward_adbhub"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
 
@@ -142,8 +140,7 @@
                         android:layout_row="0"
                         android:layout_column="0"
                         android:text="@string/btn_adb_connect"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -154,18 +151,16 @@
                         android:layout_row="0"
                         android:layout_column="1"
                         android:text="@string/btn_adb_disconnect"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -175,21 +170,22 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/adbshell_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/adb_shell"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/adb_shell_cmd_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text"
                     android:layout_marginTop="8dp">
@@ -216,8 +212,7 @@
                         android:layout_row="0"
                         android:layout_columnSpan="2"
                         android:text="@string/wearhunter_interactive_bootkali"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -228,8 +223,7 @@
                         android:layout_row="1"
                         android:layout_column="0"
                         android:text="@string/btn_run_adb"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -240,18 +234,16 @@
                         android:layout_row="1"
                         android:layout_column="1"
                         android:text="@string/btn_run_as_root_adb"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -261,21 +253,22 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/adbinput_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/adb_input"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/wearhunter_watch_text_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text"
                     android:layout_marginTop="8dp">
@@ -301,8 +294,7 @@
                         android:layout_row="0"
                         android:layout_column="0"
                         android:text="@string/btn_open_nhapp"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -313,8 +305,7 @@
                         android:layout_row="0"
                         android:layout_column="1"
                         android:text="@string/btn_open_nhterm"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -325,8 +316,7 @@
                         android:layout_row="1"
                         android:layout_column="0"
                         android:text="@string/btn_write_text"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
 
                     <com.google.android.material.button.MaterialButton
@@ -337,17 +327,15 @@
                         android:layout_row="1"
                         android:layout_column="1"
                         android:text="@string/btn_enter_keyevent"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView
+            style="@style/Home.Surface.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="12dp"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
@@ -357,21 +345,22 @@
                 android:padding="12dp">
 
                 <TextView
+                    android:textAppearance="@style/Home.Text.Heading"
                     android:id="@+id/adbinstall_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/adb_install"
-                    android:textColor="@android:color/holo_orange_light"
+                    android:textColor="?attr/nhAccent"
                     android:textStyle="bold"
                     android:textSize="20sp"
                     android:paddingBottom="8dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Home.Dialog.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/wearhunter_apk_path_hint"
-                    app:boxStrokeColor="@color/ifc_box_stroke"
                     app:boxBackgroundColor="@color/transparent"
                     app:hintTextColor="@color/ifc_hint_text"
                     android:layout_marginTop="8dp">
@@ -398,8 +387,7 @@
                         android:layout_row="0"
                         android:layout_columnSpan="2"
                         android:text="@string/wearhunter_install_apk"
-                        android:textColor="@android:color/holo_orange_light"
-                        style="@style/Widget.Material3.Button.Outlined"
+                        style="@style/Home.Button.OutlineAction"
                         android:layout_marginTop="8dp"/>
                 </GridLayout>
             </LinearLayout>

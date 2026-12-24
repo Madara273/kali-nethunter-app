@@ -1,238 +1,250 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:background="?attr/nhSectionBackground"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/cardview_shadow_start_color"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_home_panel"
         android:orientation="horizontal">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_margin="12dp"
             android:text="USB Exfiltration"
-            android:textColor="@android:color/background_light"
-            android:textSize="20sp" />
+            android:textAppearance="@style/Home.Text.Heading" />
     </LinearLayout>
 
     <!-- Content -->
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_home_panel"
             android:orientation="vertical"
-            android:layout_marginBottom="8dp">
+            android:padding="12dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Target OS:"
-                android:textStyle="bold"/>
-
-            <Spinner
-                android:id="@+id/sp_target_os"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:spinnerMode="dropdown"/>
-        </LinearLayout>
+                android:orientation="vertical"
+                android:layout_marginBottom="8dp">
 
-        <!-- Linux Script Selection -->
-        <LinearLayout
-            android:id="@+id/ll_linux_script_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="8dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Target OS:"
+                    android:textAppearance="@style/Home.Text.Heading" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Linux Loot Script:"
-                android:textStyle="bold"/>
+                <com.offsec.nethunter.widget.ExpandableChoiceView
+                    android:id="@+id/sp_target_os"
+                    style="@style/Home.Dialog.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_linux_script"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            <!-- Linux Script Selection -->
+            <LinearLayout
+                android:id="@+id/ll_linux_script_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Select script">
+                android:orientation="vertical"
+                android:layout_marginBottom="8dp">
 
-                <AutoCompleteTextView
-                    android:id="@+id/actv_linux_script"
-                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Linux Loot Script:"
+                    android:textAppearance="@style/Home.Text.Heading" />
+
+                <LinearLayout
+                    android:id="@+id/til_linux_script"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:importantForAutofill="no" />
-            </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
+                    android:orientation="vertical">
 
-        <!-- Windows Script Selection -->
-        <LinearLayout
-            android:id="@+id/ll_windows_script_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="8dp"
-            android:visibility="gone">
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        android:id="@+id/actv_linux_script"
+                        style="@style/Home.Dialog.Choice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Windows Loot Script:"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_windows_script"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            <!-- Windows Script Selection -->
+            <LinearLayout
+                android:id="@+id/ll_windows_script_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Select script">
+                android:orientation="vertical"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone">
 
-                <AutoCompleteTextView
-                    android:id="@+id/actv_windows_script"
-                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Windows Loot Script:"
+                    android:textAppearance="@style/Home.Text.Heading" />
+
+                <LinearLayout
+                    android:id="@+id/til_windows_script"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:importantForAutofill="no" />
-            </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
+                    android:orientation="vertical">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp">
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        android:id="@+id/actv_windows_script"
+                        style="@style/Home.Dialog.Choice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_exfil_start"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Start"
-                style="?android:attr/buttonStyleSmall"/>
-
-            <Button
-                android:id="@+id/btn_exfil_stop"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Stop"
-                style="?android:attr/buttonStyleSmall"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="8dp"
-            android:layout_marginTop="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Payload Trigger:"
-                android:textStyle="bold"/>
-
-            <Spinner
-                android:id="@+id/sp_launch_keys"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:spinnerMode="dropdown"/>
-        </LinearLayout>
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
-        <Switch
-            android:id="@+id/sw_stealth_mode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Stealth Mode (Hide Terminal)"
-            android:checked="true"
-            android:layout_marginBottom="8dp"/>
+                <Button
+                    android:id="@+id/btn_exfil_start"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Start"
+                    style="@style/Home.Button.ScreenAction" />
 
-        <Switch
-            android:id="@+id/sw_auto_inject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Auto-Inject Payload (on DHCP Lease)"
-            android:checked="true"
-            android:layout_marginBottom="8dp"/>
+                <Button
+                    android:id="@+id/btn_exfil_stop"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Stop"
+                    style="@style/Home.Button.ScreenAction" />
+            </LinearLayout>
 
-        <Button
-            android:id="@+id/btn_exfil_ducky"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Inject Ducky Payload (HID)"/>
-
-        <Button
-            android:id="@+id/btn_view_loot"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="View Collected Loot"
-            android:layout_marginTop="8dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Execution Logs:"
-                android:textSize="18sp"/>
-
-            <Button
-                android:id="@+id/btn_copy_logs"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Copy Logs"
-                android:layout_marginEnd="8dp"
-                style="?android:attr/buttonStyleSmall"/>
-
-            <Button
-                android:id="@+id/btn_clear_logs"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Clear Logs"
-                style="?android:attr/buttonStyleSmall"/>
-        </LinearLayout>
-
-        <ScrollView
-            android:id="@+id/sv_logs"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="#222222"
-            android:scrollbars="vertical"
-            android:fadeScrollbars="false"
-            android:scrollbarThumbVertical="@android:color/darker_gray"
-            android:fillViewport="true">
-
-            <TextView
-                android:id="@+id/tv_logs"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="Ready..."
-                android:textColor="#00FF00"
-                android:padding="8dp"/>
-        </ScrollView>
+                android:orientation="vertical"
+                android:layout_marginBottom="8dp"
+                android:layout_marginTop="8dp">
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Payload Trigger:"
+                    android:textAppearance="@style/Home.Text.Heading" />
+
+                <com.offsec.nethunter.widget.ExpandableChoiceView
+                    android:id="@+id/sp_launch_keys"
+                    style="@style/Home.Dialog.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/sw_stealth_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/nhText"
+                android:thumbTint="@color/home_selection_tint"
+                android:text="Stealth Mode (Hide Terminal)"
+                android:checked="true"
+                android:layout_marginBottom="8dp"/>
+
+            <Switch
+                android:id="@+id/sw_auto_inject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/nhText"
+                android:thumbTint="@color/home_selection_tint"
+                android:text="Auto-Inject Payload (on DHCP Lease)"
+                android:checked="true"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btn_exfil_ducky"
+                style="@style/Home.Button.ScreenAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Inject Ducky Payload (HID)"/>
+
+            <Button
+                android:id="@+id/btn_view_loot"
+                style="@style/Home.Button.ScreenAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Collected Loot"
+                android:layout_marginTop="8dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Execution Logs:"
+                    android:textAppearance="@style/Home.Text.Heading" />
+
+                <Button
+                    android:id="@+id/btn_copy_logs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Copy Logs"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Home.Button.ScreenAction" />
+
+                <Button
+                    android:id="@+id/btn_clear_logs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Clear Logs"
+                    style="@style/Home.Button.ScreenAction" />
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/sv_logs"
+                android:layout_width="match_parent"
+                android:layout_height="176dp"
+                android:nestedScrollingEnabled="true"
+                android:background="@drawable/bg_home_panel"
+                android:scrollbars="vertical"
+                android:fadeScrollbars="false"
+                android:scrollbarThumbVertical="?attr/nhScrollThumb"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/tv_logs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Ready..."
+                    android:textColor="?attr/nhText"
+                    android:padding="8dp"/>
+            </ScrollView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

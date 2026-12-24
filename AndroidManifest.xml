@@ -127,9 +127,9 @@
             android:parentActivityName=".AppNavHomeActivity" />
         <activity
             android:name=".EditSourceActivity"
-            android:label="Edit Source"
+            android:label="@string/source"
             android:theme="@style/Theme.Nethunter"
-            android:windowSoftInputMode="stateHidden">
+            android:windowSoftInputMode="adjustResize|stateHidden">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".EditSourceActivity" />

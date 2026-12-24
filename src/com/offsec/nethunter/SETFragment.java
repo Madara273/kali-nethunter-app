@@ -19,7 +19,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -37,6 +36,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.lang.reflect.Method;
@@ -116,7 +116,7 @@ public class SETFragment extends Fragment {
     }
 
     public void SetupDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Welcome to SET!");
         builder.setMessage("In order to make sure everything is working, an initial setup needs to be done.");
         builder.setPositiveButton("Check & Install", (dialog, which) -> {
@@ -189,7 +189,7 @@ public class SETFragment extends Fragment {
 
             // Templates spinner
             String[] templates = new String[]{"Messenger", "Facebook", "Twitter"};
-            Spinner template_spinner = rootView.findViewById(R.id.set_template);
+            ExpandableChoiceView template_spinner = rootView.findViewById(R.id.set_template);
             template_spinner.setAdapter(new ArrayAdapter<>(requireContext(),
                     android.R.layout.simple_list_item_1, templates));
 

@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,8 +24,8 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
@@ -37,31 +36,48 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RawRes;
+import androidx.annotation.StringRes;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.offsec.nethunter.bridge.Bridge;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
-import java.util.Objects;
 
 public class SettingsFragment extends Fragment {
     private static final String TAG = "SettingsFragment";
-    private Context context;
     private Activity activity;
     private static final String ARG_SECTION_NUMBER = "section_number";
-    private String selected_animation;
-    private String selected_prompt;
     private static final String PREF_FILE = "com.offsec.nethunter";
     private SharedPreferences sharedpreferences;
+
+    private enum BootAnimation {
+        CLASSIC(R.string.settings_animation_classic, R.raw.boot_classic, "src"),
+        BURNING(R.string.settings_animation_burning, R.raw.boot_mk, "src_mk"),
+        KALI(R.string.settings_animation_kali, R.raw.boot_kali, "src_kali"),
+        CTOS(R.string.settings_animation_ctos, R.raw.boot_ctos, "src_ctos"),
+        GLITCH(R.string.settings_animation_glitch, R.raw.boot_glitch, "src_glitch");
+
+        @StringRes final int nameRes;
+        @RawRes final int previewRes;
+        final String sourceDirectory;
+
+        BootAnimation(@StringRes int nameRes, @RawRes int previewRes, String sourceDirectory) {
+            this.nameRes = nameRes;
+            this.previewRes = previewRes;
+            this.sourceDirectory = sourceDirectory;
+        }
+    }
 
     public SettingsFragment() {
         // Required empty public constructor
@@ -124,7 +140,6 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        context = getContext();
         activity = getActivity();
         if (activity != null) {
             sharedpreferences = activity.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE);
@@ -137,21 +152,14 @@ public class SettingsFragment extends Fragment {
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                menuInflater.inflate(R.menu.bt, menu);
+                menuInflater.inflate(R.menu.settings, menu);
             }
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem item) {
-                int id = item.getItemId();
-                if (id == R.id.setup) {
-                    RunSetup();
-                    return true;
-                } else if (id == R.id.update) {
-                    RunUpdate();
-                    return true;
-                } else {
-                    return false;
-                }
+                if (item.getItemId() != R.id.settings_animation_tools) return false;
+                showAnimationTools();
+                return true;
             }
         }, getViewLifecycleOwner());
     }
@@ -172,187 +180,61 @@ public class SettingsFragment extends Fragment {
             }
         }
 
-        // First run
-        if (sharedpreferences != null && !sharedpreferences.getBoolean("animation_setup_done", false)) {
-            SetupDialog();
+        BootAnimation[] animations = BootAnimation.values();
+        String[] animationNames = new String[animations.length];
+        for (int i = 0; i < animations.length; i++) {
+            animationNames[i] = getString(animations[i].nameRes);
         }
 
-        // Bootanimation spinner
-        String[] animations = new String[]{"Classic", "Burning", "New Kali", "ctOS", "Glitch"};
-        Spinner animation_spinner = rootView.findViewById(R.id.animation_spinner);
-        animation_spinner.setAdapter(new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_list_item_1, animations));
+        ExpandableChoiceView animationSelector = rootView.findViewById(R.id.animation_spinner);
+        animationSelector.setAdapter(new ArrayAdapter<>(requireContext(),
+                R.layout.home_choice_selected_item, animationNames));
 
-        // Select Animation
-        final String[] animation_dir = {""};
-        animation_spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        VideoView preview = rootView.findViewById(R.id.videoView);
+        View previewFrame = rootView.findViewById(R.id.pre_view);
+        CompoundButton previewToggle = rootView.findViewById(R.id.preview_checkbox);
+        preview.setOnPreparedListener(player -> player.setLooping(true));
+        previewToggle.setOnCheckedChangeListener((button, checked) -> {
+            if (checked) {
+                previewFrame.setVisibility(View.VISIBLE);
+                int position = Math.max(0, animationSelector.getSelectedItemPosition());
+                playPreview(preview, animations[position]);
+            } else {
+                preview.stopPlayback();
+                previewFrame.setVisibility(View.GONE);
+            }
+        });
+        animationSelector.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int pos, long id) {
-                final VideoView videoview = rootView.findViewById(R.id.videoView);
-                selected_animation = parentView.getItemAtPosition(pos).toString();
-                switch (selected_animation) {
-                    case "Classic": {
-                        String path = null;
-                        if (context != null) {
-                            path = "android.resource://" + context.getPackageName() + "/" + R.raw.boot_classic;
-                        }
-                        videoview.setVideoURI(Uri.parse(path));
-                        animation_dir[0] = "src";
-                        bootanimation_start();
-                        break;
-                    }
-                    case "Burning": {
-                        String path = null;
-                        if (context != null) {
-                            path = "android.resource://" + context.getPackageName() + "/" + R.raw.boot_mk;
-                        }
-                        videoview.setVideoURI(Uri.parse(path));
-                        animation_dir[0] = "src_mk";
-                        bootanimation_start();
-                        break;
-                    }
-                    case "New Kali": {
-                        String path = null;
-                        if (context != null) {
-                            path = "android.resource://" + context.getPackageName() + "/" + R.raw.boot_kali;
-                        }
-                        videoview.setVideoURI(Uri.parse(path));
-                        animation_dir[0] = "src_kali";
-                        bootanimation_start();
-                        break;
-                    }
-                    case "ctOS": {
-                        String path = null;
-                        if (context != null) {
-                            path = "android.resource://" + context.getPackageName() + "/" + R.raw.boot_ctos;
-                        }
-                        videoview.setVideoURI(Uri.parse(path));
-                        animation_dir[0] = "src_ctos";
-                        bootanimation_start();
-                        break;
-                    }
-                    case "Glitch": {
-                        String path = null;
-                        if (context != null) {
-                            path = "android.resource://" + context.getPackageName() + "/" + R.raw.boot_glitch;
-                        }
-                        videoview.setVideoURI(Uri.parse(path));
-                        animation_dir[0] = "src_glitch";
-                        bootanimation_start();
-                        break;
-                    }
+            public void onItemSelected(AdapterView<?> parent, View item, int position, long id) {
+                if (previewToggle.isChecked()) {
+                    playPreview(preview, animations[position]);
                 }
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
+            public void onNothingSelected(AdapterView<?> parent) {
+                // The list always contains the built-in animations.
             }
         });
 
-        // Convert Checkbox
-        CheckBox ConvertCheckbox = rootView.findViewById(R.id.convert);
+        CompoundButton convertToggle = rootView.findViewById(R.id.convert);
+        View sourceResolution = rootView.findViewById(R.id.settings_source_resolution);
+        convertToggle.setOnCheckedChangeListener((button, checked) ->
+                sourceResolution.setVisibility(checked ? View.VISIBLE : View.GONE));
 
-        // Image and Final size
-        EditText ImageWidth = rootView.findViewById(R.id.image_width);
-        EditText ImageHeight = rootView.findViewById(R.id.image_height);
-        EditText FinalWidth = rootView.findViewById(R.id.final_width);
-        EditText FinalHeight = rootView.findViewById(R.id.final_height);
-        final Button ImageResMinus = rootView.findViewById(R.id.imageresminus);
-        final Button ImageResPlus = rootView.findViewById(R.id.imageresplus);
-        final Button FinalResMinus = rootView.findViewById(R.id.finalresminus);
-        final Button FinalResPlus = rootView.findViewById(R.id.finalresplus);
-        ImageWidth.setEnabled(false);
-        ImageHeight.setEnabled(false);
-        ImageResMinus.setEnabled(false);
-        ImageResPlus.setEnabled(false);
-        ConvertCheckbox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                ImageWidth.setEnabled(true);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageWidth.setTextColor(getResources().getColor(R.color.white, null));
-                }
-                ImageHeight.setEnabled(true);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageHeight.setTextColor(getResources().getColor(R.color.white, null));
-                }
-                ImageResMinus.setEnabled(true);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageResMinus.setTextColor(getResources().getColor(R.color.white, null));
-                }
-                ImageResPlus.setEnabled(true);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageResPlus.setTextColor(getResources().getColor(R.color.white, null));
-                }
-            } else {
-                ImageWidth.setEnabled(false);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageWidth.setTextColor(getResources().getColor(R.color.translucent_white, null));
-                } else {
-                    ImageWidth.setTextColor(Color.parseColor("#40FFFFFF"));
-                }
-                ImageHeight.setEnabled(false);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageHeight.setTextColor(getResources().getColor(R.color.translucent_white, null));
-                } else {
-                    ImageHeight.setTextColor(Color.parseColor("#40FFFFFF"));
-                }
-                ImageResMinus.setEnabled(false);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageResMinus.setTextColor(getResources().getColor(R.color.translucent_white, null));
-                } else {
-                    ImageResMinus.setTextColor(Color.parseColor("#40FFFFFF"));
-                }
-                ImageResPlus.setEnabled(false);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ImageResPlus.setTextColor(getResources().getColor(R.color.translucent_white, null));
-                } else {
-                    ImageResPlus.setTextColor(Color.parseColor("#40FFFFFF"));
-                }
-            }
-        });
-        ImageResMinus.setOnClickListener(v -> {
-            String imagewidth = ImageWidth.getText().toString();
-            int finalValueIW=Integer.parseInt(imagewidth)-108;
-            ImageWidth.setText(String.valueOf(finalValueIW));
-            String imageheight = ImageHeight.getText().toString();
-            int finalValueIH=Integer.parseInt(imageheight)-192;
-            ImageHeight.setText(String.valueOf(finalValueIH));
-        });
-        ImageResPlus.setOnClickListener(v -> {
-            String imagewidth = ImageWidth.getText().toString();
-            int finalValueIW=Integer.parseInt(imagewidth)+108;
-            ImageWidth.setText(String.valueOf(finalValueIW));
-            String imageheight = ImageHeight.getText().toString();
-            int finalValueIH=Integer.parseInt(imageheight)+192;
-            ImageHeight.setText(String.valueOf(finalValueIH));
-        });
-        FinalResMinus.setOnClickListener(v -> {
-            String finalwidth = FinalWidth.getText().toString();
-            int finalValueFW=Integer.parseInt(finalwidth)-108;
-            FinalWidth.setText(String.valueOf(finalValueFW));
-            String finalheight = FinalHeight.getText().toString();
-            int finalValueFH=Integer.parseInt(finalheight)-192;
-            FinalHeight.setText(String.valueOf(finalValueFH));
-        });
-        FinalResPlus.setOnClickListener(v -> {
-            String finalwidth = FinalWidth.getText().toString();
-            int finalValueFW=Integer.parseInt(finalwidth)+108;
-            FinalWidth.setText(String.valueOf(finalValueFW));
-            String finalheight = FinalHeight.getText().toString();
-            int finalValueFH=Integer.parseInt(finalheight)+192;
-            FinalHeight.setText(String.valueOf(finalValueFH));
-        });
-
-        // Preview Checkbox
-        View PreView = rootView.findViewById(R.id.pre_view);
-        CheckBox PreviewCheckbox = rootView.findViewById(R.id.preview_checkbox);
-        PreviewCheckbox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                PreView.setVisibility(View.VISIBLE);
-            } else {
-                PreView.setVisibility(View.GONE);
-            }
-        });
+        EditText imageWidth = rootView.findViewById(R.id.image_width);
+        EditText imageHeight = rootView.findViewById(R.id.image_height);
+        EditText finalWidth = rootView.findViewById(R.id.final_width);
+        EditText finalHeight = rootView.findViewById(R.id.final_height);
+        rootView.findViewById(R.id.imageresminus).setOnClickListener(
+                v -> stepResolution(imageWidth, imageHeight, -1));
+        rootView.findViewById(R.id.imageresplus).setOnClickListener(
+                v -> stepResolution(imageWidth, imageHeight, 1));
+        rootView.findViewById(R.id.finalresminus).setOnClickListener(
+                v -> stepResolution(finalWidth, finalHeight, -1));
+        rootView.findViewById(R.id.finalresplus).setOnClickListener(
+                v -> stepResolution(finalWidth, finalHeight, 1));
 
         // Screen size
         int screen_height, screen_width;
@@ -367,9 +249,8 @@ public class SettingsFragment extends Fragment {
             screen_height = displaymetrics.heightPixels;
             screen_width = displaymetrics.widthPixels;
         }
-        final String size = screen_width + "x" + screen_height;
         final TextView ScreenSize = rootView.findViewById(R.id.screen_size);
-        ScreenSize.setText(size);
+        ScreenSize.setText(getString(R.string.settings_resolution_value, screen_width, screen_height));
 
         // Bootanimation path
         EditText BootanimationPath = rootView.findViewById(R.id.bootanimation_path);
@@ -391,29 +272,41 @@ public class SettingsFragment extends Fragment {
 
         // Make bootanimation
         Button MakeBootAnimationButton = rootView.findViewById(R.id.make_bootanimation);
-        EditText FPS = rootView.findViewById(R.id.fps);
+        EditText fps = rootView.findViewById(R.id.fps);
         addClickListener(MakeBootAnimationButton, v -> {
+            if (!sharedpreferences.getBoolean("animation_setup_done", false)) {
+                showAnimationSetup();
+                return;
+            }
+            int width = positiveNumber(finalWidth);
+            if (width == 0) return;
+            int height = positiveNumber(finalHeight);
+            if (height == 0) return;
+            int frameRate = positiveNumber(fps);
+            if (frameRate == 0) return;
+
+            BootAnimation animation = animations[Math.max(0, animationSelector.getSelectedItemPosition())];
+            String sourceDirectory = animation.sourceDirectory;
             String resizeCMD;
             String imagesCMD;
             String foldersCMD;
-            if (ConvertCheckbox.isChecked()) {
-                if (selected_animation != null && selected_animation.equals("Burning")) {
-                    foldersCMD = "";
-                } else {
-                    foldersCMD = " new/part1 new/part2";
-                }
-                resizeCMD = " -resize " + ImageWidth.getText().toString() + "x" + ImageHeight.getText().toString() + " ";
+            if (convertToggle.isChecked()) {
+                int sourceWidth = positiveNumber(imageWidth);
+                if (sourceWidth == 0) return;
+                int sourceHeight = positiveNumber(imageHeight);
+                if (sourceHeight == 0) return;
+                foldersCMD = animation == BootAnimation.BURNING ? "" : " new/part1 new/part2";
+                resizeCMD = " -resize " + sourceWidth + "x" + sourceHeight + " ";
                 imagesCMD = " mkdir -p new/part0" + foldersCMD + " && echo 'Converting images...'" +
-                        "&& for i in {0000..0100}; do convert" + resizeCMD + animation_dir[0] + "/part0/$i.jpg new/part0/$i.jpg >/dev/null 2>&1; done; echo '[+] part0 done' " +
-                        "&& if [ -d new/part1 ]; then for i in {0000..0200}; do convert" + resizeCMD + animation_dir[0] + "/part1/$i.jpg new/part1/$i.jpg >/dev/null 2>&1; done; fi; echo '[+] part1 done' " +
-                        "&& if [ -d new/part2 ]; then for i in {0000..0200}; do convert" + resizeCMD + animation_dir[0] + "/part2/$i.jpg new/part2/$i.jpg >/dev/null 2>&1; done; fi; echo '[+] part2 done' ";
+                        "&& for i in {0000..0100}; do convert" + resizeCMD + sourceDirectory + "/part0/$i.jpg new/part0/$i.jpg >/dev/null 2>&1; done; echo '[+] part0 done' " +
+                        "&& if [ -d new/part1 ]; then for i in {0000..0200}; do convert" + resizeCMD + sourceDirectory + "/part1/$i.jpg new/part1/$i.jpg >/dev/null 2>&1; done; fi; echo '[+] part1 done' " +
+                        "&& if [ -d new/part2 ]; then for i in {0000..0200}; do convert" + resizeCMD + sourceDirectory + "/part2/$i.jpg new/part2/$i.jpg >/dev/null 2>&1; done; fi; echo '[+] part2 done' ";
             } else {
-                imagesCMD = " mkdir new && cp -r " + animation_dir[0] + "/part* new/";
+                imagesCMD = " mkdir new && cp -r " + sourceDirectory + "/part* new/";
             }
-            String finalRES = FinalWidth.getText().toString() + "x" + FinalHeight.getText().toString();
-            String finalFPS = FPS.getText().toString();
-            run_cmd("echo -ne \"\\033]0;Building animation\\007\" && clear;cd /root/nethunter-bootanimation &&" + imagesCMD + " && cp " + animation_dir[0] +
-                    "/desc.txt new/ && sed -i '1s/.*/" + finalRES + " " + finalFPS +"/' new/desc.txt && sed -i 's/x/ /g' new/desc.txt && cd new && zip -0 -FSr -q /sdcard/bootanimation.zip * && cd .. && rm -r new && echo 'Done. Head back to NetHunter to install the bootanimation!' && exit");
+            String finalResolution = width + "x" + height;
+            run_cmd("echo -ne \"\\033]0;Building animation\\007\" && clear;cd /root/nethunter-bootanimation &&" + imagesCMD + " && cp " + sourceDirectory +
+                    "/desc.txt new/ && sed -i '1s/.*/" + finalResolution + " " + frameRate + "/' new/desc.txt && sed -i 's/x/ /g' new/desc.txt && cd new && zip -0 -FSr -q /sdcard/bootanimation.zip * && cd .. && rm -r new && echo 'Done. Head back to NetHunter to install the bootanimation!' && exit");
         });
 
         // Install bootanimation
@@ -426,52 +319,28 @@ public class SettingsFragment extends Fragment {
                 String mount_path = exe.RunAsRootOutput("mount | grep \"media/bootanimation\" | awk {'print $3'}");
                 if (!bootanimation_mount.isEmpty()) {
                         run_cmd_android("echo -ne \"\\033]0;Installing animation\\007\" && clear;grep ' / ' /proc/mounts | grep -qv 'rootfs' || grep -q ' /system_root ' /proc/mounts && SYSTEM=/ || SYSTEM=/system " +
-                            "&& mount -o rw,remount " + mount_path + " && cp " + NhPaths.SD_PATH + "/bootanimation.zip " + BootanimationPath.getText().toString() + " " +
+                            "&& mount -o rw,remount " + mount_path + " && cp " + NhPaths.SD_PATH + "/bootanimation.zip " + ShellExecuter.shellEscape(BootanimationPath.getText().toString()) + " " +
                             "&& echo 'Done. Please reboot to check the result!' && exit");
                 } else {
                     if (bootanimation_path.contains("product")) mount_path = "/product";
                     else mount_path = "$SYSTEM";
                     run_cmd_android("echo -ne \"\\033]0;Installing animation\\007\" && clear;grep ' / ' /proc/mounts | grep -qv 'rootfs' || grep -q ' /system_root ' /proc/mounts && SYSTEM=/ || SYSTEM=/system " +
-                            "&& mount -o rw,remount " + mount_path + " && cp " + NhPaths.SD_PATH + "/bootanimation.zip " + BootanimationPath.getText().toString() + " " +
+                            "&& mount -o rw,remount " + mount_path + " && cp " + NhPaths.SD_PATH + "/bootanimation.zip " + ShellExecuter.shellEscape(BootanimationPath.getText().toString()) + " " +
                             "&& echo 'Done. Please reboot to check the result!' && exit");
                 }
             }
         });
 
-        // Chroot autostart
-        Button ChrootButton = rootView.findViewById(R.id.chroot_toogle);
-        Boolean chroot_auto = sharedpreferences.getBoolean("chroot_autostart_enabled", true);
-        if (chroot_auto) ChrootButton.setText("Disable");
-        else ChrootButton.setText("Enable");
+        CompoundButton chrootAutostart = rootView.findViewById(R.id.chroot_toogle);
+        chrootAutostart.setChecked(sharedpreferences.getBoolean("chroot_autostart_enabled", true));
+        chrootAutostart.setOnCheckedChangeListener((button, checked) ->
+                sharedpreferences.edit().putBoolean("chroot_autostart_enabled", checked).apply());
 
-        addClickListener(ChrootButton, v -> {
-            if (chroot_auto) {
-                sharedpreferences.edit().putBoolean("chroot_autostart_enabled", false).apply();
-                ChrootButton.setText("Enable");
-                Toast.makeText(requireActivity().getApplicationContext(), "Chroot autostart disabled" , Toast.LENGTH_SHORT).show();
-            }
-            else {
-                sharedpreferences.edit().putBoolean("chroot_autostart_enabled", true).apply();
-                ChrootButton.setText("Disable");
-                Toast.makeText(requireActivity().getApplicationContext(), "Chroot autostart enabled" , Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // In app terminal
-        Button TermButton = rootView.findViewById(R.id.inapp_term_toogle);
-        Boolean inappterm = sharedpreferences.getBoolean("inapp_terminal_enabled", false);
-        if (inappterm) TermButton.setText("Disable");
-        addClickListener(TermButton, v -> {
-            if (inappterm) {
-                sharedpreferences.edit().putBoolean("inapp_terminal_enabled", false).apply();
-                TermButton.setText("Enable");
-                Toast.makeText(requireActivity().getApplicationContext(), "Done! Restart the app to take effect" , Toast.LENGTH_SHORT).show();
-            }
-            else {
-                sharedpreferences.edit().putBoolean("inapp_terminal_enabled", true).apply();
-                TermButton.setText("Disable");
-                Toast.makeText(requireActivity().getApplicationContext(), "Done! Restart the app to take effect" , Toast.LENGTH_SHORT).show();
-            }
+        CompoundButton inAppTerminal = rootView.findViewById(R.id.inapp_term_toogle);
+        inAppTerminal.setChecked(sharedpreferences.getBoolean("inapp_terminal_enabled", false));
+        inAppTerminal.setOnCheckedChangeListener((button, checked) -> {
+            sharedpreferences.edit().putBoolean("inapp_terminal_enabled", checked).apply();
+            Toast.makeText(requireContext(), R.string.settings_terminal_restart, Toast.LENGTH_SHORT).show();
         });
 
         // Backup
@@ -501,8 +370,17 @@ public class SettingsFragment extends Fragment {
             if (RestoreFile.length() == 0) {
                 Toast.makeText(requireActivity().getApplicationContext(), "Select a backup file to restore!", Toast.LENGTH_SHORT).show();
             } else {
-                exe.RunAsRoot(new String[]{"rm -r " + NhPaths.SD_PATH + "/nh_files/* && tar -xvf " + RestoreFilePath + " -C " + NhPaths.SD_PATH + "/nh_files/"});
-                Toast.makeText(requireActivity().getApplicationContext(), "nh_files has been successfully restored", Toast.LENGTH_SHORT).show();
+                confirmAction(R.string.settings_restore_confirm_title, R.string.settings_restore_confirm_message,
+                        R.string.settings_restore, () -> {
+                            String archive = ShellExecuter.shellEscape(RestoreFile.getAbsolutePath());
+                            String directory = ShellExecuter.shellEscape(NhPaths.SD_PATH + "/nh_files");
+                            int result = exe.RunAsRootReturnValue("tar -tf " + archive + " >/dev/null"
+                                    + " && rm -r " + directory + "/*"
+                                    + " && tar -xf " + archive + " -C " + directory);
+                            Toast.makeText(requireContext(), result == 0
+                                    ? R.string.settings_restore_done : R.string.settings_restore_failed,
+                                    Toast.LENGTH_SHORT).show();
+                        });
             }
         });
 
@@ -510,12 +388,14 @@ public class SettingsFragment extends Fragment {
         final Button UninstallButton = rootView.findViewById(R.id.uninstall_nh);
         File NhSystemApp = new File("/system/app/NetHunter/NetHunter.apk");
         addClickListener(UninstallButton, v -> {
-        if (NhSystemApp.length() == 0) {
-            Toast.makeText(requireActivity().getApplicationContext(), "NetHunter was not flashed as system app! Please remove it from Android settings.", Toast.LENGTH_LONG).show();
-        } else {
-            run_cmd_android("echo -ne \"\\033]0;Uninstalling NetHunter\\007\" && clear;grep ' / ' /proc/mounts | grep -qv 'rootfs' || grep -q ' /system_root ' /proc/mounts && SYSTEM=/ || SYSTEM=/system " +
-                        "&& mount -o rw,remount $SYSTEM && rm " + NhSystemApp + " && pm clear com.offsec.nethunter && echo 'Done! Reboot your device to complete the process.'");
-                }
+            if (NhSystemApp.length() == 0) {
+                Toast.makeText(requireActivity().getApplicationContext(), "NetHunter was not flashed as system app! Please remove it from Android settings.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            confirmAction(R.string.settings_uninstall_confirm_title, R.string.settings_uninstall_confirm_message,
+                    R.string.settings_uninstall, () -> run_cmd_android(
+                            "echo -ne \"\\033]0;Uninstalling NetHunter\\007\" && clear;grep ' / ' /proc/mounts | grep -qv 'rootfs' || grep -q ' /system_root ' /proc/mounts && SYSTEM=/ || SYSTEM=/system " +
+                            "&& mount -o rw,remount $SYSTEM && rm " + NhSystemApp + " && pm clear com.offsec.nethunter && echo 'Done! Reboot your device to complete the process.'"));
         });
 
         // SELinux
@@ -532,7 +412,6 @@ public class SettingsFragment extends Fragment {
         else if (selinux_status.equals("Disabled")) {
             SELinuxButton.setText(R.string.settings_selinux_disabled);
             SELinuxButton.setEnabled(false);
-            SELinuxButton.setTextColor(Color.parseColor("#40FFFFFF"));
         }
         else SELinuxButton.setText(R.string.settings_set_to_permissive);
 
@@ -553,71 +432,139 @@ public class SettingsFragment extends Fragment {
             }
         });
 
-        // Terminal style
-        TextView TerminalStyle = rootView.findViewById(R.id.prompt_type);
-        String current_prompt = exe.RunAsRootOutput(NhPaths.APP_SCRIPTS_PATH + "/bootkali custom_cmd grep -m1 'PROMPT_ALTERNATIVE=' /root/.zshrc | cut -d = -f 2 | tail -1");
-        TerminalStyle.setText(current_prompt);
+        TextView terminalStyle = rootView.findViewById(R.id.prompt_type);
+        String currentPrompt = exe.RunAsRootOutput(NhPaths.APP_SCRIPTS_PATH
+                + "/bootkali custom_cmd grep -m1 'PROMPT_ALTERNATIVE=' /root/.zshrc | cut -d = -f 2 | tail -1").trim();
+        terminalStyle.setText(currentPrompt.isEmpty() ? getString(R.string.settings_status_unavailable) : currentPrompt);
 
-        // Prompt spinner
-        Spinner PromptSpinner = rootView.findViewById(R.id.prompt_spinner);
-        String[] Prompts = new String[]{"oneline", "twoline", "backtrack"};
-        PromptSpinner.setAdapter(new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_list_item_1, Prompts));
-
-        // Select prompt
-        PromptSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int pos, long id) {
-                selected_prompt = parentView.getItemAtPosition(pos).toString();
+        ExpandableChoiceView promptSelector = rootView.findViewById(R.id.prompt_spinner);
+        for (int i = 0; i < promptSelector.getCount(); i++) {
+            if (currentPrompt.equals(promptSelector.getItemAtPosition(i))) {
+                promptSelector.setSelection(i);
+                break;
             }
-            @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
-                selected_prompt = "oneline"; // Default selection
-            }
-        });
+        }
 
-        // Apply prompt
-        final Button ApplyPromptButton = rootView.findViewById(R.id.apply_prompt);
-        ApplyPromptButton.setOnClickListener( v -> {
-            exe.RunAsRootOutput(NhPaths.APP_SCRIPTS_PATH + "/bootkali custom_cmd sed -i '0,/.*PROMPT_ALTERNATIVE=.*/s//PROMPT_ALTERNATIVE=" + selected_prompt + "/' /root/.zshrc");
-            Toast.makeText(requireActivity().getApplicationContext(), "Zsh terminal prompt style has been successfully changed", Toast.LENGTH_SHORT).show();
-            TerminalStyle.setText(selected_prompt);
+        rootView.findViewById(R.id.apply_prompt).setOnClickListener(v -> {
+            Object selection = promptSelector.getSelectedItem();
+            if (selection == null) return;
+            String prompt = selection.toString();
+            exe.RunAsRootOutput(NhPaths.APP_SCRIPTS_PATH
+                    + "/bootkali custom_cmd sed -i '0,/.*PROMPT_ALTERNATIVE=.*/s//PROMPT_ALTERNATIVE="
+                    + prompt + "/' /root/.zshrc");
+            Toast.makeText(requireContext(), R.string.settings_prompt_applied, Toast.LENGTH_SHORT).show();
+            terminalStyle.setText(prompt);
         });
 
         return rootView;
     }
 
-    private void bootanimation_start() {
-        final VideoView videoview = requireActivity().findViewById(R.id.videoView);
-        videoview.requestFocus();
-        videoview.setOnPreparedListener(mp -> {
-            videoview.start();
-            mp.setLooping(true);
-        });
+    private void playPreview(VideoView video, BootAnimation animation) {
+        video.setVideoURI(Uri.parse("android.resource://" + requireContext().getPackageName()
+                + "/" + animation.previewRes));
+        video.start();
+    }
+
+    @Override
+    public void onPause() {
+        View view = getView();
+        if (view != null) {
+            VideoView video = view.findViewById(R.id.videoView);
+            video.pause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        View view = getView();
+        if (view != null && view.findViewById(R.id.pre_view).getVisibility() == View.VISIBLE) {
+            VideoView video = view.findViewById(R.id.videoView);
+            video.start();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        View view = getView();
+        if (view != null) {
+            VideoView video = view.findViewById(R.id.videoView);
+            video.stopPlayback();
+        }
+        super.onDestroyView();
+    }
+
+    private int positiveNumber(EditText input) {
+        try {
+            int number = Integer.parseInt(input.getText().toString());
+            if (number > 0) return number;
+        } catch (NumberFormatException ignored) {
+            // Empty fields and values outside the integer range are invalid.
+        }
+        input.requestFocus();
+        input.setError(getString(R.string.settings_animation_positive_value));
+        return 0;
+    }
+
+    private void stepResolution(EditText widthInput, EditText heightInput, int direction) {
+        int width = positiveNumber(widthInput);
+        if (width == 0) return;
+        int height = positiveNumber(heightInput);
+        if (height == 0) return;
+        long nextWidth = width + 108L * direction;
+        long nextHeight = height + 192L * direction;
+        if (nextWidth <= 0 || nextHeight <= 0
+                || nextWidth > Integer.MAX_VALUE || nextHeight > Integer.MAX_VALUE) return;
+        widthInput.setText(Long.toString(nextWidth));
+        heightInput.setText(Long.toString(nextHeight));
     }
 
     private final ActivityResultLauncher<Intent> filePickerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
-                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                    ShellExecuter exe = new ShellExecuter();
-                    EditText RestoreFileName = requireActivity().findViewById(R.id.restorefilename);
-                    String FilePath = Objects.requireNonNull(result.getData().getData()).getPath();
-                    FilePath = exe.RunAsRootOutput("echo " + FilePath + " | sed -e 's/\\/document\\/primary:/\\/sdcard\\//g' ");
-                    RestoreFileName.setText(FilePath);
+                View view = getView();
+                if (view != null && result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    Uri archive = result.getData().getData();
+                    if (archive == null || archive.getPath() == null) return;
+                    EditText filename = view.findViewById(R.id.restorefilename);
+                    filename.setText(archive.getPath().replace("/document/primary:", "/sdcard/"));
                 }
             }
     );
 
-    public void SetupDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
-        builder.setTitle("Welcome to Settings!");
-        builder.setMessage("In order to make sure everything is working, an initial setup needs to be done.");
-        builder.setPositiveButton("Check & Install", (dialog, which) -> {
-            RunSetup();
-            sharedpreferences.edit().putBoolean("animation_setup_done", true).apply();
+    private void showAnimationTools() {
+        BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.ThemeOverlay_Home_BottomSheet);
+        View sheet = LayoutInflater.from(dialog.getContext()).inflate(R.layout.settings_tools_bottomsheet, null);
+        sheet.findViewById(R.id.settings_tools_setup).setOnClickListener(view -> {
+            dialog.dismiss();
+            showAnimationSetup();
         });
-        builder.show();
+        sheet.findViewById(R.id.settings_tools_update).setOnClickListener(view -> {
+            dialog.dismiss();
+            RunUpdate();
+        });
+        dialog.setContentView(sheet);
+        dialog.show();
+    }
+
+    private void showAnimationSetup() {
+        new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
+                .setTitle(R.string.settings_animation_setup)
+                .setMessage(R.string.settings_animation_setup_message)
+                .setNegativeButton(R.string.settings_later, null)
+                .setPositiveButton(R.string.settings_animation_setup_install, (dialog, which) -> RunSetup())
+                .show();
+    }
+
+    private void confirmAction(@StringRes int title, @StringRes int message,
+                               @StringRes int action, Runnable onConfirm) {
+        new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Home_Alert)
+                .setTitle(title)
+                .setMessage(message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(action, (dialog, which) -> onConfirm.run())
+                .show();
     }
 
     public void RunSetup() {

@@ -17,9 +17,9 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.Spinner;
 
 import com.offsec.nethunter.bridge.Bridge;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -67,7 +67,7 @@ public class MPCFragment extends Fragment {
         context.getSharedPreferences(BuildConfig.APPLICATION_ID, Context.MODE_PRIVATE);
 
         // Payload Type Spinner
-        Spinner typeSpinner = rootView.findViewById(R.id.mpc_type_spinner);
+        ExpandableChoiceView typeSpinner = rootView.findViewById(R.id.mpc_type_spinner);
         ArrayAdapter<CharSequence> typeAdapter = ArrayAdapter.createFromResource(context,
                 R.array.mpc_type_array, R.layout.payload_maker_item);
         //typeAdapter.setDropDownViewResource(R.layout.payload_maker_item);
@@ -130,7 +130,7 @@ public class MPCFragment extends Fragment {
         });
 
         // Payload Spinner
-        Spinner payloadSpinner = rootView.findViewById(R.id.mpc_payload_spinner);
+        ExpandableChoiceView payloadSpinner = rootView.findViewById(R.id.mpc_payload_spinner);
         ArrayAdapter<CharSequence> payloadAdapter = ArrayAdapter.createFromResource(context,
                 R.array.mpc_payload_array, R.layout.payload_maker_item);
         //typeAdapter.setDropDownViewResource(R.layout.payload_maker_item);
@@ -156,7 +156,7 @@ public class MPCFragment extends Fragment {
         });
 
         // Callback Spinner
-        Spinner callbackSpinner = rootView.findViewById(R.id.mpc_callback_spinner);
+        ExpandableChoiceView callbackSpinner = rootView.findViewById(R.id.mpc_callback_spinner);
         ArrayAdapter<CharSequence> callbackAdapter = ArrayAdapter.createFromResource(context,
                 R.array.mpc_callback_array, R.layout.payload_maker_item);
         //typeAdapter.setDropDownViewResource(R.layout.payload_maker_item);
@@ -182,7 +182,7 @@ public class MPCFragment extends Fragment {
         });
 
         // Stager Spinner
-        Spinner stageSpinner = rootView.findViewById(R.id.mpc_stage_spinner);
+        ExpandableChoiceView stageSpinner = rootView.findViewById(R.id.mpc_stage_spinner);
         ArrayAdapter<CharSequence> stagerAdapter = ArrayAdapter.createFromResource(context,
                 R.array.mpc_stage_array, R.layout.payload_maker_item);
         //typeAdapter.setDropDownViewResource(R.layout.payload_maker_item);
@@ -208,7 +208,7 @@ public class MPCFragment extends Fragment {
         });
 
         // Callback Type Spinner
-        Spinner callbackTypeSpinner = rootView.findViewById(R.id.mpc_callbacktype_spinner);
+        ExpandableChoiceView callbackTypeSpinner = rootView.findViewById(R.id.mpc_callbacktype_spinner);
         ArrayAdapter<CharSequence> callbackTypeAdapter = ArrayAdapter.createFromResource(context,
                 R.array.mpc_callbacktype_array, R.layout.payload_maker_item);
         //typeAdapter.setDropDownViewResource(R.layout.payload_maker_item);

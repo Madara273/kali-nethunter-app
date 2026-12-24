@@ -2,7 +2,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home_nethunter">
 
     <!-- Faint background logo, scaled to fit inside the round screen: on watches the
          drawable is the logo alone (drawable-watch-mdpi), and the padding keeps its
@@ -16,28 +17,29 @@
         android:src="@drawable/kali_newnh"
         android:scaleType="fitCenter" />
 
-    <!--//Snowfall: same view as the phone layout, behind the content. Fewer and smaller
-        flakes for the small round screen (about the phone's density per dp) -->
-    <com.jetradarmobile.snowfall.SnowfallView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/snowfall"
-        app:snowflakesNum="60"
-        app:snowflakeAlphaMin="150"
-        app:snowflakeAlphaMax="255"
-        app:snowflakeAngleMax="10"
-        app:snowflakeSizeMin="2dp"
-        app:snowflakeSizeMax="6dp"
-        app:snowflakeSpeedMin="1"
-        app:snowflakeSpeedMax="3"
-        app:snowflakesFadingEnabled="true"
-        app:snowflakesAlreadyFalling="false"
-        app:snowflakeImage="@drawable/snowflake" />
-
     <!-- Watch: content inset for the round screen, top controls on the arc -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
+        <com.jetradarmobile.snowfall.SnowfallView
+            android:id="@+id/snowfall"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:importantForAccessibility="no"
+            app:snowflakesNum="60"
+            app:snowflakeAlphaMin="150"
+            app:snowflakeAlphaMax="255"
+            app:snowflakeAngleMax="10"
+            app:snowflakeSizeMin="2dp"
+            app:snowflakeSizeMax="6dp"
+            app:snowflakeSpeedMin="1"
+            app:snowflakeSpeedMax="3"
+            app:snowflakesFadingEnabled="true"
+            app:snowflakesAlreadyFalling="false"
+            app:snowflakeImage="@drawable/snowflake" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -81,11 +83,10 @@
         <!-- watch: the section menu is a full-screen sheet that drops down from the ☰ button -->
         <com.google.android.material.navigation.NavigationView
             android:id="@+id/navigation_view"
+            style="@style/Home.NavigationDrawer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
-            app:itemTextColor="@drawable/activated_color"
-            app:itemIconTint="@drawable/activated_color"
             app:menu="@menu/sidebar" />
 
         <ImageButton

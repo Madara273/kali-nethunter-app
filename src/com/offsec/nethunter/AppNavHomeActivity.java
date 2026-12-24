@@ -11,7 +11,6 @@ import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.nfc.NfcAdapter;
 import android.os.Build;
@@ -28,11 +27,13 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
@@ -46,10 +47,13 @@ import com.offsec.nethunter.gps.KaliGPSUpdates;
 import com.offsec.nethunter.gps.LocationUpdateService;
 import com.offsec.nethunter.service.CompatCheckService;
 import com.offsec.nethunter.utils.CheckForRoot;
+import com.offsec.nethunter.utils.NHTheme;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.PermissionCheck;
 import com.offsec.nethunter.utils.SharePrefTag;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.HomeToolbarOverflow;
+import com.offsec.nethunter.widget.NHThemePicker;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -61,19 +65,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.annotation.ColorInt;
-import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.OneShotPreDrawListener;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -94,6 +94,8 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
     private CharSequence mTitle = "NetHunter";
     private final Stack<String> titles = new Stack<>();
     private static final String DRAWER_BACK_STACK_PREFIX = "drawer:";
+    private static final String STATE_ROOT_READY = "root_ready";
+    private static final String SNOWFALL_ENABLED = "snowfall_enabled";
     private boolean navigationPending;
     private SharedPreferences prefs;
     public static MenuItem lastSelectedMenuItem;
@@ -124,6 +126,8 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
             setTheme(R.style.Theme_Nethunter_Watch);
             setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_NOSENSOR);
         }
+        NHTheme.applyTo(this);
+        getTheme().applyStyle(R.style.ThemeOverlay_Home_DrawerContent, true);
         super.onCreate(savedInstanceState);
         if (watchUi) {
             // Watch: the app has no ambient (AOD) mode of its own, so Wear OS drew a stock clock over it
@@ -341,6 +345,10 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
 
         // We must not attempt to copy files unless we have storage permissions
         if (isAllRequiredPermissionsGranted()) {
+            if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_ROOT_READY)) {
+                // Restored fragments need their container before the async startup finishes.
+                setContentView(R.layout.base_layout);
+            }
             copyBootFilesExecutor.execute();
         } else {
             // Wait for permissions on a background thread to avoid ANR
@@ -373,11 +381,38 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
     }
 
     @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        getMenuInflater().inflate(R.menu.snowfall, menu);
+        MenuItem snowfall = menu.findItem(R.id.f_nethunter_action_snowfall);
+        if (currentDrawerItemId() == R.id.nethunter_item) {
+            snowfall.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        }
+        updateSnowfallAction(snowfall, getSharedPreferences(BuildConfig.APPLICATION_ID, MODE_PRIVATE)
+                .getBoolean(SNOWFALL_ENABLED, true));
+        return true;
+    }
+
+    private void updateSnowfallAction(MenuItem item, boolean enabled) {
+        item.setIcon(enabled ? R.drawable.snowflake_trigger : R.drawable.snowflake_trigger_bw);
+        item.setTitle(enabled ? R.string.snowfall_turn_off : R.string.snowfall_turn_on);
+    }
+
+    @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (mDrawerToggle.onOptionsItemSelected(item)) {
+        if (item.getItemId() == R.id.f_nethunter_action_snowfall) {
+            SharedPreferences settings = getSharedPreferences(BuildConfig.APPLICATION_ID, MODE_PRIVATE);
+            boolean enabled = !settings.getBoolean(SNOWFALL_ENABLED, true);
+            settings.edit().putBoolean(SNOWFALL_ENABLED, enabled).apply();
+            View snowfall = findViewById(R.id.snowfall);
+            if (snowfall != null) snowfall.setVisibility(enabled ? View.VISIBLE : View.GONE);
+            updateSnowfallAction(item, enabled);
             return true;
         }
-        if (item.getItemId() == android.R.id.home) {
+        if (mDrawerToggle != null && mDrawerToggle.onOptionsItemSelected(item)) {
+            return true;
+        }
+        if (item.getItemId() == android.R.id.home && mDrawerLayout != null) {
             if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
                 mDrawerLayout.closeDrawers();
             } else {
@@ -497,6 +532,12 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
     }
 
     @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        outState.putBoolean(STATE_ROOT_READY, rootViewInitialized && mDrawerLayout != null);
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
     protected void onDestroy() {
         if (screenOffReceiver != null) { try { unregisterReceiver(screenOffReceiver); } catch (IllegalArgumentException ignored) { } }
         super.onDestroy();
@@ -534,15 +575,6 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
             if (nfcAdapter != null) {
                 nfcAdapter.disableForegroundDispatch(this);
             }
-        }
-    }
-
-    @ColorInt
-    private int safeGetColor(@ColorRes int colorRes, int fallbackArgb) {
-        try {
-            return ResourcesCompat.getColor(getResources(), colorRes, getTheme());
-        } catch (Resources.NotFoundException e) {
-            return fallbackArgb;
         }
     }
 
@@ -606,8 +638,17 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         if (!latest.isEmpty()) builder.show();
     }
 
+    @Override
+    public boolean onPreparePanel(int featureId, @Nullable View view, @NonNull Menu menu) {
+        boolean prepared = super.onPreparePanel(featureId, view, menu);
+        if (prepared && featureId == Window.FEATURE_OPTIONS_PANEL && !watchUi) {
+            OneShotPreDrawListener.add(getWindow().getDecorView(), () -> HomeToolbarOverflow.bind(this));
+        }
+        return prepared;
+    }
+
     private void setRootView() {
-        setContentView(R.layout.base_layout);
+        if (findViewById(R.id.drawer_layout) == null) setContentView(R.layout.base_layout);
 
         // Bind required views immediately
         mDrawerLayout = findViewById(R.id.drawer_layout);
@@ -633,12 +674,6 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
             ab.setDisplayHomeAsUpEnabled(true);
         }
 
-        // Status bar color with safe resolver
-        getWindow().setStatusBarColor(safeGetColor(R.color.darkTitle, 0xFF121212));
-
-        // Snowfall enable 2/2
-        //prefs.edit().putBoolean("snowfall_enabled", false).apply();
-
         // inapp term enable
         Boolean inappterm;
         inappterm = prefs.getBoolean("inapp_terminal_enabled", false);
@@ -653,7 +688,7 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         hideMenuItemIfExists(4);
 
         String model = Build.HARDWARE;
-        Boolean snowfall = prefs.getBoolean("snowfall_enabled", true);
+        boolean snowfallEnabled = prefs.getBoolean(SNOWFALL_ENABLED, true);
         if (iswatch) {
             // Safe index-based hiding
             //hideMenuItemById(R.id.terminal_item);
@@ -677,9 +712,9 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         // watch: "Settings" at the end of the section menu stands in for the overflow button
         navigationView.getMenu().setGroupVisible(R.id.watchSettingsGroup, iswatch);
 
-        View SnowfallView = findViewById(R.id.snowfall);
-        if (SnowfallView != null) {
-            SnowfallView.setVisibility(snowfall ? View.VISIBLE : View.GONE);
+        View snowfall = findViewById(R.id.snowfall);
+        if (snowfall != null) {
+            snowfall.setVisibility(snowfallEnabled ? View.VISIBLE : View.GONE);
         }
 
         // Disable USB arsenal for devices without ConfigFS support
@@ -795,25 +830,19 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         final SpannableString readmeText = new SpannableString(readmeData);
         Linkify.addLinks(readmeText, Linkify.WEB_URLS);
 
-        // Ensure a MaterialComponents overlay is applied
-        Context themed = new ContextThemeWrapper(this, com.google.android.material.R.style.ThemeOverlay_Material3_MaterialAlertDialog);
-
-        MaterialAlertDialogBuilder adb = new MaterialAlertDialogBuilder(themed, R.style.DialogStyle);
-        adb.setTitle("README INFO")
-                .setMessage(readmeText)
-                .setNegativeButton("Cancel", (dialog, id) -> dialog.cancel())
-                .setCancelable(true);
-
-        AlertDialog ad = adb.create();
-        ad.setCancelable(false);
-        if (ad.getWindow() != null) {
-            ad.getWindow().getAttributes().windowAnimations = R.style.DialogStyle;
-        }
-        ad.show();
-        TextView msg = ad.findViewById(android.R.id.message);
-        if (msg != null) {
-            msg.setMovementMethod(LinkMovementMethod.getInstance());
-        }
+        BottomSheetDialog dialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Home_BottomSheet);
+        dialog.setTitle(R.string.info);
+        dialog.setContentView(R.layout.home_options_bottomsheet);
+        TextView title = dialog.findViewById(R.id.home_options_title);
+        title.setText(R.string.info);
+        ViewGroup actions = dialog.findViewById(R.id.home_options_actions);
+        View content = LayoutInflater.from(dialog.getContext()).inflate(R.layout.home_license_content, actions, false);
+        TextView message = content.findViewById(R.id.home_license_message);
+        message.setText(readmeText);
+        message.setMovementMethod(LinkMovementMethod.getInstance());
+        content.findViewById(R.id.home_license_close).setOnClickListener(v -> dialog.dismiss());
+        actions.addView(content);
+        dialog.show();
     }
 
     private void setupDrawerContent(NavigationView navigationView) {
@@ -823,6 +852,10 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
                 return false;
             }
             mDrawerLayout.closeDrawers();
+            if (menuItem.getItemId() == R.id.nh_theme_item) {
+                NHThemePicker.show(this);
+                return false;
+            }
             changeDrawer(menuItem.getItemId());
             // The committed fragment transaction updates the checked item.
             return false;

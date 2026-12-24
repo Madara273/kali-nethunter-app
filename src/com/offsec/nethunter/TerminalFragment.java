@@ -644,7 +644,7 @@ public class TerminalFragment extends Fragment implements MenuProvider {
         chipsFormat.setOnCheckedStateChangeListener((group, checkedId) -> updatePreview.run());
         updatePreview.run();
 
-        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), com.google.android.material.R.style.ThemeOverlay_Material3_BottomSheetDialog);
+        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.ThemeOverlay_Home_BottomSheet);
         dialog.setContentView(content);
 
         btnReset.setOnClickListener(v -> { if (!themeChips.isEmpty()) { for (Chip c : themeChips) c.setChecked(false); themeChips.get(0).setChecked(true);} chipsFormat.check(R.id.chip_format_compact); updatePreview.run(); });
@@ -1144,7 +1144,7 @@ public class TerminalFragment extends Fragment implements MenuProvider {
 
         final MaterialButton btnLater = content.findViewById(R.id.btn_later);
         final MaterialButton btnSetup = content.findViewById(R.id.btn_setup);
-        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), com.google.android.material.R.style.ThemeOverlay_Material3_BottomSheetDialog);
+        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.ThemeOverlay_Home_BottomSheet);
         dialog.setContentView(content);
 
         View.OnClickListener markShownAndDismiss = v -> {
@@ -1226,7 +1226,7 @@ public class TerminalFragment extends Fragment implements MenuProvider {
             }
         }
 
-        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), com.google.android.material.R.style.ThemeOverlay_Material3_BottomSheetDialog);
+        final BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.ThemeOverlay_Home_BottomSheet);
         dialog.setContentView(content);
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());

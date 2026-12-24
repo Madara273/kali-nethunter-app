@@ -23,6 +23,7 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.offsec.nethunter.RecyclerViewAdapter.CustomCommandsRecyclerViewAdapter;
@@ -349,11 +350,9 @@ public class CustomCommandsFragment extends Fragment {
                 com.google.android.material.checkbox.MaterialCheckBox checkbox =
                         new com.google.android.material.checkbox.MaterialCheckBox(dialog.getContext());
                 checkbox.setText(customCommandsModelList.get(i).getCommandLabel());
-                checkbox.setTextColor(androidx.core.content.ContextCompat.getColor(
-                        dialog.getContext(), R.color.home_nh_text));
+                checkbox.setTextColor(MaterialColors.getColor(checkbox, R.attr.nhText));
                 checkbox.setButtonTintList(android.content.res.ColorStateList.valueOf(
-                        androidx.core.content.ContextCompat.getColor(
-                                dialog.getContext(), R.color.home_nh_accent)));
+                        MaterialColors.getColor(checkbox, R.attr.nhAccent)));
                 checkbox.setTag(i);
                 container.addView(checkbox);
             }

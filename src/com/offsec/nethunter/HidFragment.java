@@ -17,7 +17,6 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -25,6 +24,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.offsec.nethunter.utils.NhPaths;
 import com.offsec.nethunter.utils.ShellExecuter;
+import com.offsec.nethunter.widget.ExpandableChoiceView;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -364,7 +364,7 @@ public class HidFragment extends Fragment {
                 EditText ip = getView().findViewById(R.id.ipaddress);
                 EditText port = getView().findViewById(R.id.port);
 
-                Spinner payload = getView().findViewById(R.id.payload);
+                ExpandableChoiceView payload = getView().findViewById(R.id.payload);
                 String payloadValue = payload.getSelectedItem().toString();
 
                 EditText newPayloadUrl = getView().getRootView().findViewById(R.id.payloadUrl);
@@ -385,7 +385,7 @@ public class HidFragment extends Fragment {
         private void loadOptions(final View rootView) {
             final EditText payloadUrl = rootView.findViewById(R.id.payloadUrl);
             final EditText port = rootView.findViewById(R.id.port);
-            final Spinner payload = rootView.findViewById(R.id.payload);
+            final ExpandableChoiceView payload = rootView.findViewById(R.id.payload);
             final ShellExecuter exe = new ShellExecuter();
 
             new Thread(() -> {

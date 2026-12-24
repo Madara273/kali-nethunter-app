@@ -123,7 +123,7 @@ public class WearHunterFragment extends Fragment {
     }
 
     public void SetupDialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.DialogStyleCompat);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_Home_Alert);
         builder.setTitle("Welcome to WearHunter!");
         builder.setMessage("In order to make sure everything is working, an initial setup needs to be done.");
         builder.setPositiveButton("Check & Install", (dialog, which) -> {
@@ -187,7 +187,7 @@ public class WearHunterFragment extends Fragment {
         int padding = (int) (16 * activity.getResources().getDisplayMetrics().density);
         titleView.setPadding(0, padding, 0, padding);
 
-        new MaterialAlertDialogBuilder(activity, R.style.DialogStyleCompat)
+        new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_Home_Alert)
                 .setCustomTitle(titleView)
                 .setView(dialogView)
                 .setNegativeButton("Close", (dialog, id) -> {

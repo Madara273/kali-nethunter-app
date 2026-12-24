@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_startup_title">Startup</string>
+    <string name="settings_chroot_autostart">Start Kali chroot on boot</string>
+    <string name="settings_terminal_title">Terminal</string>
+    <string name="settings_inapp_terminal">Show the in-app terminal</string>
+    <string name="settings_terminal_restart">Restart NetHunter to update the navigation menu.</string>
+    <string name="settings_prompt_current">Current Zsh prompt</string>
+    <string name="settings_prompt_choose">Zsh prompt style</string>
+    <string name="settings_prompt_apply">Apply prompt style</string>
+    <string name="settings_prompt_applied">Zsh prompt style updated.</string>
+    <string-array name="settings_prompt_options" translatable="false">
+        <item>oneline</item>
+        <item>twoline</item>
+        <item>backtrack</item>
+    </string-array>
+    <string name="settings_animation_title">Boot animation</string>
+    <string name="settings_animation_screen">Screen resolution</string>
+    <string name="settings_resolution_value">%1$d × %2$d</string>
+    <string name="settings_animation_choose">Animation</string>
+    <string name="settings_animation_classic">Classic</string>
+    <string name="settings_animation_burning">Burning</string>
+    <string name="settings_animation_kali">New Kali</string>
+    <string name="settings_animation_ctos">ctOS</string>
+    <string name="settings_animation_glitch">Glitch</string>
+    <string name="settings_animation_preview">Preview animation</string>
+    <string name="settings_animation_convert">Resize source images</string>
+    <string name="settings_animation_resize_tip">On older devices, try source and output resolutions around 90 percent of the screen resolution.</string>
+    <string name="settings_animation_image_resolution">Source image resolution</string>
+    <string name="settings_animation_final_resolution">Output resolution</string>
+    <string name="settings_width">Width</string>
+    <string name="settings_height">Height</string>
+    <string name="settings_step_down" translatable="false">−</string>
+    <string name="settings_step_up" translatable="false">+</string>
+    <string name="settings_reduce_source">Decrease source image resolution</string>
+    <string name="settings_increase_source">Increase source image resolution</string>
+    <string name="settings_reduce_output">Decrease output resolution</string>
+    <string name="settings_increase_output">Increase output resolution</string>
+    <string name="settings_animation_fps">Frame rate (FPS)</string>
+    <string name="settings_animation_install_path">Installation path</string>
+    <string name="settings_animation_create">Create boot animation</string>
+    <string name="settings_animation_install">Install boot animation</string>
+    <string name="settings_animation_positive_value">Enter a positive whole number.</string>
+    <string name="settings_animation_tools">Boot animation tools</string>
+    <string name="settings_animation_setup">Set up boot animation tools</string>
+    <string name="settings_animation_update">Update boot animation tools</string>
+    <string name="settings_animation_setup_message">Install ImageMagick and the boot animation files in the Kali chroot to create boot animations.</string>
+    <string name="settings_animation_setup_install">Install tools</string>
+    <string name="settings_later">Later</string>
+    <string name="settings_files_title">NetHunter files</string>
+    <string name="settings_backup">Back up files</string>
+    <string name="settings_backup_archive">Backup archive path</string>
+    <string name="settings_backup_browse">Browse</string>
+    <string name="settings_restore">Restore files</string>
+    <string name="settings_restore_confirm_title">Restore NetHunter files?</string>
+    <string name="settings_restore_confirm_message">This replaces the existing nh_files contents with the selected backup.</string>
+    <string name="settings_restore_done">NetHunter files restored.</string>
+    <string name="settings_restore_failed">Could not restore the selected backup.</string>
+    <string name="settings_selinux_title">SELinux</string>
+    <string name="settings_selinux_status">Current mode</string>
+    <string name="settings_selinux_on_boot">Set SELinux to permissive on boot</string>
+    <string name="settings_status_unavailable">Unavailable</string>
+    <string name="settings_status_loading">Loading…</string>
+    <string name="settings_system_app_title">System app</string>
+    <string name="settings_uninstall">Uninstall NetHunter system app</string>
+    <string name="settings_uninstall_confirm_title">Uninstall NetHunter?</string>
+    <string name="settings_uninstall_confirm_message">This removes the NetHunter system app and clears its app data. A device restart is required.</string>
+</resources>

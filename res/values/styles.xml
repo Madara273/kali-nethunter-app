@@ -14,10 +14,25 @@
     </style>
 
     <style name="Theme.Nethunter" parent="@style/Theme.Material3.Dark">
+        <item name="nhBackground">@color/home_nh_bg_start</item>
+        <item name="nhBackgroundEnd">@color/home_nh_bg_end</item>
+        <item name="nhSurface">@color/home_nh_surface</item>
+        <item name="nhControl">@color/home_nh_control</item>
+        <item name="nhBorder">@color/home_nh_border</item>
+        <item name="nhText">@color/home_nh_text</item>
+        <item name="nhMuted">@color/home_nh_muted</item>
+        <item name="nhAccent">@color/home_nh_accent</item>
+        <item name="nhHighlight">@color/home_nh_popup_highlight</item>
+        <item name="nhScrollThumb">@color/home_nh_scroll_thumb</item>
+        <item name="nhChrome">@color/darkTitle</item>
+        <item name="nhSectionBackground">@drawable/bg_home_nethunter</item>
+        <item name="nhPanelFill">?attr/nhSurface</item>
+        <item name="android:windowBackground">?attr/nhBackground</item>
+        <item name="android:statusBarColor">?attr/nhChrome</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
-        <item name="materialAlertDialogTheme">@style/DialogStyle</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Home.Alert</item>
         <item name="spinnerStyle">@style/Widget.AppCompat.Spinner</item>
         <item name="checkboxStyle">@style/checkbox_theme</item>
         <item name="drawerArrowStyle">@style/DrawerArrowStyle</item>
@@ -28,13 +43,13 @@
     </style>
 
     <style name="PopupMenuDark" parent="Widget.AppCompat.PopupMenu.Overflow">
-        <item name="android:popupBackground">@color/system_card_bg</item>
-        <item name="android:textColor">@color/system_tab_text</item>
+        <item name="android:popupBackground">?attr/nhSurface</item>
+        <item name="android:textColor">?attr/nhMuted</item>
     </style>
 
     <style name="WhitePopupMenu" parent="Widget.AppCompat.PopupMenu">
-        <item name="android:popupBackground">@color/colorPrimaryDark</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:popupBackground">?attr/nhSurface</item>
+        <item name="android:textColor">?attr/nhText</item>
     </style>
 
     <style name="AppTheme.PopupOverlay" parent="@style/Theme.Material3.Dark"/>
@@ -154,11 +169,10 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.KaliNetHunterTech" parent="@style/Theme.Material3.Dark">
+    <style name="Theme.KaliNetHunterTech" parent="@style/Theme.Nethunter">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
-        <item name="materialAlertDialogTheme">@style/DialogStyle</item>
         <item name="spinnerStyle">@style/Widget.AppCompat.Spinner</item>
         <item name="checkboxStyle">@style/checkbox_theme</item>
         <item name="drawerArrowStyle">@style/DrawerArrowStyle</item>
@@ -215,14 +229,14 @@
     </style>
 
     <style name="Widget.Material3.TextInputLayout.FilledBox" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
-        <item name="boxBackgroundColor">@color/system_card_bg</item>
-        <item name="boxStrokeColor">@color/system_accent</item>
+        <item name="boxBackgroundColor">?attr/nhSurface</item>
+        <item name="boxStrokeColor">?attr/nhAccent</item>
         <item name="boxCornerRadiusTopStart">12dp</item>
         <item name="boxCornerRadiusTopEnd">12dp</item>
         <item name="boxCornerRadiusBottomStart">12dp</item>
         <item name="boxCornerRadiusBottomEnd">12dp</item>
-        <item name="android:textColor">@color/system_tab_text</item>
-        <item name="android:textColorHint">@color/system_tab_text</item>
+        <item name="android:textColor">?attr/nhMuted</item>
+        <item name="android:textColorHint">?attr/nhMuted</item>
     </style>
 
     <style name="Widget.Material3.Button.Icon" parent="Widget.Material3.Button">
@@ -231,7 +245,7 @@
         <item name="android:minWidth">40dp</item>
         <item name="android:minHeight">40dp</item>
         <item name="cornerRadius">20dp</item>
-        <item name="iconTint">@color/system_tab_text</item>
+        <item name="iconTint">?attr/nhMuted</item>
         <item name="android:elevation">2dp</item>
         <item name="android:textColor">@android:color/transparent</item>
     </style>
@@ -251,9 +265,9 @@
     </style>
 
     <style name="Widget.Material3.Button.Tonal" parent="Widget.Material3.Button">
-        <item name="android:backgroundTint">@color/system_card_button_bg</item>
-        <item name="android:textColor">@color/system_accent</item>
-        <item name="iconTint">@color/system_accent</item>
+        <item name="android:backgroundTint">?attr/nhControl</item>
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="iconTint">?attr/nhAccent</item>
         <item name="cornerRadius">12dp</item>
         <item name="elevation">4dp</item>
         <item name="android:fontFamily">@font/roboto_medium</item>
@@ -266,11 +280,11 @@
 
     <!-- Tech themed helpers for ChrootManager -->
     <style name="Tech.Button.Primary" parent="Widget.Material3.Button">
-        <item name="android:backgroundTint">@color/system_card_button_bg</item>
-        <item name="android:textColor">@color/system_accent</item>
-        <item name="iconTint">@color/system_accent</item>
+        <item name="android:backgroundTint">?attr/nhControl</item>
+        <item name="android:textColor">?attr/nhAccent</item>
+        <item name="iconTint">?attr/nhAccent</item>
         <item name="cornerRadius">0dp</item>
-        <item name="strokeColor">@color/md_theme_dark_outlineVariant</item>
+        <item name="strokeColor">?attr/nhBorder</item>
         <item name="strokeWidth">1dp</item>
         <item name="android:elevation">2dp</item>
         <item name="android:fontFamily">@font/roboto_medium</item>
@@ -282,9 +296,9 @@
     </style>
 
     <style name="Tech.Button.Outlined" parent="Widget.Material3.Button.Outlined">
-        <item name="strokeColor">@color/system_accent</item>
+        <item name="strokeColor">?attr/nhAccent</item>
         <item name="strokeWidth">1dp</item>
-        <item name="android:textColor">@color/system_accent</item>
+        <item name="android:textColor">?attr/nhAccent</item>
         <item name="cornerRadius">0dp</item>
         <item name="android:fontFamily">@font/roboto_medium</item>
         <item name="android:textAllCaps">false</item>
@@ -292,14 +306,14 @@
 
     <style name="Tech.Text.Caption" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/system_tab_text</item>
+        <item name="android:textColor">?attr/nhMuted</item>
         <item name="android:fontFamily">@font/roboto_medium</item>
         <item name="android:letterSpacing">0.03</item>
     </style>
 
     <style name="Tech.Text.Mono" parent="TextAppearance.Material3.Body1">
         <item name="android:fontFamily">monospace</item>
-        <item name="android:textColor">@color/md_theme_dark_onSurface</item>
+        <item name="android:textColor">?attr/nhText</item>
         <item name="android:textSize">12sp</item>
     </style>
 

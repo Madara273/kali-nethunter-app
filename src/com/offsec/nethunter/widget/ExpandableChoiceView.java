@@ -12,10 +12,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.AttributeSet;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.PathInterpolator;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -29,11 +31,11 @@ import androidx.activity.ViewTreeOnBackPressedDispatcherOwner;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatSpinner;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.NestedScrollView;
 
+import com.google.android.material.color.MaterialColors;
 import com.offsec.nethunter.R;
 
 import java.lang.ref.WeakReference;
@@ -41,6 +43,7 @@ import java.lang.ref.WeakReference;
 /** Inline choice card: a rotating arrow, downward expansion and a marked selection. */
 public class ExpandableChoiceView extends LinearLayout {
     private static WeakReference<ExpandableChoiceView> openChoice = new WeakReference<>(null);
+    private final FrameLayout title;
     private final AppCompatSpinner header;
     private final ImageView arrow;
     private final NestedScrollView options;
@@ -51,6 +54,8 @@ public class ExpandableChoiceView extends LinearLayout {
     private final int border;
     private SpinnerAdapter adapter;
     private AdapterView.OnItemSelectedListener selectionListener;
+    private AdapterView.OnItemClickListener itemClickListener;
+    private CharSequence displayLabel;
     private ValueAnimator heightAnimator;
     private OnBackPressedCallback backCallback;
     private boolean expanded;
@@ -71,34 +76,55 @@ public class ExpandableChoiceView extends LinearLayout {
 
     public ExpandableChoiceView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        accent = ContextCompat.getColor(context, R.color.home_nh_accent);
-        textColor = ContextCompat.getColor(context, R.color.home_nh_text);
-        surface = ContextCompat.getColor(context, R.color.home_nh_surface);
-        border = ContextCompat.getColor(context, R.color.home_nh_border);
+        accent = MaterialColors.getColor(this, R.attr.nhAccent);
+        textColor = MaterialColors.getColor(this, R.attr.nhText);
+        surface = MaterialColors.getColor(this, R.attr.nhSurface);
+        border = MaterialColors.getColor(this, R.attr.nhBorder);
         setOrientation(VERTICAL);
         setPadding(0, 0, 0, 0);
         setClipToOutline(true);
         updateOutline();
 
-        FrameLayout title = new FrameLayout(context);
-        header = new AppCompatSpinner(context, null, androidx.appcompat.R.attr.spinnerStyle, Spinner.MODE_DIALOG) {
-            @Override public boolean performClick() {
-                if (!ExpandableChoiceView.this.isEnabled() || getCount() == 0) return false;
-                setExpanded(!expanded);
+        // Keep the native Spinner as the adapter/selection host only. The card
+        // header handles taps itself, so the platform popup cannot take over.
+        title = new FrameLayout(context) {
+            @Override public boolean onInterceptTouchEvent(@NonNull MotionEvent event) {
                 return true;
             }
+
+            @Override public CharSequence getAccessibilityClassName() {
+                return Button.class.getName();
+            }
         };
+        title.setFocusable(true);
+        title.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS);
+        title.setOnClickListener(view -> {
+            if (isEnabled() && getCount() > 0) setExpanded(!expanded);
+        });
+        ViewCompat.setStateDescription(title, "Collapsed");
+        header = new AppCompatSpinner(context, null, androidx.appcompat.R.attr.spinnerStyle, Spinner.MODE_DIALOG) {
+            @Override public boolean performClick() {
+                return false;
+            }
+        };
+        header.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        header.setFocusable(false);
+        header.setClickable(false);
+        header.setLongClickable(false);
         header.setBackground(null);
-        header.setPadding(dp(14), dp(4), dp(42), dp(4));
+        int minimumHeight = getMinimumHeight() > 0 ? getMinimumHeight() : dp(52);
+        boolean compact = minimumHeight < dp(52);
+        header.setPadding(dp(compact ? 10 : 14), dp(4), dp(compact ? 32 : 42), dp(4));
         header.setMinimumWidth(0);
-        header.setMinimumHeight(dp(52));
+        header.setMinimumHeight(minimumHeight);
         title.addView(header, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         arrow = new ImageView(context);
         arrow.setImageResource(R.drawable.ic_home_dropdown);
-        arrow.setColorFilter(ContextCompat.getColor(context, R.color.home_nh_muted));
+        arrow.setColorFilter(MaterialColors.getColor(this, R.attr.nhMuted));
         arrow.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        FrameLayout.LayoutParams arrowParams = new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.END | Gravity.CENTER_VERTICAL);
-        arrowParams.setMarginEnd(dp(12));
+        int arrowSize = dp(compact ? 20 : 24);
+        FrameLayout.LayoutParams arrowParams = new FrameLayout.LayoutParams(arrowSize, arrowSize, Gravity.END | Gravity.CENTER_VERTICAL);
+        arrowParams.setMarginEnd(dp(compact ? 6 : 12));
         title.addView(arrow, arrowParams);
         addView(title, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
@@ -118,11 +144,14 @@ public class ExpandableChoiceView extends LinearLayout {
                 if (selectedView instanceof TextView) {
                     ((TextView) selectedView).setTextColor(textColor);
                     ((TextView) selectedView).setTextSize(14f);
+                    if (displayLabel != null) ((TextView) selectedView).setText(displayLabel);
                 }
+                updateTitleDescription();
                 if (expanded) rebuildRows();
                 if (selectionListener != null) selectionListener.onItemSelected(parent, selectedView, position, id);
             }
             @Override public void onNothingSelected(AdapterView<?> parent) {
+                updateTitleDescription();
                 if (selectionListener != null) selectionListener.onNothingSelected(parent);
             }
         });
@@ -148,13 +177,42 @@ public class ExpandableChoiceView extends LinearLayout {
     public int getSelectedItemPosition() { return header.getSelectedItemPosition(); }
     public Object getItemAtPosition(int position) { return header.getItemAtPosition(position); }
     public int getCount() { return adapter == null ? 0 : adapter.getCount(); }
-    public void setSelection(int position) { header.setSelection(position); }
+    public void setSelection(int position) {
+        if (displayLabel != null) {
+            displayLabel = null;
+            View view = header.getSelectedView();
+            if (view instanceof TextView && position >= 0 && position < getCount()) {
+                Object item = adapter.getItem(position);
+                ((TextView) view).setText(item == null ? "" : item.toString());
+            }
+        }
+        header.setSelection(position);
+        updateTitleDescription();
+    }
     public void setOnItemSelectedListener(AdapterView.OnItemSelectedListener listener) { selectionListener = listener; }
+    public void setOnItemClickListener(AdapterView.OnItemClickListener listener) { itemClickListener = listener; }
+
+    public void setDisplayLabel(@NonNull CharSequence label) {
+        displayLabel = label;
+        View view = header.getSelectedView();
+        if (view instanceof TextView) ((TextView) view).setText(label);
+        updateTitleDescription();
+    }
+
+    private void updateTitleDescription() {
+        if (displayLabel != null) {
+            title.setContentDescription(displayLabel);
+            return;
+        }
+        Object item = header.getSelectedItem();
+        title.setContentDescription(item == null ? getContentDescription() : item.toString());
+    }
 
     @Override public void setEnabled(boolean enabled) {
         super.setEnabled(enabled);
         if (header == null) return;
         header.setEnabled(enabled);
+        title.setEnabled(enabled);
         setAlpha(enabled ? 1f : 0.5f);
         if (!enabled) setExpanded(false);
     }
@@ -172,7 +230,7 @@ public class ExpandableChoiceView extends LinearLayout {
         }
         expanded = show;
         if (backCallback != null) backCallback.setEnabled(show);
-        ViewCompat.setStateDescription(header, show ? "Expanded" : "Collapsed");
+        ViewCompat.setStateDescription(title, show ? "Expanded" : "Collapsed");
         arrow.animate().rotation(show ? 180f : 0f).setDuration(300L).start();
         updateOutline();
         animateOptions(show);
@@ -209,7 +267,12 @@ public class ExpandableChoiceView extends LinearLayout {
             }
             row.setContentDescription(label.getText() + (selected ? ", selected" : ""));
             row.setFocusable(true);
-            row.setOnClickListener(v -> { setSelection(position); setExpanded(false); });
+            long itemId = adapter.getItemId(position);
+            row.setOnClickListener(v -> {
+                setSelection(position);
+                setExpanded(false);
+                if (itemClickListener != null) itemClickListener.onItemClick(header, v, position, itemId);
+            });
             rows.addView(row, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         }
     }
@@ -302,7 +365,7 @@ public class ExpandableChoiceView extends LinearLayout {
         options.getLayoutParams().height = 0;
         arrow.setRotation(0f);
         if (openChoice.get() == this) openChoice.clear();
-        ViewCompat.setStateDescription(header, "Collapsed");
+        ViewCompat.setStateDescription(title, "Collapsed");
         updateOutline();
     }
 
@@ -313,7 +376,11 @@ public class ExpandableChoiceView extends LinearLayout {
     }
 
     @Override protected void onRestoreInstanceState(Parcelable state) {
-        if (!(state instanceof SavedState)) { super.onRestoreInstanceState(state); return; }
+        if (!(state instanceof SavedState)) {
+            // A previous app version may have saved a native Spinner state for this ID.
+            super.onRestoreInstanceState(BaseSavedState.EMPTY_STATE);
+            return;
+        }
         SavedState saved = (SavedState) state;
         super.onRestoreInstanceState(saved.getSuperState());
         restoredPosition = saved.position;

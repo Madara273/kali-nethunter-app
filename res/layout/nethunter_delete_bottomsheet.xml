@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:text="Delete Items"
         android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-        android:textColor="@color/home_nh_text"
+        android:textColor="?attr/nhText"
         android:paddingBottom="4dp" />
 
     <TextView
@@ -36,7 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Select items to delete"
-        android:textColor="@color/home_nh_muted"
+        android:textColor="?attr/nhMuted"
         android:textSize="12sp" />
 
     <LinearLayout

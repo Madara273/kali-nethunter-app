@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/wifi_session_scroll" android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
         <LinearLayout android:id="@+id/wifi_session_target" style="@style/Tech.Card"
             android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
             <ImageView android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center_horizontal"
-                app:srcCompat="@drawable/ic_action_network_wifi" app:tint="@color/system_accent"
+                app:srcCompat="@drawable/ic_action_network_wifi" app:tint="?attr/nhAccent"
                 android:contentDescription="@null" android:importantForAccessibility="no" />
             <TextView android:id="@+id/wifi_session_mode" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="12dp" android:gravity="center" android:textAppearance="@style/WifiCaption" />
@@ -32,7 +33,7 @@
                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:accessibilityLiveRegion="polite" />
             <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/wifi_session_busy"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                android:indeterminate="true" app:indicatorColor="@color/system_accent" app:trackColor="@color/md_theme_dark_outlineVariant" />
+                android:indeterminate="true" app:indicatorColor="?attr/nhAccent" app:trackColor="?attr/nhBorder" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
                 android:orientation="horizontal" android:baselineAligned="false">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -53,7 +54,7 @@
             <androidx.appcompat.widget.AppCompatTextView android:id="@+id/wifi_session_result"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
                 android:drawablePadding="8dp" android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-                app:drawableStartCompat="@drawable/ic_wifi_capture" app:drawableTint="@color/system_accent" android:visibility="gone" />
+                app:drawableStartCompat="@drawable/ic_wifi_capture" app:drawableTint="?attr/nhAccent" android:visibility="gone" />
         </LinearLayout>
         <TextView android:id="@+id/wifi_session_help" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:text="@string/wifi_session_running_help" android:textAppearance="@style/WifiCaption" />

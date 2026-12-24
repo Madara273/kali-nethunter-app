@@ -132,4 +132,10 @@
             android:icon="@drawable/ic_watch_settings"
             android:title="@string/watch_settings" />
     </group>
+    <group>
+        <item
+            android:id="@+id/nh_theme_item"
+            android:icon="@drawable/ic_palette"
+            android:title="@string/nh_theme_title" />
+    </group>
 </menu>

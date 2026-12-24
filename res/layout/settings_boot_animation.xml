@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Settings.Panel">
+
+    <TextView
+        style="@style/Settings.Title"
+        android:text="@string/settings_animation_title" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/Settings.Label"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/settings_animation_screen" />
+
+        <TextView
+            android:id="@+id/screen_size"
+            style="@style/Settings.Value"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/Settings.Label"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="6dp"
+        android:labelFor="@id/animation_spinner"
+        android:text="@string/settings_animation_choose" />
+
+    <com.offsec.nethunter.widget.ExpandableChoiceView
+        android:id="@+id/animation_spinner"
+        style="@style/Home.Dialog.Choice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/preview_checkbox"
+        style="@style/Settings.Switch"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_animation_preview" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/pre_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_home_panel"
+            android:clipToOutline="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="H,9:16"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="216dp">
+
+            <VideoView
+                android:id="@+id/videoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/convert"
+        style="@style/Settings.Switch"
+        android:text="@string/settings_animation_convert" />
+
+    <LinearLayout
+        android:id="@+id/settings_source_resolution"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Settings.Label"
+            android:text="@string/settings_animation_resize_tip" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Settings.Label"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/settings_animation_image_resolution" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/imageresminus"
+                style="@style/Settings.Button.Step"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@string/settings_reduce_source"
+                android:text="@string/settings_step_down" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/imageresplus"
+                style="@style/Settings.Button.Step"
+                android:contentDescription="@string/settings_increase_source"
+                android:text="@string/settings_step_up" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Home.Dialog.Field"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:hint="@string/settings_width">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/image_width"
+                    style="@style/Settings.Input.Number"
+                    android:text="1080" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Home.Dialog.Field"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/settings_height">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/image_height"
+                    style="@style/Settings.Input.Number"
+                    android:text="1920" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/Settings.Label"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/settings_animation_final_resolution" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/finalresminus"
+            style="@style/Settings.Button.Step"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/settings_reduce_output"
+            android:text="@string/settings_step_down" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/finalresplus"
+            style="@style/Settings.Button.Step"
+            android:contentDescription="@string/settings_increase_output"
+            android:text="@string/settings_step_up" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Home.Dialog.Field"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:hint="@string/settings_width">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/final_width"
+                style="@style/Settings.Input.Number"
+                android:text="1080" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Home.Dialog.Field"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/settings_height">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/final_height"
+                style="@style/Settings.Input.Number"
+                android:text="1920" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Home.Dialog.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="@string/settings_animation_fps">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/fps"
+            style="@style/Settings.Input.Number"
+            android:text="30" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Home.Dialog.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="@string/settings_animation_install_path">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/bootanimation_path"
+            style="@style/Settings.Input"
+            android:inputType="textUri" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/make_bootanimation"
+        style="@style/Settings.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_animation_create" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/set_bootanimation"
+        style="@style/Settings.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_animation_install" />
+</LinearLayout>

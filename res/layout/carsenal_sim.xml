@@ -1,11 +1,11 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Home.Surface.Card"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    app:cardElevation="4dp"
-    app:cardCornerRadius="12dp">
+    android:layout_margin="16dp">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -42,41 +42,44 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:background="?android:attr/listDivider" />
+                android:background="?attr/nhBorder" />
 
             <!-- Spinner and refresh button row -->
             <LinearLayout
+                android:baselineAligned="false"
                 android:id="@+id/linearLayout2"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="5dp"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="top">
 
                 <com.google.android.material.card.MaterialCardView
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent"
                     android:id="@+id/spinner_iface_card"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    app:strokeColor="@color/nh_box_stroke_iface"
-                    app:strokeWidth="2dp"
-                    app:boxStrokeWidthFocused="3dp"
-                    android:padding="4dp">
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                    <Spinner
+                    <com.offsec.nethunter.widget.ExpandableChoiceView
+                        style="@style/Home.Dialog.Choice"
                         android:id="@+id/device_interface"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:spinnerMode="dropdown" />
+                        android:layout_height="wrap_content" />
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:layout_marginTop="2dp"
+                    android:layout_gravity="top"
+                    style="@style/Home.Surface.Card"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_marginStart="8dp"
-                    app:strokeColor="@color/nh_box_stroke_iface"
+                    app:strokeColor="@color/home_field_stroke"
                     app:strokeWidth="2dp"
                     app:boxStrokeWidthFocused="3dp"
                     android:padding="4dp"
@@ -84,6 +87,7 @@
                     android:focusable="true">
 
                     <ImageButton
+                        android:tint="?attr/nhAccent"
                         android:id="@+id/refreshUSB"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -101,34 +105,35 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    style="@style/Home.ActionGroup.Row"
                     android:id="@+id/button_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
                     android:layout_marginTop="8dp"
                     android:orientation="horizontal"
-                    android:gravity="center"
                     android:visibility="gone">
 
                     <Button
+                        style="@style/Home.Button.GroupAction"
                         android:id="@+id/run_icsim"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:text="Start" />
 
                     <Button
+                        style="@style/Home.Button.GroupAction"
                         android:id="@+id/stop_icsim"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:text="Stop" />
 
                     <Button
+                        style="@style/Home.Button.GroupAction"
                         android:id="@+id/floating_icsim"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:text="Floating" />
                 </LinearLayout>
@@ -143,26 +148,25 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/level_container"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
                         android:layout_marginEnd="20dp">
 
                         <com.google.android.material.card.MaterialCardView
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp"
+                            app:cardBackgroundColor="@android:color/transparent"
                             android:id="@+id/spinner_level_card"
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            app:strokeColor="@color/nh_box_stroke_spinner"
-                            app:strokeWidth="2dp"
-                            app:boxStrokeWidthFocused="3dp"
-                            android:padding="4dp"
+                            android:layout_height="wrap_content"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintBottom_toBottomOf="parent">
 
-                            <Spinner
+                            <com.offsec.nethunter.widget.ExpandableChoiceView
+                                style="@style/Home.Dialog.Choice"
                                 android:id="@+id/level_spinner"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:spinnerMode="dropdown" />
+                                android:layout_height="wrap_content" />
                         </com.google.android.material.card.MaterialCardView>
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
@@ -179,14 +183,13 @@
                     android:spacing="8dp">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Home.Dialog.Field"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:layout_marginEnd="10dp"
                         android:hint="@string/UDSimConfigFile"
                         app:strokeWidth="2dp"
                         app:boxStrokeWidthFocused="3dp"
-                        app:boxStrokeColor="@color/ifc_box_stroke"
                         app:boxBackgroundColor="@color/transparent"
                         app:hintTextColor="@color/ifc_hint_text">
 
@@ -200,27 +203,23 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <ImageButton
+                        style="@style/Home.Icon.FieldAction"
                         android:id="@+id/udsim_config_browse"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:src="@drawable/baseline_folder_open_24"
-                        android:contentDescription="Browse Input"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="8dp"/>
+                        android:contentDescription="Browse Input"/>
                 </LinearLayout>
             </LinearLayout>
 
             <!-- ICSIM WebView -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
-                app:strokeColor="@color/ifc_box_stroke"
+                app:strokeColor="@color/home_field_stroke"
                 app:strokeWidth="2dp">
 
                 <FrameLayout
@@ -231,14 +230,13 @@
 
             <!-- UDSim WebView -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="10dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
-                app:strokeColor="@color/ifc_box_stroke"
+                app:strokeColor="@color/home_field_stroke"
                 app:strokeWidth="2dp">
 
                 <FrameLayout
@@ -249,14 +247,13 @@
 
             <!-- Controls WebView -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Home.Surface.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="10dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
-                app:strokeColor="@color/ifc_box_stroke"
+                app:strokeColor="@color/home_field_stroke"
                 app:strokeWidth="2dp">
 
                 <FrameLayout

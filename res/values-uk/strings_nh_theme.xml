@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nh_theme_graphite">Графіт</string>
+    <string name="nh_theme_ocean">Океан</string>
+    <string name="nh_theme_forest">Ліс</string>
+    <string name="nh_theme_sand">Пісок</string>
+</resources>

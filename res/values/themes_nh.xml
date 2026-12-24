@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="nhBackground" format="color" />
+    <attr name="nhBackgroundEnd" format="color" />
+    <attr name="nhSurface" format="color" />
+    <attr name="nhControl" format="color" />
+    <attr name="nhBorder" format="color" />
+    <attr name="nhText" format="color" />
+    <attr name="nhMuted" format="color" />
+    <attr name="nhAccent" format="color" />
+    <attr name="nhHighlight" format="color" />
+    <attr name="nhScrollThumb" format="color" />
+    <attr name="nhChrome" format="color" />
+    <attr name="nhSectionBackground" format="reference|color" />
+    <attr name="nhPanelFill" format="color" />
+
+    <color name="nh_theme_graphite_accent">#B8BEC7</color>
+    <color name="nh_theme_ocean_accent">#9CB9CE</color>
+    <color name="nh_theme_forest_accent">#A6B99F</color>
+    <color name="nh_theme_sand_accent">#CAB399</color>
+
+    <style name="ThemeOverlay.NHTheme" parent="">
+        <item name="android:colorBackground">?attr/nhBackground</item>
+        <item name="android:navigationBarColor">?attr/nhBackground</item>
+        <item name="android:textColorPrimary">?attr/nhText</item>
+        <item name="android:textColorSecondary">?attr/nhMuted</item>
+        <item name="android:colorAccent">?attr/nhAccent</item>
+        <item name="colorPrimary">?attr/nhAccent</item>
+        <item name="colorOnPrimary">?attr/nhBackground</item>
+        <item name="colorPrimaryDark">?attr/nhChrome</item>
+        <item name="colorAccent">?attr/nhAccent</item>
+        <item name="colorControlActivated">?attr/nhAccent</item>
+        <item name="colorControlHighlight">?attr/nhHighlight</item>
+        <item name="colorSurface">?attr/nhSurface</item>
+        <item name="colorSurfaceContainerLowest">?attr/nhBackground</item>
+        <item name="colorSurfaceContainerLow">?attr/nhSurface</item>
+        <item name="colorSurfaceContainer">?attr/nhSurface</item>
+        <item name="colorSurfaceContainerHigh">?attr/nhControl</item>
+        <item name="colorSurfaceContainerHighest">?attr/nhControl</item>
+        <item name="colorSurfaceVariant">?attr/nhControl</item>
+        <item name="colorOnSurface">?attr/nhText</item>
+        <item name="colorOnSurfaceVariant">?attr/nhMuted</item>
+        <item name="colorSecondary">?attr/nhAccent</item>
+        <item name="colorOnSecondary">?attr/nhBackground</item>
+        <item name="colorSecondaryContainer">?attr/nhControl</item>
+        <item name="colorOnSecondaryContainer">?attr/nhAccent</item>
+        <item name="colorOutline">?attr/nhBorder</item>
+        <item name="colorOutlineVariant">?attr/nhBorder</item>
+    </style>
+
+    <style name="ThemeOverlay.NHTheme.Graphite">
+        <item name="nhBackground">#151618</item>
+        <item name="nhBackgroundEnd">#222428</item>
+        <item name="nhSurface">#202226</item>
+        <item name="nhControl">#292C31</item>
+        <item name="nhBorder">#41454C</item>
+        <item name="nhText">#E6E8EB</item>
+        <item name="nhMuted">#B0B4BC</item>
+        <item name="nhAccent">@color/nh_theme_graphite_accent</item>
+        <item name="nhHighlight">#32B8BEC7</item>
+        <item name="nhScrollThumb">#777D86</item>
+        <item name="nhChrome">#181A1D</item>
+    </style>
+
+    <style name="ThemeOverlay.NHTheme.Ocean">
+        <item name="nhBackground">#121A21</item>
+        <item name="nhBackgroundEnd">#1D2934</item>
+        <item name="nhSurface">#1D2730</item>
+        <item name="nhControl">#263642</item>
+        <item name="nhBorder">#3E515F</item>
+        <item name="nhText">#E2E9EE</item>
+        <item name="nhMuted">#ACBAC5</item>
+        <item name="nhAccent">@color/nh_theme_ocean_accent</item>
+        <item name="nhHighlight">#329CB9CE</item>
+        <item name="nhScrollThumb">#728A9B</item>
+        <item name="nhChrome">#18222A</item>
+    </style>
+
+    <style name="ThemeOverlay.NHTheme.Forest">
+        <item name="nhBackground">#151C17</item>
+        <item name="nhBackgroundEnd">#252E26</item>
+        <item name="nhSurface">#222B24</item>
+        <item name="nhControl">#2D382F</item>
+        <item name="nhBorder">#46584A</item>
+        <item name="nhText">#E5EBE3</item>
+        <item name="nhMuted">#B3C0B1</item>
+        <item name="nhAccent">@color/nh_theme_forest_accent</item>
+        <item name="nhHighlight">#32A6B99F</item>
+        <item name="nhScrollThumb">#7C927B</item>
+        <item name="nhChrome">#1B241D</item>
+    </style>
+
+    <style name="ThemeOverlay.NHTheme.Sand">
+        <item name="nhBackground">#201A17</item>
+        <item name="nhBackgroundEnd">#302824</item>
+        <item name="nhSurface">#2D2521</item>
+        <item name="nhControl">#3A302A</item>
+        <item name="nhBorder">#574942</item>
+        <item name="nhText">#EEE7E0</item>
+        <item name="nhMuted">#C1B2A6</item>
+        <item name="nhAccent">@color/nh_theme_sand_accent</item>
+        <item name="nhHighlight">#32CAB399</item>
+        <item name="nhScrollThumb">#968376</item>
+        <item name="nhChrome">#251E1A</item>
+    </style>
+</resources>

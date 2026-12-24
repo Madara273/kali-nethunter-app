@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/ThemeOverlay.Home.Screen"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:paddingBottom="8dp">
-    <com.google.android.material.button.MaterialButton android:id="@+id/wifi_import" style="@style/Tech.Button.Primary"
+    <com.google.android.material.button.MaterialButton android:id="@+id/wifi_import" style="@style/Home.Button.ScreenAction"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/wifi_import" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp"
         android:text="@string/wifi_import_description" android:textAppearance="?android:attr/textAppearanceSmall" />
@@ -10,5 +11,5 @@
         android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
         <TextView android:id="@+id/wifi_capture_empty" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_gravity="center" android:gravity="center" android:padding="16dp"
-            android:text="@string/wifi_no_captures" android:textColor="@color/system_tab_text" />
+            android:text="@string/wifi_no_captures" android:textColor="?attr/nhMuted" />
 </LinearLayout>
